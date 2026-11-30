@@ -630,6 +630,28 @@ tr.hist-sep th{padding-top:12px;font-size:11px;font-weight:800;letter-spacing:.0
 .cat-row.dragging{position:relative;z-index:5;box-shadow:0 12px 30px rgba(60,20,30,.25);transform-origin:center;transition:box-shadow .15s}
 .cat-row.dragging .drag{cursor:grabbing;opacity:1}
 .cat-list.sorting .cat-row:not(.dragging){transition:transform .15s}
+
+/* ===================== v11 ===================== */
+.swatches{display:flex;flex-wrap:wrap;gap:8px}
+.swatch{display:inline-flex;align-items:center;gap:8px;border:0;background:var(--surface-2);border-radius:12px;padding:8px 12px 8px 8px;font:inherit;font-size:13.5px;font-weight:600;color:var(--text);cursor:pointer}
+.swatch span{width:22px;height:22px;border-radius:50%;background:var(--sw)}
+.swatch[aria-pressed="true"]{box-shadow:inset 0 0 0 2px var(--sw);background:var(--surface)}
+.set-card{padding:14px}
+.set-row .seg{flex:none;width:auto;gap:2px}
+.set-row .seg button{padding:8px 14px;flex:none}
+.set-row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:14px;font-weight:700;font-size:14.5px;flex-wrap:wrap}
+.set-list{padding:4px 6px}
+.set-link{display:flex;align-items:center;gap:12px;width:100%;border:0;background:none;padding:12px 8px;font:inherit;color:var(--text);text-align:left;cursor:pointer;border-top:1px solid var(--line)}
+.set-link:first-child{border-top:0}
+.set-link>span:nth-child(2){flex:1;display:flex;flex-direction:column}
+.set-link b{font-size:15px}
+.set-link small{font-size:12.5px;color:var(--muted)}
+.set-link i{font-style:normal;font-size:22px;color:var(--muted)}
+.set-ic{width:40px;height:40px;border-radius:12px;background:var(--surface-2);display:grid;place-items:center;font-size:19px;flex:none}
+.col-dot span{width:20px;height:20px;border-radius:50%;background:var(--sw);box-shadow:0 0 0 2px var(--surface),0 0 0 3px color-mix(in srgb,var(--sw) 50%,transparent)}
+.col-grid{display:grid;grid-template-columns:repeat(8,1fr);gap:10px}
+.col-grid button{aspect-ratio:1;border-radius:50%;border:0;background:var(--sw);cursor:pointer}
+.col-grid button[aria-pressed="true"]{box-shadow:0 0 0 3px var(--surface),0 0 0 5px var(--sw)}
 </style>
 </head>
 <body class="booting">
@@ -734,7 +756,7 @@ const HABIT_EMOJI = {hygiene:"🪥",skinam:"🧴",skinpm:"🌙",water:"🫖",rea
 const HEAD_EMOJI = {books:"📚",learn:"🧠",movie:"🎬",apps:"📱",websites:"🌐",finance:"💰",bts:"💜",art:"🎨",youtube:"📺",visit:"📍",todo:"✅",quote:"💬",sidehustle:"🚀",planner:"🗓️",journal:"📓",write:"✍️",skincare:"🧴",haircare:"💇‍♀️",makeup:"💄",whimsical:"🌈",hobbies:"🧩",games:"🎲",music:"🎵",projects:"🛠️"};
 const habitEmoji = h => h.emoji || HABIT_EMOJI[h.id] || "✨";
 const headEmoji = id => { const hd = settings.headings.find(h=>h.id===id); return (hd && hd.emoji) || HEAD_EMOJI[id] || "📁"; };
-const colorFor = id => { const i = Math.max(0, settings.headings.findIndex(h=>h.id===id)); return id==="books" ? "#6B4E3D" : FOLDER_COLORS[i % FOLDER_COLORS.length]; };
+const colorFor = id => { if(id==="books") return "#6B4E3D"; const i = Math.max(0, settings.headings.findIndex(h=>h.id===id)), hd = settings.headings[i]; return hd?.color || FOLDER_COLORS[i % FOLDER_COLORS.length]; };
 const newId = () => "i"+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
 let db = null, uid = null, downloads = null;
 const dirty = new Set(), timers = {};
@@ -927,6 +949,7 @@ function migrate(){
     if(b.doodle==null){ b.doodle = i % 3; bk = true; }
   });
   if(bk) changed = true;
+  settings.headings.forEach((hd,i)=>{ if(!hd.color){ hd.color = FOLDER_COLORS[i % FOLDER_COLORS.length]; changed = true; } });
   if(changed) saveSettings();
 }
 migrate();
@@ -1277,7 +1300,7 @@ function renderToday(){
     <div class="nudge-btns"><button class="btn" data-act="remyes">Yes</button><button class="chipbtn" data-act="remno">No thanks</button></div></div>`;
   if(k === todayKey()) h += renderReadingStrip();
   h += renderTrackers(k);
-  if(!hs.length && !groups.length) h += `<ul class="lines"><li class="empty">No habits in this routine yet. Tap “Edit habits” to add some.</li></ul>`;
+  if(!hs.length && !groups.length) h += `<ul class="lines"><li class="empty">No habits in this routine yet. Add some in History → ⚙︎ Settings.</li></ul>`;
   else if(!groups.length) h += `<ul class="lines">${hs.map(x=>habitRow(x,k,r)).join("")}</ul>`;
   else{
     const known = new Set(groups.map(g=>g.id));
@@ -1300,7 +1323,6 @@ function renderToday(){
         ${closed ? "" : `<ul class="lines">${list.map(x=>habitRow(x,k,r)).join("")}</ul>`}</div>`;
     }
   }
-  h += `<div class="toolbar"><button class="btn ghost" data-act="edit">Edit habits &amp; groups</button></div>`;
   return h;
 }
 
@@ -1317,7 +1339,7 @@ function renderEdit(){
       <span class="cat-mid"><input class="cat-name" id="gname-${g.id}" value="${esc(g.name)}" data-gf="name" aria-label="Group name"><small>${n} habit${n===1?"":"s"}</small></span>
       <button class="cat-ic del" data-act="delgroup" aria-label="Delete group ${esc(g.name)}">${TRASH}</button></li>`;
   });
-  h += `</ul>` + trackerEdit() + `<div class="ed-top" style="margin-top:26px"><h2>Habits</h2></div><p class="sub">Pick a group for each habit. Leave a routine’s target empty to hide it on those days.</p>
+  h += `</ul><div class="ed-top" style="margin-top:26px"><h2>Habits</h2></div><p class="sub">Pick a group for each habit. Leave a routine’s target empty to hide it on those days.</p>
     <button class="newcat" data-act="addhabit">+ New habit</button>`;
   for(const x of settings.habits){
     h += `<div class="edit" data-id="${x.id}">
@@ -1364,7 +1386,7 @@ function renderPlan(){
       <select id="qaCat" aria-label="Category">${settings.headings.map(hd=>`<option value="${hd.id}" ${hd.id===qaCat?"selected":""}>${esc(headEmoji(hd.id))} ${esc(hd.name)}</option>`).join("")}</select>
       <button class="btn" type="submit">Add</button></form>
     <div class="wb-sum"><span class="wb-count"><b>${done}</b>/${items.length} done${carried?` · ${carried} carried over`:""}</span>
-      <span class="wb-actions">${wk<=cw && open ? `<button class="chipbtn" data-act="movenext">Move ${open} to next week →</button>` : ""}<button class="chipbtn" data-act="editheads">Edit categories</button></span></div>`;
+      <span class="wb-actions">${wk<=cw && open ? `<button class="chipbtn" data-act="movenext">Move ${open} to next week →</button>` : ""}</span></div>`;
   const rs = readingNow();
   if(rs.length) h += `<button class="wb-read" data-act="gotoreading">📚 ${rs.map(b=>`${esc(b.name)} <b>${Math.round(bookPct(b)*100)}%</b>`).join(" · ")}<span>Update →</span></button>`;
   const used = settings.headings.filter(hd=>items.some(i=>i.h===hd.id) || addingTo===hd.id);
@@ -1390,7 +1412,7 @@ function renderPlan(){
 function renderHeadingEdit(){
   const n = settings.headings.length;
   let h = `<section><div class="ed-top"><h2>Your categories</h2><button class="btn" data-act="headsdone">Done</button></div>
-    <p class="sub">The same categories every week. Hold ⋮⋮ and slide to reorder. Tap an icon to change it, ★ to turn ratings on or off.</p>
+    <p class="sub">The same categories every week. Hold ⋮⋮ and slide to reorder. Tap an icon or the colour dot to change it, ★ to turn ratings on or off.</p>
     <button class="newcat" data-act="headnew">+ New category</button><ul class="cat-list" data-sort="heads">`;
   settings.headings.forEach((hd,i)=>{
     const on = ratingOn(hd.id);
@@ -1398,6 +1420,7 @@ function renderHeadingEdit(){
       <button class="drag" aria-label="Drag to reorder ${esc(hd.name)}" title="Hold and slide up or down">${GRIP}</button>
       <button class="cat-emo" data-act="emopick" data-kind="head" data-id="${hd.id}" aria-label="Change icon for ${esc(hd.name)}">${headEmoji(hd.id)}</button>
       <span class="cat-mid"><input class="cat-name" value="${esc(hd.name)}" data-hf="name" aria-label="Category name"></span>
+      <button class="cat-ic col-dot" data-act="catcolor" style="--sw:${colorFor(hd.id)}" aria-label="Change colour of ${esc(hd.name)}" title="Colour"><span></span></button>
       <button class="cat-ic star ${on?"on":""}" data-act="catstar" aria-pressed="${on}" aria-label="Star ratings for ${esc(hd.name)}" title="Star ratings ${on?"on":"off"}">★</button>
       <button class="cat-ic del" data-act="hdel" aria-label="Delete ${esc(hd.name)}">${TRASH}</button></li>`;
   });
@@ -1526,6 +1549,7 @@ function trackerHistRows(ds, t){
 /* drag to reorder: grab the ⋮⋮ handle and slide up or down */
 const GRIP = `<svg width="14" height="20" viewBox="0 0 14 20" aria-hidden="true"><g fill="currentColor"><circle cx="4" cy="4" r="1.8"/><circle cx="10" cy="4" r="1.8"/><circle cx="4" cy="10" r="1.8"/><circle cx="10" cy="10" r="1.8"/><circle cx="4" cy="16" r="1.8"/><circle cx="10" cy="16" r="1.8"/></g></svg>`;
 function sortDone(list){
+  settings.headings.forEach((hd,i)=>{ if(!hd.color) hd.color = FOLDER_COLORS[i % FOLDER_COLORS.length]; });
   const ids = [...list.children].map(li=>li.dataset.hid || li.dataset.gid);
   const arr = list.dataset.sort==="heads" ? settings.headings : settings.groups;
   arr.sort((a,b)=>ids.indexOf(a.id) - ids.indexOf(b.id));
@@ -1566,6 +1590,55 @@ document.getElementById("view").addEventListener("keydown", e=>{
   const id = row.dataset.hid || row.dataset.gid; sortDone(list);
   document.querySelector(`[data-hid="${id}"] .drag, [data-gid="${id}"] .drag`)?.focus();
 });
+
+
+/* ===================== v11: settings page, app colour, category colours ===================== */
+const THEMES = {
+  maroon:    {label:"Maroon",     light:["#7B1E2C","#5C1420","#F4E2E4","#7B1E2C","#A8384A","#F1D9DC","#F6F2F2","#F3ECEC","#E9DEDF"], dark:["#E59AA6","#F2BAC2","#3D1F25","#5E1A25","#7A2433","#3A1820","#141011","#281F21","#382C2E"]},
+  sage:      {label:"Sage",       light:["#3F6B4E","#2D4F39","#E2EEE5","#3F6B4E","#6A9474","#DDEBDF","#F3F6F3","#ECF2ED","#DDE6DF"], dark:["#8FC79F","#B0DCBC","#1F3326","#2C4A36","#3E6449","#18291E","#0F1411","#1D2620","#2B362F"]},
+  navy:      {label:"Navy",       light:["#23407A","#172C57","#E1E8F5","#23407A","#3E64AD","#DCE4F3","#F3F5F9","#ECF0F7","#DDE3EE"], dark:["#93B1EA","#B6CCF3","#1C2A45","#1C3263","#2B4785","#172241","#0F1218","#1D2330","#2A3242"]},
+  lavender:  {label:"Lavender",   light:["#6A4C9C","#4E3578","#EDE6F7","#6A4C9C","#9273C4","#E8DFF5","#F6F4F9","#F0ECF6","#E3DDEC"], dark:["#C3A8EC","#D8C6F4","#2E2342","#4A3570","#634894","#261C38","#121016","#221D2B","#312A3D"]},
+  terracotta:{label:"Terracotta", light:["#A4502E","#7E3A1F","#F7E5DC","#A4502E","#CC7650","#F4DED3","#F8F4F1","#F4EDE8","#EBDFD7"], dark:["#EBA483","#F3C1A9","#3E2318","#6E3520","#8E4A2E","#36201A","#151110","#271F1C","#382D29"]},
+  rose:      {label:"Rose",       light:["#B23A6B","#8A2551","#FAE3EC","#B23A6B","#D8668F","#F7DCE6","#FBF4F7","#F7ECF1","#EEDDE5"], dark:["#F29CBF","#F7BED5","#432030","#6E2546","#8E3A5E","#3A1B2A","#161013","#2A1E24","#3A2A32"]},
+  teal:      {label:"Teal",       light:["#1F6F78","#145259","#DDF0F1","#1F6F78","#3F959E","#D7ECEE","#F2F7F7","#EAF3F4","#DAE7E8"], dark:["#86CFD6","#AEE0E5","#163437","#1D4B50","#2C666C","#132C2F","#0E1415","#1B2526","#283436"]},
+  charcoal:  {label:"Charcoal",   light:["#3A3A40","#232328","#E8E8EC","#3A3A40","#5E5E68","#E2E2E7","#F5F5F6","#EEEEF0","#DFDFE3"], dark:["#C9C9D2","#E0E0E6","#2A2A30","#2E2E35","#45454F","#222227","#111113","#1E1E22","#2C2C31"]}
+};
+const darkQ = matchMedia("(prefers-color-scheme: dark)");
+function applyTheme(){
+  const mode = settings.mode || "auto", dark = mode==="dark" || (mode==="auto" && darkQ.matches);
+  if(mode==="auto") delete document.documentElement.dataset.theme; else document.documentElement.dataset.theme = mode;
+  const t = THEMES[settings.theme] || THEMES.maroon, v = dark ? t.dark : t.light;
+  ["--primary","--primary-strong","--primary-soft","--hero","--hero2","--glow","--bg","--surface-2","--line"].forEach((n,i)=>document.documentElement.style.setProperty(n, v[i]));
+  document.querySelector('meta[name="theme-color"]')?.setAttribute("content", dark ? v[6] : t.light[0]);
+}
+darkQ.addEventListener?.("change", applyTheme);
+const CAT_COLORS = ["#7B1E2C","#B04A5A","#C0687B","#D9705E","#C27C4E","#B8892F","#8C8A3E","#6E8B6B","#3F8F7A","#2E7FA8","#5D7A99","#4E5FA8","#6B4E71","#8E5A8C","#9A6B7E","#6B4E3D"];
+let editReturn = null;
+function colorSheet(current, onPick){
+  sheet(`<h3>Pick a colour</h3><div class="col-grid">${CAT_COLORS.map(c=>`<button data-c="${c}" aria-pressed="${c===current}" style="--sw:${c}" aria-label="Colour ${c}"></button>`).join("")}</div>
+    <div class="sheet-btns"><button class="btn ghost" type="button" data-x="reset">Use the default</button><button class="btn ghost" type="button" data-x="close">Close</button></div>`, s=>{
+    s.addEventListener("click", e=>{
+      const b = e.target.closest("[data-c]"), x = e.target.closest("[data-x]");
+      if(b){ closeSheet(); onPick(b.dataset.c); }
+      else if(x){ closeSheet(); if(x.dataset.x==="reset") onPick(null); }
+    });
+  });
+}
+function renderSettings(){
+  const tk = TK(), mode = settings.mode || "auto";
+  let h = `<section>${histToggle()}
+    <h2>App colour</h2><div class="card set-card">
+      <div class="swatches">${Object.entries(THEMES).map(([k,t])=>`<button class="swatch" data-act="theme" data-t="${k}" aria-pressed="${(settings.theme||"maroon")===k}" style="--sw:${t.light[0]}"><span></span>${t.label}</button>`).join("")}</div>
+      <div class="set-row"><span>Light or dark</span><div class="seg" role="group" aria-label="Light or dark">${[["auto","Auto"],["light","Light"],["dark","Dark"]].map(([v,l])=>`<button data-act="mode" data-m="${v}" aria-pressed="${mode===v}">${l}</button>`).join("")}</div></div>
+      <p class="sub" style="margin:6px 0 0">Auto follows your phone’s setting.</p></div>
+    <h2>Make it yours</h2><div class="card set-list">
+      <button class="set-link" data-act="openedit" data-w="habits"><span class="set-ic">✏️</span><span><b>Habits &amp; groups</b><small>Add, rename, regroup, reorder</small></span><i>›</i></button>
+      <button class="set-link" data-act="openedit" data-w="heads"><span class="set-ic">🗂️</span><span><b>Weekly categories</b><small>Icons, colours, star ratings, order</small></span><i>›</i></button>
+      <button class="set-link" data-act="remyes"><span class="set-ic">🔔</span><span><b>Reminders</b><small>${settings.reminder ? `Daily at ${settings.reminder.time}` : "Not set up"}</small></span><i>›</i></button>
+    </div>`;
+  h += trackerEdit().replace('style="margin-top:26px"', 'style="margin-top:0"');
+  return h + `</section>`;
+}
 
 function habitRow(x, k, r){
   const done = isDone(k,x), t = x.targets[r], v = val(k,x);
@@ -1842,9 +1915,9 @@ const expanded = new Set();   // which dashboard entries have their notes open
 const shade = r => r ? `background:color-mix(in srgb, var(--ink) ${Math.round(25+r*75)}%, var(--ink-wash))` : "";
 let histMode = "month", yearOffset = 0;
 function histToggle(){
-  return `<div class="seg" role="group" aria-label="History view" style="margin-bottom:6px"><button data-act="histmode" data-m="month" aria-pressed="${histMode==="month"}">Month</button><button data-act="histmode" data-m="year" aria-pressed="${histMode==="year"}">Year</button></div>`;
+  return `<div class="seg" role="group" aria-label="History view" style="margin-bottom:6px"><button data-act="histmode" data-m="month" aria-pressed="${histMode==="month"}">Month</button><button data-act="histmode" data-m="year" aria-pressed="${histMode==="year"}">Year</button><button data-act="histmode" data-m="settings" aria-pressed="${histMode==="settings"}">⚙︎ Settings</button></div>`;
 }
-function renderHistory(){ return histMode==="year" ? renderYear() : renderMonth(); }
+function renderHistory(){ return histMode==="settings" ? renderSettings() : histMode==="year" ? renderYear() : renderMonth(); }
 
 function renderYear(){
   const t = new Date(); t.setHours(0,0,0,0);
@@ -1963,6 +2036,7 @@ function renderMonth(){
 }
 
 function render(){
+  applyTheme();
   document.querySelector("header").hidden = view!=="today";
   renderHeader();
   document.querySelectorAll("nav.tabs button").forEach(b=>b.setAttribute("aria-selected", b.dataset.v===view));
@@ -1992,12 +2066,17 @@ document.getElementById("view").addEventListener("click", e=>{
   else if(a==="add"){ setVal(k,h, val(k,h) + (h.step||5)); }
   else if(a==="timer"){ toggleTimer(k,h); }
   else if(a==="edit"){ editing = true; render(); }
-  else if(a==="doneedit"){ editing = false; saveSettings(); render(); }
+  else if(a==="doneedit"){ editing = false; saveSettings(); if(editReturn){ view = editReturn; editReturn = null; } render(); }
   else if(a==="addhabit"){ const hid = "h"+Date.now(); settings.habits.unshift({id:hid, name:"New habit", unit:"check", targets:{wd:1, we:1}}); saveSettings(); focusAfter = "hname-"+hid; render(); }
   else if(a==="delhabit"){ const id = el.closest(".edit").dataset.id; settings.habits = settings.habits.filter(x=>x.id!==id); saveSettings(); render(); }
   else if(a==="wprev"){ weekOffset--; render(); }
   else if(a==="mprev"){ monthOffset--; render(); }
   else if(a==="histmode"){ histMode = el.dataset.m; render(); }
+  else if(a==="theme"){ settings.theme = el.dataset.t; saveSettings(); applyTheme(); render(); }
+  else if(a==="mode"){ settings.mode = el.dataset.m; saveSettings(); applyTheme(); render(); }
+  else if(a==="openedit"){ editReturn = "history"; editing = true; view = el.dataset.w==="heads" ? "plan" : "today"; render(); window.scrollTo(0,0); }
+  else if(a==="catcolor"){ const hd = settings.headings.find(x=>x.id===el.closest("[data-hid]").dataset.hid);
+    if(hd) colorSheet(colorFor(hd.id), c=>{ hd.color = c || FOLDER_COLORS[settings.headings.indexOf(hd) % FOLDER_COLORS.length]; saveSettings(); render(); }); }
   else if(a==="yprev"){ yearOffset--; render(); }
   else if(a==="ynext"){ if(yearOffset<0){ yearOffset++; render(); } }
   else if(a==="gomonth"){ const t = new Date(); monthOffset = (Number(el.dataset.y)-t.getFullYear())*12 + Number(el.dataset.m) - t.getMonth(); if(monthOffset>0) monthOffset = 0; histMode = "month"; render(); window.scrollTo(0,0); }
@@ -2088,7 +2167,7 @@ document.getElementById("view").addEventListener("click", e=>{
     saveFile(`habit-tracker-backup-${todayKey()}.json`, JSON.stringify({settings, days, weeks, covers, atts}));
   }
   else if(a==="editheads"){ editing = true; render(); }
-  else if(a==="headsdone"){ editing = false; saveSettings(); render(); }
+  else if(a==="headsdone"){ editing = false; saveSettings(); if(editReturn){ view = editReturn; editReturn = null; } render(); }
   else if(a==="headadd"){ settings.headings.push({id:"hd"+Date.now(), name:"New heading"}); saveSettings(); render(); }
   else if(a==="hdel"){ const id = el.closest("[data-hid]").dataset.hid, hd = settings.headings.find(h=>h.id===id);
     if(hd && confirm(`Delete the “${hd.name}” category? Things you already added stay in your history.`)){ settings.headings = settings.headings.filter(h=>h.id!==id); saveSettings(); render(); } }

@@ -1,5 +1,5 @@
 // VERSION changes with every update. The app checks for a new one each time it opens.
-const VERSION = "daily-stuff-mine-v10";
+const VERSION = "daily-stuff-mine-v11";
 const SHELL = ["./", "index.html", "firebase-config.js", "manifest.webmanifest", "icon-192.png", "icon-512.png", "apple-touch-icon.png"];
 
 self.addEventListener("install", e => {
