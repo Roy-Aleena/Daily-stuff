@@ -1,9 +1,12 @@
-// Bump VERSION whenever you change index.html so your devices pick up the new copy.
-const VERSION = "daily-stuff-mine-v7";
+// VERSION changes with every update. The app checks for a new one each time it opens.
+const VERSION = "daily-stuff-mine-v10";
 const SHELL = ["./", "index.html", "firebase-config.js", "manifest.webmanifest", "icon-192.png", "icon-512.png", "apple-touch-icon.png"];
 
 self.addEventListener("install", e => {
-  e.waitUntil(caches.open(VERSION).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));
+  // cache:"reload" skips the browser's own cache so the newest files are stored
+  e.waitUntil(caches.open(VERSION)
+    .then(c => Promise.all(SHELL.map(u => fetch(new Request(u, {cache: "reload"})).then(r => r.ok && c.put(u, r)).catch(() => {}))))
+    .then(() => self.skipWaiting()));
 });
 self.addEventListener("activate", e => {
   e.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(k => k !== VERSION).map(k => caches.delete(k))))
@@ -12,20 +15,15 @@ self.addEventListener("activate", e => {
 self.addEventListener("fetch", e => {
   if (e.request.method !== "GET") return;
   const url = new URL(e.request.url);
-  // only cache the app itself, the Firebase library files and fonts – never live sync traffic
-  const cacheable = url.origin === location.origin || url.hostname === "www.gstatic.com" ||
-                    url.hostname === "fonts.googleapis.com" || url.hostname === "fonts.gstatic.com";
-  if (!cacheable) return;
-  e.respondWith(
-    caches.match(e.request).then(hit => {
-      const net = fetch(e.request).then(res => {
-        if (res && (res.ok || res.type === "opaque")) {
-          const copy = res.clone();
-          caches.open(VERSION).then(c => c.put(e.request, copy));
-        }
-        return res;
-      }).catch(() => hit);
-      return hit || net;
-    })
-  );
+  const own = url.origin === location.origin;
+  const cacheable = own || url.hostname === "www.gstatic.com" || url.hostname === "fonts.googleapis.com" || url.hostname === "fonts.gstatic.com";
+  if (!cacheable) return;   // never touch live sync traffic
+  const save = res => { if (res && (res.ok || res.type === "opaque")) { const copy = res.clone(); caches.open(VERSION).then(c => c.put(e.request, copy)); } return res; };
+  if (own) {
+    // the app's own files: newest from the internet first, saved copy when offline
+    e.respondWith(fetch(e.request, {cache: "no-cache"}).then(save).catch(() => caches.match(e.request).then(h => h || caches.match("index.html"))));
+  } else {
+    // libraries and fonts: saved copy first (they never change)
+    e.respondWith(caches.match(e.request).then(hit => hit || fetch(e.request).then(save)));
+  }
 });

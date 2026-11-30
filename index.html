@@ -380,6 +380,256 @@ body.booting .page, body.booting nav.tabs{visibility:hidden}
 .lightbox button{position:absolute;top:calc(14px + env(safe-area-inset-top,0px));right:16px;width:40px;height:40px;border-radius:50%;border:0;background:rgba(255,255,255,.15);color:#fff;font-size:22px}
 /* routine is picked from the calendar automatically */
 .routine{display:none}
+
+/* ===== keep history: item tools ===== */
+.item-tools{display:flex;gap:8px;flex-wrap:wrap;margin:0 14px 14px}
+.item-tools .chipbtn{border:0;font:inherit;font-size:13px;font-weight:600}
+.chipbtn.danger{color:var(--warn)}
+.chipbtn.danger:hover{background:color-mix(in srgb, var(--warn) 12%, transparent)}
+
+/* ===================== v9 ===================== */
+/* reminder nudge */
+.nudge{display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:var(--surface);border-radius:var(--radius);box-shadow:var(--shadow);padding:12px 14px;margin-top:14px}
+.nudge-ic{width:40px;height:40px;border-radius:12px;background:var(--primary-soft);display:grid;place-items:center;font-size:19px;flex:none}
+.nudge-txt{flex:1;min-width:150px;display:flex;flex-direction:column;font-size:13.5px;color:var(--muted)}
+.nudge-txt b{color:var(--text);font-size:15px}
+.nudge-btns{display:flex;gap:8px;align-items:center}
+.chipbtn{display:inline-flex;align-items:center;gap:4px;background:var(--surface-2);border:0;border-radius:12px;padding:8px 12px;font:inherit;font-size:13px;font-weight:600;color:var(--text);cursor:pointer}
+.chipbtn:hover{background:var(--primary-soft)}
+
+/* ---------- reading ---------- */
+.reading{margin-top:16px}
+.rd-head{display:flex;align-items:baseline;justify-content:space-between;margin:0 4px 8px}
+.rd-head h3{margin:0;font:700 28px/1 var(--hand);color:var(--primary-strong)}
+.rd-today{font-size:12.5px;font-weight:700;color:var(--muted);background:var(--surface);border-radius:10px;padding:4px 10px;box-shadow:var(--shadow)}
+.rd-row{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 10px;margin:0 -2px}
+.rd-row>*{scroll-snap-align:start}
+.bk{flex:0 0 min(86%,320px);background:var(--surface);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden;display:flex;flex-direction:column}
+.bk-vis{position:relative;aspect-ratio:4/3;background:#FBF6F6;overflow:hidden}
+.bk-vis img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;padding:6px 10px 0}
+.bk-vis.photo img{object-fit:cover;padding:0}
+.bk-vis.photo .bk-gray{filter:grayscale(1) opacity(.35)}
+.bk-vis .bk-on{clip-path:inset(calc(100% - var(--p)) 0 0 0);transition:clip-path .8s cubic-bezier(.2,.8,.2,1)}
+.bk-vis::after{content:"";position:absolute;left:0;right:0;bottom:var(--p);height:2px;background:linear-gradient(90deg,transparent,#C2566A55,transparent);transition:bottom .8s cubic-bezier(.2,.8,.2,1)}
+.bk-info{padding:12px 14px 14px;display:flex;flex-direction:column;gap:8px}
+.bk-top{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
+.bk-title{font-weight:700;font-size:16px;line-height:1.25}
+.bk-author{font-size:13px;color:var(--muted)}
+.bk-more{border:0;background:var(--surface-2);color:var(--text);width:34px;height:34px;border-radius:10px;font-size:18px;line-height:1;flex:none;cursor:pointer}
+.bk-prog{display:flex;align-items:baseline;gap:6px;font-size:13.5px;color:var(--muted)}
+.bk-prog b{margin-left:auto;font-size:20px;color:var(--primary-strong)}
+.bk-page{display:inline-flex;align-items:baseline;gap:3px}
+.bk-page input{width:58px;border:1px solid var(--line);border-radius:9px;background:var(--surface-2);padding:4px 6px;font:inherit;font-weight:700;color:var(--text);text-align:center}
+.bk-bar{height:6px;border-radius:4px;background:var(--surface-2);overflow:hidden}
+.bk-bar i{display:block;height:100%;background:var(--primary);border-radius:4px;transition:width .6s}
+.bk-btns{display:flex;gap:8px;align-items:center}
+.bk-step{border:0;background:var(--primary-soft);color:var(--primary-strong);font:inherit;font-weight:800;font-size:14px;border-radius:12px;height:38px;min-width:50px;cursor:pointer}
+.bk-step:active{transform:scale(.96)}
+.bk-td{margin-left:auto;font-size:12.5px;font-weight:700;color:var(--primary)}
+.rd-add{flex:0 0 120px;border:2px dashed var(--line);background:transparent;border-radius:var(--radius);color:var(--muted);font:inherit;font-weight:700;font-size:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;cursor:pointer}
+.rd-add span{font-size:30px;line-height:1;color:var(--primary)}
+.rd-empty{display:flex;gap:12px;align-items:center;width:100%;margin-top:14px;border:0;background:var(--surface);border-radius:var(--radius);box-shadow:var(--shadow);padding:10px 14px 10px 10px;text-align:left;font:inherit;font-size:13.5px;color:var(--muted);cursor:pointer}
+.rd-empty b{color:var(--text);font-size:15px}
+.rd-empty-img{width:84px;height:63px;border-radius:12px;background:#FBF6F6;flex:none;overflow:hidden}
+.rd-empty-img img{width:100%;height:100%;object-fit:contain}
+.shelf-thumb{width:64px;flex:none;border-radius:10px;overflow:hidden;box-shadow:0 0 0 1px var(--line)}
+.shelf-thumb .bk-vis img{padding:2px}
+
+/* ---------- sheets ---------- */
+.sheet-ov{position:fixed;inset:0;z-index:70;background:rgba(20,10,12,.45);display:flex;align-items:flex-end;justify-content:center;animation:fadeIn .15s ease}
+.sheet{width:100%;max-width:480px;max-height:90vh;overflow-y:auto;background:var(--surface);border-radius:26px 26px 0 0;padding:20px 18px calc(18px + env(safe-area-inset-bottom,0px));box-shadow:0 -10px 40px rgba(0,0,0,.2);animation:slideUp .22s cubic-bezier(.2,.8,.2,1)}
+@media (min-width:600px){.sheet-ov{align-items:center}.sheet{border-radius:26px}}
+@keyframes slideUp{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+.sheet h3{margin:0 0 12px;font:700 32px/1 var(--hand);color:var(--primary-strong)}
+.sheet .sub{margin:0 0 12px}
+.sheet-form{display:flex;flex-direction:column;gap:12px}
+.fld{display:flex;flex-direction:column;gap:5px;font-size:12.5px;font-weight:700;color:var(--muted);margin-bottom:2px}
+.fld input{border:1px solid var(--line);border-radius:12px;background:var(--surface-2);padding:11px 12px;font:inherit;font-size:15px;font-weight:500;color:var(--text);width:100%;box-sizing:border-box}
+.fld input:focus{outline:2px solid var(--primary);outline-offset:0}
+.fld-row{display:flex;gap:10px;align-items:flex-end}
+.fld-row .fld{flex:1}
+.chk{display:flex;gap:10px;align-items:center;font-size:14.5px;padding:8px 0}
+.chk input{width:20px;height:20px;accent-color:var(--primary)}
+.err{color:var(--warn);font-size:13px;margin:0;min-height:1em}
+.sheet-btns{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;margin-top:14px}
+.sheet-btns.col{flex-direction:column;align-items:stretch}
+.sheet-btns.col .btn{justify-content:center}
+.gcal{display:flex;flex-direction:column;gap:8px}
+.gcal a{text-decoration:none;justify-content:center}
+.btn.danger{color:var(--warn);margin-right:auto}
+.seg{display:flex}
+.doodle-pick{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.doodle-pick button,.doodle-photo{border:2px solid var(--line);border-radius:12px;background:#FBF6F6;aspect-ratio:4/3;padding:2px;cursor:pointer;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:20px;color:var(--muted)}
+.doodle-photo small{font-size:10.5px;font-weight:700}
+.doodle-pick img,.doodle-photo img{width:100%;height:100%;object-fit:contain}
+.doodle-photo img{object-fit:cover;border-radius:9px}
+.doodle-pick [aria-pressed="true"]{border-color:var(--primary);box-shadow:0 0 0 2px var(--primary-soft)}
+.fin{text-align:center}
+.fin-k{margin:0;font-size:12.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--primary)}
+.fin h3{margin:4px 0 12px}
+.fin-card{position:relative;border-radius:18px;overflow:hidden;background:#F6EEEE;aspect-ratio:4/5;box-shadow:var(--shadow)}
+.fin-card img{width:100%;height:100%;display:block}
+.fin-load{position:absolute;inset:0;display:grid;place-items:center;color:var(--muted);font-size:14px}
+.fin-rate{display:flex;justify-content:center;gap:4px;margin-top:12px}
+.fin-rate button{border:0;background:none;font-size:32px;line-height:1;color:var(--line);cursor:pointer;padding:2px}
+.fin-rate button.on{color:var(--star)}
+.emo-grid{display:grid;grid-template-columns:repeat(8,1fr);gap:6px}
+.emo-grid button{border:0;background:var(--surface-2);border-radius:10px;aspect-ratio:1;font-size:22px;cursor:pointer}
+.emo-grid button[aria-pressed="true"]{box-shadow:inset 0 0 0 2px var(--primary)}
+.emo-own{margin-top:12px}
+
+/* ---------- This week board ---------- */
+.wb .datebar h2{font-size:24px}
+.wk-strip{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;background:var(--surface);border-radius:var(--radius);box-shadow:var(--shadow);padding:10px 8px;margin-top:6px}
+.wk-day{display:flex;flex-direction:column;align-items:center;gap:5px;font-size:11px;font-weight:700;color:var(--muted)}
+.wk-day b{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-size:13.5px;color:var(--text);
+  background:radial-gradient(closest-side,var(--surface) 80%,transparent 82%),conic-gradient(var(--primary) var(--r),var(--surface-2) 0)}
+.wk-day.now span{color:var(--primary)}
+.wk-day.now b{background:radial-gradient(closest-side,var(--primary) 80%,transparent 82%),conic-gradient(var(--primary-strong) var(--r),var(--primary-soft) 0);color:var(--on-primary)}
+.wk-day.later b{color:var(--muted)}
+.qa{display:grid;grid-template-columns:1fr auto;gap:8px;margin-top:12px;background:var(--surface);border-radius:var(--radius);box-shadow:var(--shadow);padding:10px}
+.qa input{grid-column:1/-1;border:0;border-radius:12px;background:var(--surface-2);padding:12px 14px;font:inherit;font-size:15px;color:var(--text)}
+.qa input:focus,.qa select:focus{outline:2px solid var(--primary);outline-offset:0}
+.qa select{min-width:0;border:0;border-radius:12px;background:var(--surface-2);padding:10px 12px;font:inherit;font-size:14px;color:var(--text)}
+.qa .btn{padding:10px 20px}
+.wb-sum{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:12px 4px 4px}
+.wb-count{font-size:14px;color:var(--muted)}
+.wb-count b{font-size:22px;color:var(--primary-strong)}
+.wb-actions{display:flex;gap:6px;flex-wrap:wrap}
+.wb-read{display:flex;align-items:center;gap:8px;width:100%;margin-top:8px;border:0;background:var(--primary-soft);color:var(--primary-strong);border-radius:14px;padding:10px 14px;font:inherit;font-size:13.5px;text-align:left;cursor:pointer}
+.wb-read span{margin-left:auto;font-weight:700;white-space:nowrap}
+.tiles{columns:2 168px;column-gap:12px;margin-top:12px}
+.tile{break-inside:avoid;margin:0 0 12px;display:block;background:color-mix(in srgb,var(--c) 8%,var(--surface));border:1px solid color-mix(in srgb,var(--c) 16%,transparent);border-radius:22px;padding:12px 12px 10px;position:relative}
+.tile.complete{background:color-mix(in srgb,var(--c) 15%,var(--surface))}
+.tile-head{display:flex;align-items:center;gap:8px}
+.tile-emo{width:32px;height:32px;border-radius:10px;background:color-mix(in srgb,var(--c) 18%,var(--surface));display:grid;place-items:center;font-size:16px;flex:none}
+.tile-name{flex:1;min-width:0;font-weight:800;font-size:14.5px;line-height:1.2}
+.tile-count{font-size:12px;font-weight:800;color:color-mix(in srgb,var(--c) 75%,var(--text))}
+.tile-bar{height:4px;border-radius:3px;background:color-mix(in srgb,var(--c) 14%,transparent);margin:9px 0 4px;overflow:hidden}
+.tile-bar i{display:block;height:100%;background:var(--c);border-radius:3px;transition:width .4s}
+.tile-list{list-style:none;margin:0;padding:0}
+.ti{display:flex;align-items:flex-start;gap:8px;padding:7px 0;border-top:1px dashed color-mix(in srgb,var(--c) 22%,transparent)}
+.ti:first-child{border-top:0}
+.ti-check{flex:none;width:22px;height:22px;margin-top:1px;border-radius:50%;border:2px solid color-mix(in srgb,var(--c) 55%,var(--line));background:var(--surface);display:grid;place-items:center;color:#fff;padding:0;cursor:pointer}
+.ti-check svg{width:12px;height:12px;opacity:0;transform:scale(.5);transition:.2s}
+.ti.done .ti-check{background:var(--c);border-color:var(--c)}
+.ti.done .ti-check svg{opacity:1;transform:none}
+.ti-body{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.ti-text{font-size:14px;line-height:1.3;overflow-wrap:anywhere}
+.ti.done .ti-text{color:var(--muted);text-decoration:line-through}
+.ti.moved .ti-text{color:var(--muted)}
+.ti.moved .ti-check{border-style:dashed}
+.ti-tag{font-size:11px;font-weight:700;color:var(--accent)}
+.ti .stars button{font-size:14px;padding:0 1px}
+.ti-x{flex:none;border:0;background:none;color:var(--muted);opacity:.55;font-size:17px;line-height:1;width:24px;height:24px;border-radius:8px;cursor:pointer}
+.ti-x:hover{opacity:1;color:var(--warn);background:var(--surface)}
+.tile-plus{margin-top:6px;border:0;background:none;color:color-mix(in srgb,var(--c) 80%,var(--text));font:inherit;font-weight:800;font-size:13px;padding:6px 2px;cursor:pointer}
+.tile-add{display:flex;gap:6px;margin-top:8px}
+.tile-add input{flex:1;min-width:0;border:1px solid color-mix(in srgb,var(--c) 30%,var(--line));border-radius:10px;background:var(--surface);padding:8px 10px;font:inherit;font-size:13.5px;color:var(--text)}
+.tile-add input:focus{outline:2px solid var(--c);outline-offset:0}
+.tile-addbtn{border:0;border-radius:10px;background:var(--c);color:#fff;font:inherit;font-weight:800;font-size:13px;padding:0 12px;cursor:pointer}
+.empty-cats{margin-top:6px}
+.empty-cats h4{margin:8px 4px 8px;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.cat-chips{display:flex;flex-wrap:wrap;gap:8px}
+.cat-chip{border:1px dashed color-mix(in srgb,var(--c) 45%,var(--line));background:color-mix(in srgb,var(--c) 6%,var(--surface));color:var(--text);border-radius:14px;padding:8px 12px;font:inherit;font-size:13px;font-weight:600;cursor:pointer}
+.cat-chip:hover{background:color-mix(in srgb,var(--c) 14%,var(--surface))}
+.cat-chip.new{--c:var(--primary);border-style:solid;color:var(--primary-strong);font-weight:800}
+
+/* ---------- category / group editor ---------- */
+.ed-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.ed-top h2{margin:16px 4px 6px}
+.newcat{width:100%;border:2px dashed var(--line);background:transparent;border-radius:16px;padding:12px;font:inherit;font-weight:800;font-size:14px;color:var(--primary-strong);cursor:pointer;margin:4px 0 10px}
+.newcat:hover{border-color:var(--primary);background:var(--primary-soft)}
+.cat-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.cat-row{display:flex;align-items:center;gap:6px;background:var(--surface);border-radius:16px;box-shadow:var(--shadow);padding:8px 8px 8px 8px;border-left:4px solid var(--c,var(--primary))}
+.cat-emo{flex:none;width:42px;height:42px;border:0;border-radius:12px;background:var(--surface-2);font-size:21px;cursor:pointer}
+.cat-emo.big{width:56px;height:56px;font-size:28px}
+.cat-mid{flex:1;min-width:0;display:flex;flex-direction:column}
+.cat-mid small{font-size:11.5px;color:var(--muted);padding-left:2px}
+.cat-name{width:100%;box-sizing:border-box;border:0;border-bottom:1.5px solid transparent;background:none;font:inherit;font-size:15px;font-weight:700;color:var(--text);padding:6px 2px}
+.cat-name:focus{outline:none;border-bottom-color:var(--primary)}
+.cat-ic{flex:none;width:34px;height:34px;border:0;border-radius:10px;background:none;color:var(--muted);font-size:16px;display:grid;place-items:center;cursor:pointer}
+.cat-ic:hover:not(:disabled){background:var(--surface-2);color:var(--text)}
+.cat-ic:disabled{opacity:.25;cursor:default}
+.cat-ic.star{font-size:18px;color:var(--line)}
+.cat-ic.star.on{color:var(--star)}
+.cat-ic.del:hover{color:var(--warn)}
+@media (max-width:370px){.cat-ic{width:30px}}
+.hg-empty .hg-head{cursor:default}
+.hg-sub{display:block;font-size:12.5px;color:var(--muted);font-weight:500;margin-top:2px}
+.add-row{display:flex;gap:6px}
+.add-row input{flex:1;min-width:0}
+.add-row .btn{padding:9px 16px}
+
+/* ---------- dashboard: new folder tile ---------- */
+.folder-new{border:2px dashed var(--line);background:transparent;box-shadow:none;align-items:center;justify-content:center;min-height:170px;gap:2px;font:inherit;color:var(--text);cursor:pointer;text-align:center;padding:14px}
+.folder-new:hover{border-color:var(--primary);background:var(--primary-soft)}
+.fn-plus{font-size:40px;line-height:1;color:var(--primary);margin-bottom:6px}
+@media (prefers-reduced-motion:reduce){.bk-vis .bk-on,.bk-vis::after,.sheet,.sheet-ov{transition:none;animation:none}}
+
+/* ===================== v10 ===================== */
+.trk{display:grid;grid-template-columns:1fr;gap:12px;margin-top:14px}
+@media (min-width:620px){.trk{grid-template-columns:1fr 1fr}}
+.trk-card{background:var(--surface);border-radius:var(--radius);box-shadow:var(--shadow);padding:12px 14px;min-width:0}
+.trk-k{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.trk-k b{color:var(--mc,var(--text));letter-spacing:.04em}
+.trk-main{display:flex;flex-direction:column;gap:3px;min-width:0;flex:1}
+.trk-big{font-size:14px;color:var(--muted)}
+.trk-big b{font-size:26px;color:#2E7FA8;margin-right:2px}
+.trk-sub{font-size:12.5px;color:var(--muted)}
+.trk-line{font-size:14.5px}
+.trk-line b{color:#B03A5B}
+.trk-water{display:flex;gap:12px;align-items:center;background:linear-gradient(160deg,#F2F9FC,var(--surface) 70%)}
+.trk-jug{flex:none;width:64px}
+.jug{width:64px;height:88px;display:block}
+.jug-water{transition:transform .7s cubic-bezier(.2,.8,.2,1)}
+.jug-wave{animation:wave 3.2s linear infinite}
+.jug-wave2{animation:wave 4.6s linear infinite reverse}
+@keyframes wave{from{transform:translateX(0)}to{transform:translateX(40px)}}
+.trk-water.full .trk-big b{color:#1F6E92}
+.trk-btns{display:flex;gap:6px;margin-top:6px}
+.trk-b{border:0;border-radius:12px;height:36px;min-width:38px;padding:0 10px;font:inherit;font-weight:800;font-size:14px;background:#E3F1F7;color:#1F6E92;cursor:pointer}
+.trk-b.plus{flex:1;max-width:160px;background:#3D96C2;color:#fff;white-space:nowrap}
+.trk-b:disabled{opacity:.4}
+.trk-b:active{transform:scale(.96)}
+.trk-mood{display:flex;flex-direction:column;gap:8px;background:linear-gradient(160deg,color-mix(in srgb,var(--mc,#E0A458) 14%,var(--surface)),var(--surface) 75%)}
+.moods{display:flex;justify-content:space-between;gap:2px}
+.mood{flex:1;border:0;background:none;border-radius:14px;padding:6px 0 4px;display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer;font:inherit;color:var(--muted);min-width:0}
+.mood span{font-size:30px;line-height:1;filter:grayscale(.85) opacity(.6);transition:transform .2s,filter .2s}
+.mood small{font-size:10px;font-weight:700}
+.mood.on{background:color-mix(in srgb,var(--mc) 22%,transparent);color:var(--text)}
+.mood.on span{filter:none;transform:scale(1.18)}
+.mood:hover span{filter:none}
+.trk-cycle{grid-column:1/-1;display:flex;gap:14px;align-items:center;background:linear-gradient(160deg,#FCEFF3,var(--surface) 70%)}
+.cyc-ring{flex:none;width:74px;height:74px;border-radius:50%;background:conic-gradient(#C2456A var(--r),#F3D9E1 0);display:grid;place-items:center}
+.cyc-ring>span{width:58px;height:58px;border-radius:50%;background:var(--surface);display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:22px;line-height:1}
+.cyc-ring b{font-size:21px;color:#B03A5B}
+.cyc-ring small{font-size:9px;font-weight:700;color:var(--muted);margin-top:2px}
+.flow{display:flex;gap:5px;flex-wrap:wrap;margin-top:6px}
+.flow button{border:1px solid #F0CBD6;background:var(--surface);border-radius:12px;padding:7px 8px;font:inherit;font-size:12.5px;font-weight:700;color:var(--text);display:inline-flex;align-items:center;gap:3px;cursor:pointer}
+.flow button i{width:6px;height:8px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;background:#C2456A;display:inline-block}
+.flow button.on{background:#C2456A;border-color:#C2456A;color:#fff}
+.flow button.on i{background:#fff}
+@media (prefers-color-scheme:dark){.trk-water,.trk-cycle{background:var(--surface)}.jug rect{fill:#1d2a30}}
+/* tracker settings */
+.tk-edit{padding:4px 14px}
+.tk-row{display:flex;align-items:center;justify-content:space-between;padding:12px 0;font-weight:700;font-size:15px;border-top:1px solid var(--line)}
+.tk-row:first-child{border-top:0}
+.tk-sub{display:flex;gap:14px;flex-wrap:wrap;padding:0 0 12px;font-size:13px;color:var(--muted)}
+.tk-sub input{width:64px;border:1px solid var(--line);border-radius:9px;background:var(--surface-2);padding:6px;font:inherit;color:var(--text);text-align:center}
+input.sw{appearance:none;-webkit-appearance:none;width:44px;height:26px;border-radius:13px;background:var(--line);position:relative;cursor:pointer;transition:background .2s;margin:0;flex:none}
+input.sw::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:transform .2s}
+input.sw:checked{background:var(--primary)}
+input.sw:checked::after{transform:translateX(18px)}
+tr.hist-sep th{padding-top:12px;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+/* drag to reorder */
+.drag{flex:none;width:30px;height:42px;border:0;background:none;color:var(--muted);display:grid;place-items:center;cursor:grab;touch-action:none;border-radius:10px;opacity:.7;-webkit-user-select:none;user-select:none}
+.drag:hover,.drag:focus-visible{opacity:1;background:var(--surface-2)}
+.cat-list.sorting{-webkit-user-select:none;user-select:none}
+.cat-row.dragging{position:relative;z-index:5;box-shadow:0 12px 30px rgba(60,20,30,.25);transform-origin:center;transition:box-shadow .15s}
+.cat-row.dragging .drag{cursor:grabbing;opacity:1}
+.cat-list.sorting .cat-row:not(.dragging){transition:transform .15s}
 </style>
 </head>
 <body class="booting">
@@ -476,7 +726,7 @@ let settings = structuredClone(DEFAULT_SETTINGS);
 let days = {};                  // "YYYY-MM-DD" -> {routine, v:{habitId:value}}
 let weeks = {};                 // monday "YYYY-MM-DD" -> {items:[{id, h, text, done}]}
 let cur = new Date(); cur.setHours(0,0,0,0);
-let view = "today", editing = false, weekOffset = 0, dashMode = "all", dashQuery = "", openFolder = null;
+let view = (q=>["today","plan","dash","history"].includes(q) ? q : q==="read" ? "dash" : "today")(new URLSearchParams(location.search).get("v")), editing = false, weekOffset = 0, dashMode = "all", dashQuery = "", openFolder = new URLSearchParams(location.search).get("v")==="read" ? "books" : null;
 let covers = {};   // headingId -> jpeg data URL
 try{ covers = JSON.parse(localStorage.getItem(LS+"_covers") || "{}"); }catch(e){}
 const FOLDER_COLORS = ["#7B1E2C","#B04A5A","#8E5A8C","#C27C4E","#B8892F","#6E8B6B","#5D7A99","#9A6B7E","#A0522D","#6B4E71","#7E8F5A","#C0687B"];
@@ -670,6 +920,13 @@ function migrate(){
     }
     changed = true;
   }
+  let bk = false;
+  (settings.books||[]).forEach((b,i)=>{
+    if(!b.status){ b.status = (b.goal>0 && b.current>=b.goal) ? "done" : "reading"; bk = true; }
+    if(!b.log){ b.log = {}; bk = true; }
+    if(b.doodle==null){ b.doodle = i % 3; bk = true; }
+  });
+  if(bk) changed = true;
   if(changed) saveSettings();
 }
 migrate();
@@ -680,7 +937,7 @@ function moveOpen(fromK, toK){
   const to = weeks[toK] = weekOf(toK);
   let n = 0;
   for(const it of from.items){
-    if(it.done || it.moved) continue;
+    if(it.done || it.moved || it.removed) continue;
     it.moved = true; n++;
     if(!to.items.some(x=>x.oid===it.oid)) to.items.push({id:newId(), oid:it.oid||it.id, h:it.h, text:it.text, done:false, carried:true, rating:it.rating||0, note:it.note||"", atts:[...(it.atts||[])], links:[...(it.links||[])]});
   }
@@ -691,7 +948,7 @@ let rolled = false;
 function rollover(){
   if(rolled) return; rolled = true;
   const cw = key(mondayOf(new Date()));
-  const prior = Object.keys(weeks).filter(k=>k<cw && (weeks[k].items||[]).some(i=>!i.done && !i.moved)).sort();
+  const prior = Object.keys(weeks).filter(k=>k<cw && (weeks[k].items||[]).some(i=>!i.done && !i.moved && !i.removed)).sort();
   for(const pk of prior) moveOpen(pk, cw);
 }
 
@@ -748,34 +1005,292 @@ function streakText(){
 const CHECK = `<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5l3.2 3L13 4.5"/></svg>`;
 const UNIT = {min:"min", pages:"pages", apps:"apps"};
 
-function habitRow(x, k, r){
-  const done = isDone(k,x), t = x.targets[r], v = val(k,x);
-  const check = `<button class="check" data-act="check" data-id="${x.id}" aria-label="${done?"Undo":"Mark done"}: ${esc(x.name)}" aria-pressed="${done}">${CHECK}</button>`;
-  let h = `<li class="row habit ${done?"done":""}"><span class="emo" aria-hidden="true">${habitEmoji(x)}</span>
-    <div class="info"><div class="name">${esc(x.name)}</div>`;
-  if(x.unit!=="check"){
-    const tid = k+"|"+x.id, on = !!timers[tid];
-    h += `<div class="prog"><div class="mini"><i style="width:${Math.min(100,v/t*100)}%"></i></div>
-      <span class="ptext"><input type="number" inputmode="numeric" min="0" value="${v}" data-act="set" data-id="${x.id}" aria-label="${esc(x.name)} amount"> / ${t} ${UNIT[x.unit]}</span></div></div>
-      <div class="ctrls"><button class="step" data-act="add" data-id="${x.id}" aria-label="Add ${x.step||5}">+${x.step||5}</button>
-      ${x.unit==="min" ? `<button class="timer ${on?"on":""}" data-act="timer" data-id="${x.id}" data-tid="${tid}" aria-label="${on?"Stop":"Start"} timer for ${esc(x.name)}">${on?"0:00":"▶"}</button>`:""}</div>`;
-  } else h += `<div class="ptext" style="margin-top:3px">${done?"Done":"Tap the circle when done"}</div></div>`;
-  return h + check + `</li>`;
+
+/* ================= v9: reading tracker, sheets, reminders ================= */
+const DOODLES = ["<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1024 768\"><g fill=\"none\" fill-rule=\"evenodd\" stroke=\"none\" stroke-width=\"1\"><path fill=\"ACC\" d=\"M738.3 566.0c-4.5 5.2-11.1 9.1-16.3 13.8-5.3 5.0-11.2 9.4-16.5 14.3-23.6-28.8-55.9-46.5-83.9-70.5-13.2-11.3-23.0-26.7-30.2-42.5-3.6-8.1-6.3-16.4-8.5-25.0-.956-3.8-1.8-7.7-2.5-11.7-.757-4.7-.953-5.1-4.1-8.9-1.3-1.6-4.0-6.2-6.7-5.7-2.2.434-6.4 7.3-7.9 9.1-6.9 8.2-13.6 16.7-20.9 24.7-11.1 12.1-21.3 24.1-31.7 36.9-21.2 26.3-44.1 51.1-67.2 75.9-1.7 1.8-5.7 7.2-8.1 7.9-2.9.881-7.8-2.7-10.8-4.8-7.2-4.9-13.0-11.0-19.2-17.2-12.1-11.9-20.3-28.8-25.9-44.8-3.3-9.5-5.4-19.5-8.8-29.0-1.4-3.9-4.6-8.8-3.0-12.3.488-1.0 3.5-3.7 4.6-3.9 1.2-.25 3.4 1.5 3.9 1.4 4.3-1.1 1.9-5.6 4.4-8.1 1.4-1.3 8.8-1.1 11.0-1.9 8.0-2.7 15.2-8.0 22.8-11.1 31.8-13.1 64.1-25.9 91.6-47.4 7.1-5.5 11.8-9.7 20.3-13.3 8.6-3.6 17.2-6.8 26.0-10.0 7.7-2.8 15.5-5.4 23.5-7.4 8.6-2.1 20.9-4.9 29.5-2.1 16.9 5.4 22.4 19.4 29.2 34.2 9.1 19.9 20.2 38.8 32.1 57.2 23.0 35.3 51.1 67.0 73.6 102.7\"></path><g fill=\"INK\"><path d=\"M192.1 164.5c-.934-.474-8.2 2.4-9.4 2.9-4.8 1.8-9.4 4.8-14.1 7.2l10.5 12.8c3.4-8.4 7.9-15.4 12.9-23.1zm2.4 52.8c-1.2.135 8.9 24.5 10.1 27.2 4.3 9.9 8.8 19.8 13.1 29.7 4.2 9.6 9.5 18.4 15.0 27.4 4.6 7.6 9.3 19.6 16.3 25.3-4.4-19.5-3.8-42.0-16.4-58.4-13.0-17.0-26.0-33.6-38.2-51.3zm508.7 260.5c-19.5-30.9-44.0-58.3-64.4-88.8-11.4-17.0-22.5-34.2-32.1-52.4-6.9-13.1-11.3-32.0-22.1-42.1-4.7-4.4-9.8-8.7-16.2-10.7-8.7-2.7-20.7-.024-29.5 2.1-16.3 4.0-32.3 10.2-47.8 16.7-15.7 6.6-29.1 18.5-43.3 28.1-15.2 10.2-31.7 17.7-48.8 24.3-14.8 5.7-28.0 13.9-42.8 19.6-2.9 1.1-8.9.977-11.4 2.4-2.6 1.6-1.6 6.3-4.8 8.1-1.4.79-1.9-2.0-3.0-2.0-1.3.057-2.6 1.6-3.9 2.6-5.3 4.1-2.0 6.9.046 12.6 6.9 18.5 10.6 37.5 20.4 55.0 8.0 14.4 19.4 27.3 32.9 36.9 2.0 1.4 8.7 7.0 11.1 6.7 2.1-.335 6.5-6.1 8.0-7.6 6.7-7.1 13.0-14.7 19.7-21.8 10.4-11 20.5-22.2 30.7-33.4 11.8-12.9 22.2-27.6 32.9-41.4 4.8-6.3 11.2-11.5 16.6-17.4 7.3-7.9 14.0-16.4 20.9-24.7 2.1-2.5 5.6-8.8 8.8-8.8 2.2.053 6.3 5.4 7.5 7.1 4.4 6.2 4.4 17.6 6.6 25.4 5.3 19.1 15.1 37.7 28.4 52.4 13.2 14.6 30.2 25.0 45.9 36.8 17.0 12.7 33.1 25.8 46.6 42.3 5.3-4.9 11.1-9.3 16.5-14.3 5.1-4.7 11.7-8.6 16.3-13.8zm-251.8 87.6c3.8.039 10.2 2.3 13.6.97-10.0-11.1-19.3-20.7-32.1-28.9-13.2-8.4-26.4-16.9-39.3-25.9-25.9-18.2-45.0-39.9-55.8-70.3-2.7-7.8-4.6-16.0-6.7-24.0-1.1-4.3-3.2-24.6-7.0-26.3-2.2-1.0-18.7 10.6-21.4 12.0-6.1 3.3-12.3 6.0-18.6 8.6-13.6 5.7-27.7 10.0-42.1 13.7-17.3 4.3-29.1-2.8-39.9-16.4-12.1-15.4-22.3-32.9-33.4-49.1-5.0-7.3-9.2-14.7-13.0-22.9-2.4-5.3-12.1-19.7-8.8-25.4 9.5 7.2 13.0 21.8 19.5 31.5 8.1 12.1 17.3 23.6 25.4 35.8 6.8 10.2 13.8 22.6 24.0 29.9 8.9 6.4 17.4 4.4 27.0 1.5 11.6-3.5 23.7-5.2 35.1-9.6 12.3-4.7 24.0-11.4 36.1-16.9 5.6-2.5 12.3-4 17.6-7.1 4.5-2.7 3.8-4.1 4.2-10.0.392-6.8.843-13.6 1.1-20.4.202-4.5-2.2-10.7-.593-14.1-13.6 2.3-27.0 5.5-40.6 8.3-7.4 1.5-14.6 3.4-22.1 4.6-2.8.46-6.7.448-9.3 1.6-2.0-.588-3.0-.214-3.1 1.1-.098.7-.253 1.4-.466 2.1-4.1 1.9-6.6-2.1-10.2-6.1-4.4-4.8-7.8-10.3-11.1-16.0-7.3-12.7-15.8-24.7-22.6-37.8-6.9-13.3-12.6-27.6-18.4-41.5-5.4-12.7-8.8-26.4-14.8-38.8-2.6-5.5-6.0-10.1-9.9-14.8-3.2-3.8-8.2-12.1-13.1-13.9-1.2-.47-4.6.319-6.1.215-2.9-.208-5.5-1.2-8.4-1.0-6.4.505-13.4 4.5-18.6 8.1 3.3 2.9 11.6 6.5 5.6 11.9-5.8 5.1-9.0-4.1-11.2-8.2-10.4 8.5-8.9 20.3-10.1 32.5-.63 6.3-2.2 12.5-3.3 18.7-.77 4.4-.23 9.1-.45 13.6-.561 11.6-1.7 22.7-1.6 34.2.062 12.2.897 24.0 1.8 36.2 1.6 20.4 5.4 40.9 8.6 61.3 1.8 11.4 4.3 22.5 6.7 33.7 2.7 12.7 7.8 24.8 10.6 37.5 2.9-3.6 5.0-3.7 9.8-3.2 3.6.377 6.0-.484 5.8 4.5-.137 3.2-3.0 5.7-6.1 6.3-4.1.74-5.5-1.3-7.6-4.4-.5 5.9 3.5 12.1 5.0 17.9 1.4 5.5 2.4 10.9 5.0 16.1 2.4 5.1 4.5 10.2 7.0 15.3 1.1 2.3 2.2 4.7 3.3 7.0.585 1.1 1.2 2.8 2.1 3.8 2.0 2.3 1.7 1.2 4.1 2.5 5.2 2.9 3.2 2.1 3.3 8.1.119 5.9 3.1 10.2 8.0 13.5 10.3 7.0 20.4 9.0 32.1 12.5 10.9 3.3 22.4 6.1 33.9 6.1 14.1-.08 28.1-1.9 42.2-2.1 15.6-.207 31.3-.122 46.9.418 6.4.222 12.3.508 18.5 2.1 7.2 1.9 14.1 1.1 21.5.86 15.8-.615 32.2-1.8 47.8-1.9 11.2-.08 23.1-.865 34.4-.187zm410.5 6.1c2.8 1.4 9.1.877 11.9.464 4.9-.727 5.5-2.7 8.6-7.1 5.4-7.6 9.8-14.9 13.0-23.8 6.1-16.9 8.6-34.3 11.3-52.0 2.9-19.7-2.4-40.1-4.4-59.7-.449-4.4-1.0-8.9-1.7-13.4-.425-2.6-.536-11.7-2.2-14.0-3.3-4.4-19.0-.857-25.2-.455-17.2 1.1-34.5 1.3-51.7 1.5-9.1.104-18.3.488-27.4.559-4.1.033-8.2-.174-12.4-.58-1.4-.135-2.7-.457-4.1-.535-4.8-.267-4.4-.967-5.7 3.3-2.1 7.4-.504 17.0-1.0 24.7-.768 10.3-1.1 20.9-.993 31.3.176 9.6-.152 19.2.207 28.8.15 3.9.586 7.2 1.6 11.0 1.1 4.3 2.5 14.3 5.4 17.3.337.3 2.8-.452 3.5.394 1.0 1.3.842 4.0 1.5 4.9 2.2 2.7 7.0 2.9 10.4 4.1 9.4 3.3 18.0 7.0 26.9 11.5 7.9 4.0 20.7 7.4 25.5 15.4 2.1 3.6 2.4 8.4 4.4 12.2 2.2 4.3-2.2 2.0 3.3 3.8 2.5.786 6.5 0 9.1 0zM25.2 523.0c-.714 9.9-6.3 19.4-8.2 29.1-.912 4.5-2.4 9.0-3.5 13.6-1.0 4.3-4.7 9.5-4.3 13.8 13.7-4.8 27.5-6.1 41.9-7.4 13.5-1.2 27.9-1.7 41.3-1.7 13.7-.007 28.3-1.3 42.5-1.5 14.7-.217 29.7-.6 44.3-2.1-7.6-5.6-17.1-10.9-22.7-18.7-6.1-8.5-9.2-19.2-14.6-28.2-10.7-18.0-17.6-40.4-23.3-60.7-11.4-40.9-24.1-81.1-27.2-123.6-5.8 2.9-10.5 14.6-13.4 20.4-3.7 7.3-5.7 15.4-8.1 23.2-5.0 16.1-8.4 32.9-14.6 49.0-11.7 30.6-19.2 63.6-29.8 94.9zm744.1-238.7c2.5 18.3 7.8 36.8 8.0 55.4.045 4.0-.646 8.6.204 12.6.908 4.2 3.8 8.0 5.5 12.1 2.7 6.4 9.5 19.7 2.9 25.2-.134-5.2-4.9-11.8-7.3-16.3-3.6-6.8-8.3-13.1-12.2-19.8-8.2-14.0-17.4-27.7-27.9-40.0-10.3-12.0-22.1-22.7-33.1-34.1-3.2-3.4-29.6-36.5-30.6-36.1 8.1 31.5 22.0 58.9 41.0 85.3 9.3 12.9 20.5 21.4 31.8 32.4 9.4 9.1 27.2 18.8 23.9 33.8 14.7-1.4 29.4-3.6 44.3-3.6-2.4-18.8-4.3-37.4-8.7-55.9-4.9-21.0-8.3-42.7-12.5-64.0-4.2-21.7-11.5-42.7-16.0-64.3a1136.6 1136.6 0 01-11.2-62.4c-2.6 11.6-1.6 24.3-2.5 36.2-.952 12.1-.86 24.0-.543 36.1.587 22.6 2.9 44.9 5.0 67.5zm64.0-107.8c.083-9.6 1.9-19.2 2.5-28.9.178-2.9 3.1-23.1.377-24.2-2.2 4.9-2.7 11.2-4.8 16.4-2.0 5.1-4.8 10.1-6.7 15.3-4.2 11.2-5.7 24.0-6.2 36.0-1.0 27.1-1.5 54.2.246 81.3.782 11.6 1.3 23.2 1.1 34.9-.235 12.8-2.2 23.9.186 36.6 2.3 12.6 3.8 25.1 4.6 37.9.552 8.9.774 8.3 9.3 7.7 6.1-.456 12.4.03 18.6-.252-2.8-34.9-3.3-70.0-7.9-104.8-2.3-17.7-2.4-35.8-5.3-53.5-1.4-8.7-3.8-17.4-5.3-26.2-1.5-9.4-.765-18.9-.621-28.5zm-626.1-22.0c16.4 1.4 34.0 6.3 50.9 3.1-2.7-1.1-10.0-2.6-6.7-7.1 3.3-4.5 8.9 1.2 12.2.622 2.0-.366 6.5-8.9 7.8-10.7 2.8-4.0 3.2-4.7 8.3-5.7 4.9-1 6.1.083 6.7-4.8.727-5.7-1.2-12.1-1.0-17.9.421-12.5 4.4-23.6 8.2-35.4-16.0 3.4-31.7 7.6-48.1 9.8-7.0.963-17.9 3.1-24.2-1.5-1.6-1.2-1.3-2.9-2.7-4.3-2.2-2.4-6.4-4.9-9.7-5.5-19.8-4.2-21.7 24.0-11.8 34.6 2.4 2.6 5.9 3.9 8.5 6.3 3.4 3.2 3.6 6.6 4.1 11.6.932 9.2-.334 18.5-4.2 27.0l1.7.118zm240.8 133.5c5.8 1.1 11.9.858 17.8 1.8 2.0.337 8.3 1.5 10.1.293 2.8-1.8 3.7-8.6 5.1-11.8 2.3-5.5 5.6-10.4 7.8-16.1 9.0-23.2 17.5-46.6 28.5-69.1-4.2-1.0-7.4-1.1-11.6-1.7-4.4-.59-8.4-3.2-12.6-4.3-4.0-1.0-8.2-.795-12.1-2.0-2.1-.683-4.0-2.2-6.2-2.7-3.4-.845-7.4-1.3-9.4.917-2.0 2.3-2.8 8.6-3.9 11.6-3.0 7.9-6.5 15.6-9.1 23.7-2.2 7.3-4.4 14.6-6.4 22.0-2.1 7.8-6.3 14.2-8.9 21.7-1.9 5.6-3.7 11.5-4.0 17.5-.283 5.9-1.1 6.2 4.7 7.2 2.9.477 7.6 2.2 10.4.919zm385.4 277.1c1.5.71 2.9.617 4.3-.284-13.2-5.5-26.0-13.3-39.9-17.1-12.9-3.5-25.5-7.8-38.0-12.3-10.1-3.5-19.2-6.3-28.4-12.7-5.5-3.8-10.5-8.1-14.3-13.7-4.2-6.2-5.2-15.1-9.8-20.7-6.2 6.8-13.5 12.0-20.8 17.4-2.5 1.8-8.6 5.9-9.5 8.8-1.0 3.6 1.8 7.1 3.3 10.8 3.7 9.5 5.5 19.0 7.5 28.8.811 3.9 2.5 9.9 5.8 11.5 2.9 1.5 11.5.412 15.2.132 19.2-1.4 38.1-2.9 57.4-1.6 21.8 1.5 45.3 2.5 67.1.913zm38.4-176.1c3.4.012 6.9-.425 10.3-.425-2.0-9.3 2.6-21.5 4.3-30.8 1.8-10.4 3.2-21.3 4.5-31.8 2.6-22.2 3.8-44.2 3.8-66.6.032-21.6 3.9-41.5 9.5-62.3 5.9-22.3 15.6-42.5 23.7-64.1-8.8 4.6-13.7 15.5-18.3 23.9-5.8 10.5-9.7 22.2-12.1 34.0-4.6 22.8-9.6 45.7-15.0 68.5-5.5 23.7-8.8 47.6-15.1 71.2-3.0 11.4-7.3 25.6-7.5 37.4-.097 4.8-1.5 15.1.647 19.4 2.0 3.9 6.6 2.1 11.2 1.6zm-527.5-29.4c-.184 2.4-.358 4.7-.791 7.1 4.8-.046 10.9-5.0 15.1-7.3 5.0-2.7 10.1-5.7 15.0-8.5 9.5-5.3 20.3-8.8 30.5-13.2 11.7-5.0 22.4-11.1 33.6-17.1 3.9-2.1 32.0-14.3 31.5-17.6l-18.5-.616c-5.2-.176-13.4 1.0-18.5-.616-2.7-.897-5.8-4.1-6.9-6.7-1.0-2.5 1.2-14.3-.061-15.0-6.9 7.0-11.2 16.4-17.4 24.0-6.8 8.4-15.6 13.3-25.3 17.7-10.7 4.9-21.8 8.7-32.8 12.9-4.6 1.7-4.5 2.8-4.9 7.8-.451 5.6-.402 11.4-.585 17.1zm557.9 213.3c11.6 1.2 23.5.537 35.2 1.5 4.2.355 10.1.883 5.8 6.6-2.7 3.6-11.3 2.4-15.2 2.7-10.5.67-21.7.31-32.2.154-2.2-.032-4.6-.694-6.9-.545-2.5.17-5.7 2.0-8.0 2.0-1.4-.01-1.9-1.5-3.2-1.6-2.7-.307-5.4-.532-8.2-.531-41.7.009-83.0-.831-124.6-.876-19.9-.021-40.1-.365-60.1-1.3-4.1-.197-28.0.659-27.3-6.8.339-3.8 8.1-4.4 10.9-4.8 2.1-.304 4.2-.256 6.3-.37 5.5-.3 8.0 1.0 6.8-5.0-4.4-23.2-12.5-42.4-29.6-59.1-14.0-13.6-30.9-26.0-46.7-37.4-19.2-13.8-34.9-28.4-46.3-49.6-6.6-12.3-12.2-25.0-15.7-38.7-1.2-4.9-1.2-10.5-2.7-15.2-1.1-3.6-3.8-6.2-5.3-9.9-19.1 32.0-44.6 58.8-67.9 87.7-11.1 13.8-23.8 26.9-37.1 38.9-3.9 3.5-7.6 7.2-11.3 11.1-3.0 3.2-7.9 6.0-10.5 9.6-2.4 3.4-1.8 3.2 1.9 5.9 5.0 3.5 10.5 6.5 15.6 10.0 8.1 5.5 17.0 10.3 24.3 17.0 7.8 7.2 14.7 15.7 21.6 23.9 4.5 5.4 10.6 12.4 11.7 19.3.383 2.2 1.8 7.9-.082 9.6-1.6 1.4-1.4.888-3.5.015-2.6-1.1-3.4-3.7-6.7-5.0-8.3-3.2-18.4-2.1-27.1-2.1-8.6-.04-17.4.936-26.1.9-19.8-.081-39.2 1.5-59.0 2.3-21.0.914-42.3-1.2-63.2-.97-15.5.23-31.4-.93-47.4-.067-8.2.443-16.2-.584-24.2-.7-10.4-.15-21.2 1.2-31.8 1.4-17.3.335-34.4.333-51.9.75-37.5.899-74.9 1.8-112.4 2.4-5.0.079-10.4-.091-15.4.473-5.2.6-2.5 1.7-6.1 3.6-10.0 5.2-7.7-14.3-7.5-18.2 1.2-20.6 6.5-40.9 12.8-60.6 5.9-18.6 10.8-38.1 15.9-57.1 5.5-20.8 12.7-40.8 19.3-61.4 6.7-21.1 12.2-43.1 24.4-61.8 2.7-4.2 5.6-8.8 10.1-11.5 5.0-3.0 5.2-1.2 5.2-6.7-.003-5.2.3-12.1-.91-17.1-1.1-4.4-.938-1.8-3.4-5.0-2.0-2.6-4.1-4.4-5.6-7.5-8.9 9.0-29.4 4.2-38.1-2.2-10.5-8.0-18.6-21.5-21.6-34.3-2.3-10.3.539-30.0 11.9-34.9 5.5-2.4 26.0-4.2 26.8-12.1.422-4.0-6.7-9.8-8.4-13.3-3.0-6.4-6.0-15.1-6.8-22.2-1.6-13.8 4.6-29.4 14.6-38.7 18.4-17.2 50.8-26.0 74.5-15.1-5.0-19.1-8.0-35.6-5.5-55.5 2.1-17.1 12.2-26.7 26.1-35.2C175.7 4.2 208.0-1.5 235.2 2.6c6.1.963 12.0 3.0 17.8 4.6 8.2 2.3 18.2 1.5 26.0 5.4 5.6 2.8 9.9 8.4 14.9 12.1 5.8 4.3 10.6 10.8 14.7 16.9 8.6 12.8 5.2 36.7-1.9 49.7-1.5 2.7-3.4 5.1-6.0 7.0-2.6 1.9-6.7 2.5-8.1 5.1-3.5 6.5-.125 20.7.346 27.7.549 8.2-3.6 14.3-12.9 15.0-5.3.38-5.5-2.7-8.1 3.6-1.6 4.1-3.1 8.7-5.6 12.5-4.9 7.8-14.0 7.1-22.3 6.8-9.6-.248-19.0-1.7-28.6-2.7 2.5 8.1 9.4 14.4 13.8 21.6 5.8 9.8 9.4 17.9 10.3 29.3.732 8.7-.848 15.7-6.8 22.2-2.4 2.7-4.6 2.8-4.0 5.9.376 1.9 3.6 5.0 4.8 6.5 3.0 4.0 6.6 7.7 9.3 11.9 10.4 16.5 13.5 41.6 13.5 60.8.001.8.471 2.7.082 3.6-.288.6-2.4 2.8-2.5 2.9-.428 2.4 1.9 6.7 5.7 7.1 3.9.439 11.2-2.8 14.9-3.9 5.9-1.7 11.9-3.0 17.8-4.8 9.5-2.8 18.9-5.1 28.6-7.4 4.3-1.0 8.7-1.8 13.1-2.8 4.9-1.0 7.3-3.1 9.9 1.8 2.2 4.3.837 5.1 6.1 2.9 5.3-2.1 10.5-4.8 15.7-7.3 9.1-4.3 20.0-8.2 27.9-14.6 13.1-10.7 18.0-27.7 30.6-39.1 3.5-3.1 5.6-3.2 7.8-7.6 2.3-4.6 3.6-10.7 4.8-15.7 2.1-8.8 3.7-17.7 5.7-26.5 2.4-10.9 7.8-20.9 11.7-31.4 1.5-4.0 2.3-9.2 4.7-12.9.65-.974 1.8-1.5 2.3-2.3 1.7-2.7 1.7-3.5 2.1-6.8 2.1-15.5 11.4-7.3 21.5-3.8 4.2 1.5 24.5 11.2 16.8 17.7 9.2 2.6 24.0 1.2 23.9 14.4-.064 6.7-4.1 14.0-6.3 20.3-1.9 5.6-3.8 11.3-5.7 16.9-4.3 12.3-9.5 24.2-13.7 36.6-1.9 5.6-3.4 11.4-6.1 16.7-2.3 4.6-8.0 9.8-8.9 15 24.6-10.5 47.4-25.6 74.9-24.7 12.0.423 23.0 5.4 29.6 16.1 8.3 13.3 13.8 28.1 22.0 41.6 29.7 48.8 65.1 93.1 97.7 139.9 2.5 3.5 5.7 6.9 6.5 11.4.567 2.9-.533 5.8.1 8.5 1.4 5.7 8.5 13.0 13.3 16.3 9.2 6.3 24.3 15.3 35.8 14.5-7.2-17.4-7.1-36.5-6.8-55.1.321-17.6 2.2-35.2 4.4-52.6.513-3.9.96-7.6 2.0-11.4 1.3-4.4 3.0-3.9-.812-7.9-6.0-6.0-13.1-11.1-19.2-17.2-13.1-13.3-26.5-23.7-36.8-39.7-9.8-15.1-20.1-30.7-27.4-47.3-7.4-17.0-10.4-35.3-14.1-53.3-1.5-7.3-7.0-15.5-5.8-23.1 1.3-9.6 5.8-2.6 7.7 2.5 5.5 15.9 18.6 30.1 29.4 42.9 11.6 13.8 25.9 25.3 38.1 38.8 13.2 14.6 22.3 31.4 34.1 47.0 0-19.3-6.6-39.0-9.3-58.2-2.3-16.8-3.1-33.7-4.6-50.6-3.4-38.4-.464-78.0 4.3-116.2 2.2-18.1.986-35.8 1.0-54.0.022-5.7-2.3-19.1.68-24.2 5.8-9.8 9.2 11.6 9.5 14.8 1.7 19.1-1.4 38.0.217 57.0 1.6 19.8 5.3 39.1 8.4 58.8 3.3 21.2 8.9 42.0 14.1 62.9 5.5 21.9 10.2 44.2 16.3 66.0 1.6-6.8-.67-15.2-1.1-22.1-.658-9.9-1.9-19.9-2.0-29.8-.178-15.9-.302-32.1.598-47.9.887-15.6.619-31.9 5.4-47 2.2-7.1 5.6-14.1 8.8-20.8 4.0-8.2 5.4-16.3 7.6-25.1 1.9-7.5 4.7-14.9 5.9-22.6.79-4.7 2.9-18.9 8.4-8.2 3.1 6.2 1.8 15.4 1.8 22.1.114 8.5-1.1 16.8-1.3 25.4-.391 16.7-.672 33.4-1.9 50.1-1.3 17.5-.166 33.2 3.1 50.4 3.6 18.9 4.7 37.8 6.6 56.9.975 9.8 2.6 19.7 3.4 29.5.42 5.2-1.7 20.2 2.0 23.9.363-9.0 2.9-18.1 4.9-26.9 2.3-10.4 3.2-21.4 4.9-32.1 2.7-17.2 8.1-33.6 11.7-50.6 7.3-35.0 13.5-80.1 44.4-103.1 4.0-3.0 8.4-5.2 12.8-7.6 2.4-1.4 6.1-5.0 8.9-5.6 3.0-.69 4.3-.154 5.6 3.4 1.7 4.9-1.4 7.3-4.4 10.9-10.3 12.5-14.7 28.6-21.1 43.4-14.5 33.7-21.0 69.3-21.1 105.8-.039 19.0-1.3 37.5-3.3 56.4-2.1 20.4-5.0 42.0-11.2 61.6 6.2 1.3 12.9-.685 14.6 6.5.415 1.7-.335 3.8.124 6.1.446 2.2 1.5 4.4 2.1 6.6 1.3 4.5 2.0 9.0 2.6 13.7 2.4 18.1 6.7 35.4 7.1 53.8.415 17.0-2.9 34.2-5.9 50.9-3.0 16.8-11.9 31.1-18.9 46.3 3.0 0 6.0.03 9.0.062z\" transform=\"translate(35 89)\"></path><path d=\"M507.4 534.2c-3.3.936-19.2 2.7-19.2 7.7.002 3.0 15.9 2.9 18.7 3.2l.502-10.9m35.2 34.5c9.2 1.7 21.7-.71 27.5-8.8 2.7-3.7 4.0-9.5 4.9-14.0.856-4.3 3.4-15.0 1.7-19.1-2.2-4.9-23.3.224-29.5.794-10.7.992-21.8 1.1-32.6.408 0 11.1-.568 21.9 5.9 31.4 4.7 6.8 13.5 8.5 21.9 9.3m-1.8 13.7c-10.0-3.6-20.5-1.2-27.0-12.0-1.6-2.7-3.0-5.6-4.0-8.6a26.1 26.1 0 01-1.1-4.0c.51-2.9-.588-3.8-3.2-2.5-5.3-1.0-11.1 2.6-16.7 1.5-13.5-2.6-11.0-22.0-1.9-28.7 1.7-1.3 3.5-1.6 5.6-2.3 4.5-1.4 6.9.17 11.1-.24 3.3-.332 4.2-3.8 7.8-5.3 2.3-1.0 5.6-.934 8.1-1.0 12.9-.533 25.9-.528 39.0-1.3 6.0-.394 12.6.57 18.6-.47 2.7-.488 2.3-2.3 5.0-.716 2.7 1.6 1.5 7.9 1.4 10.4-.799 14.3-1.6 29.8-9.3 42.4-7.0 11.5-20.9 12.6-33.2 13.2M12.4 586.5c3.2-.035 6.4-.07 9.6-.102l-9.6.102M906.2 279.6l-.02-9.2.02 9.2M87.4 292.3l-.03 9.0c.009-3.0.019-6.0.03-9.0M355.0 583.0c2.5.004 5.1.007 7.6.014-2.5-.003-5.1-.008-7.6-.014M199.5 582.4c2.5.008 5.1.016 7.6.026-2.5-.007-5.1-.017-7.6-.026M759.4 457.3l-.338 6.0.338-6.0M902.4 572.8c-1.9-.02-3.9-.04-5.9-.062 1.9-.829 3.9-.792 5.9.062M726.7 581.8c1.4-.022 2.8-.044 4.2-.068-1.4.021-2.8.045-4.2.068M905.5 304.7l.105-4.6-.105 4.6M459.5 579.8c1.2.019 2.5.037 3.7.053-1.2-.02-2.5-.036-3.7-.053M784.8 582.4c1.2.024 2.4.05 3.6.075l-3.6-.074M918.2 470.7c-.089-1.3-.178-2.7-.265-4.1.09 1.3.177 2.7.265 4.1M896.0 583.8a762.1 762.1 0 013.0-.014 761.2 761.2 0 01-3.0.014M759.1 582.5l2.9-.072-2.9.072\" transform=\"translate(35 89)\"></path><path d=\"M535.4 581.7c1.0-.006 2.1-.012 3.2-.02l-3.2.02M221.3 581.9l3.1-.177-3.1.177M515.5 177.3l-4.7-.409c1.5.111 3.2-.825 4.7.41M918.3 573.4l-4.6-.473 4.6.473M809.6 186.9l-.314 4.0.314-4.0M906.6 243.8l.318-3.8-.318 3.8M809.0 208.0l-.336 4.0.336-4.0M905.9 296.0l-.03-3.9c.85 1.3.817 2.6.03 3.9M759.4 485.1c-.012 1.3-.023 2.6-.037 3.9-.872-1.3-.698-2.6.037-3.9M858.7 332.4l-.457-4.0.457 4.0M36.5 209.8c-1.0 1.3-2.4.43-3.6.596 1.2-.2 2.4-.397 3.6-.596M547.3 518.5l-3.9.006 3.9-.005M755.7 215.4l.365 3.3-.365-3.3M110.8 105.2l-3.9.078c1.2-.764 2.6-.985 3.9-.078M809.0 227.2l-.254 3.4.254-3.4M773.0 84.4l.304-3.1-.304 3.1M762.7 81.0a6245.1 6245.1 0 00-.308 3.4l.308-3.4M192.8 4.1l-4.0.485 4.0-.485M96.4 106.1l-4.1.42 4.1-.42M847.1 109.5l.25-3.2-.25 3.2M51.4 286.2l2.3.035-2.3-.035M843.2 187.6c-.032-1.1-.063-2.2-.096-3.4.034 1.1.065 2.2.096 3.4M226.4 1.4h-3.6c1.2-.835 2.4-.814 3.6 0M551.3 270.5l-3.9.101c1.3-.926 2.6-.949 3.9-.102M667.8 579.8c.79.0 1.5.033 2.3.052-.793-.015-1.5-.034-2.3-.052M697.6 581.2l2.3-.083-2.3.083M231.9 581.7l2.4.063-2.4-.062M917.5 457.5c-.117-1.1-.234-2.2-.352-3.3l.352 3.3M810.0 267.0l.28 3.2-.28-3.2M851.3 248.5l-.383-3.4.383 3.4M238.5 582.4c.83-.013 1.6-.026 2.4-.037-.834.0-1.6.025-2.4.037M540.8 582.5l2.4-.109-2.4.11M844.6 165.1l-.109-3.4.11 3.4M159.8 583.2l2.4-.018-2.4.018M844.3 583.1l2.4.026-2.4-.026M862.2 583.0c.804.0 1.6.115 2.4.17l-2.4-.17M869.5 583.0c.818.0 1.6.05 2.4.067-.821-.025-1.6-.046-2.4-.067M906.8 253.1l-.16-3.4.16 3.4M357.4 568.1l7.4-.389-7.4.39M207.2 154.3c2.1.188 4.3.376 6.4.562l-6.4-.562M817.4 248.3l.203 6.1-.203-6.1M862.0 571.6l6.7.41c-2.2.103-4.5.75-6.7-.41M848.6 327.7l.05-5.8-.05 5.8M842.9 389.5l5.9.079-5.9-.08M875.8 291.5a2496.1 2496.1 0 000 0M833.6 565.0c1.4-.097 2.8-.194 4.3-.288-1.0.868-2.1.94-4.3.288M823.9 370.0l.296 4.8-.296-4.8M285.5 116.2l.046-4.6-.046 4.6M825.7 389.9l5.3-.117c-1.7.856-3.5.886-5.3.117M875.2 401.3a2289.0 2289.0 0 000 0M411.7 565.6l5.2.068c-1.7.885-3.5 1.0-5.2-.068M81.7 570.8c1.7-.16 3.5-.318 5.3-.477l-5.3.477M818.0 261.5l.26 4.8-.26-4.8M250.5 158.1c1.5-.739 3.0-.863 4.5-.08l-4.5.08M769.0 280.2l.372 4.0-.372-4.0M895.6 248.4c-.77-1.3-.743-2.6.038-3.9l-.038 3.9M818.3 202.1v0M872.0 388.9c1.5-.473 3.0-1.1 4.6.016l-4.6-.016M373.4 567.5l4.6-.434-4.6.434M160.5 567.5c1.4-.625 2.8-.953 4.2.048l-4.2-.048M451.4 565.5c1.5-.663 3.0-1.0 4.5.048l-4.5-.048M112.9 368.8l.342 4.1c-.115-1.3-.23-2.7-.342-4.1M465.9 289.7c1.4-.544 2.9-.828 4.4.081-1.4-.028-2.9-.054-4.4-.08M818.0 330.6l.248 4.0-.248-4.0M111.9 209.5l-.371 3.2.37-3.2M25.2 523.0l-.229 3.1c.079-1.0.154-2.1.229-3.1M849.3 337.7l-.252-3.2.252 3.2M740.4 563.5l3.9.028c-1.3-.01-2.6-.02-3.9-.028M344.1 364.2l.747 2.3c-1.6.402-1.9-.391-.747-2.3M444.0 287.9l4.0-.017c-1.3.642-2.7 1.0-4.0.017M128.0 568.8l3.9-.003c-1.3 0-2.6.002-3.9.003M772.3 387.9l.146 3.3c-.047-1.1-.097-2.2-.146-3.3M100.3 570.2c1.2-.854 2.5-.78 3.8-.014l-3.8.014M93.6 570.3l4.0.017c-1.3.912-2.6.955-4.0-.017M833.4 176.3l.031-3.4-.03 3.4M220.0 156.3l3.8.5-3.8-.5M107.2 255.2a1644.5 1644.5 0 000 0M842.0 255.0l-.21-3.2.21 3.2M543.9 569.0l4.7.428-4.7-.428M538.6 528.2c-.853.0-1.7.027-2.5.045a352.8 352.8 0 002.5-.045M538.7 568.4l3.9.39-3.9-.39M300.7 479.3c1.7 9.7-13.3 19.2-14.5 5.4-.437-5.0 2.9-8.6 6.7-11.6 5.3-4.3 8.3-.185 7.8 6.2M134.1 360.7c3.5 1.4 30.7 10.3 16.6 14.7-3.7 1.1-9.3 1.3-12.6-.723-3.9-2.5-7.8-9.8-3.9-14.0M140.8 229.0c9.2-1.0 17.7 14.0 6.3 13.5-8.2-.36-19.4-13.6-6.3-13.6M173.8 266.2c7.7 6.7-6.5 21.7-12.2 15.9-2.8-2.9-.225-9.3 2.1-11.8 2.4-2.5 6.8-3.0 10.0-4.0M196.8 440.5c-4.5.723-24.5 7.2-20.3-4.6 1.5-4.5 6.0-3.1 10.0-2.9 6.5.334 10.3.0 10.3 7.5M183.6 471.1c6.8 3.6-3.1 24.0-8.7 19.7-7.8-6.0 2.8-17.8 8.7-19.7M213.3 454.7c3.3-1.3 18.9 13.6 12.9 17.8-3.0 2.1-8.8-1.5-10.6-3.7-3.4-4.1-3.7-9.2-2.3-14.1M123.2 332.0c3.3.556 9.2.732 9.4 5.4.192 4.1-5.0 5.5-8.7 5.8-3.8.34-8.9-.741-8.9-5.5-.077-5.1 8.1-4.8 8.2-5.8M206.7 539.0c3.6 2.1 20.4 10.0 13.2 15.7-2.6 2.1-10.8-2.2-12.7-4.5-2.1-2.6-4.3-8.9-.498-11.2M253.4 481.8c-.521-8.7 14.1-12.1 11.1.186-.858 3.4-1.6 8.7-5.9 8.9-5.0.239-5.2-5.7-5.1-9.1M208.1 330.5c.102 6.6-12.5 12.4-12.6 1.9-.087-9.3 13.1-12.0 12.6-1.9M199.8 296.2c3.1 1.0 7.2 1.5 7.5 5.4.292 4.1-3.6 6.0-7.1 5.8-2.8-.193-7.1-2.3-7.6-5.4-.765-4.5 3.6-4.8 7.2-5.8M141.8 417.0c-.053-5.4 10.8-11.9 12.8-5.6.643 2.0-4.5 11.0-6.2 11.7-4.5 1.7-5.1-2.3-6.6-6.0M231.2 507.6c-3.6 3.3-14.7 12.5-13.9.126.5-7.9 14.8-7.5 13.9-.126M411.5 543.2c1.2-5.2 18.5 3.8 12.7 10.4-1.9 2.2-7.0.211-8.9-1.1-3.8-2.6-3.9-5.0-3.7-9.3M315.1 431.2c.675-2.3 1.4-6.4 3.6-7.9 4.0-2.6 7.5 1.3 7.5 5.6.001 7.9-9.0 10.5-11.1 2.2M272.2 524.6c4.4 1.0 14.5 11.9 8.6 16.4-5.5 4.2-13.0-13.1-8.6-16.4M276.4 441.9c5.7.46 13.7 9.8 4.7 11.3-7.0 1.1-15.1-9.0-4.7-11.3M328.7 485.0c1.4-4.8 15.7.35 14.9 5.7-.428 2.8-6.2 3.5-9.3 2.7-4.5-1.1-5.7-4.0-5.6-8.4M159.8 212.3c.104-6.3 12.2-8.8 13.1-2.5.803 5.7-13.2 11.8-13.1 2.5M324.7 550.0c.874-3.1 1.2-6.9 5.2-7.4 4.5-.48 4.4 3 3.8 6.6-1.4 9.8-6.9 10.3-9.0.803M133.3 287.4c-6.3 1.4-17.8-10.7-10.8-13.3 4.9-1.8 10.8 9.6 10.8 13.3M213.9 382.0c-3.2 1.5-3.9 2.4-6.4-.052-2.1-2.1-2.0-8.1-.21-10.4 7.0-8.6 6.9 7.0 6.6 10.5M240.1 364.5c3.3.427 13.3 9.8 8.1 13.6-6.3 4.6-9.9-9.8-8.1-13.6M312.7 367.0c-2.4 9.3-8.5 3.0-8.1-4.0.553-11.3 6.8-1.4 8.1 4.0M349.7 517.8c4.1 1.7 9.7 17.4 3.8 18.3-6.6.95-4.4-15.0-3.8-18.3M298.2 509c4.7-1.5 6.4 8.3 3.7 10.2-6.0 4.0-4.7-7.8-3.7-10.2\" transform=\"translate(35 89)\"></path><path d=\"M253.4 481.8l-.181 3.9c.059-1.3.119-2.6.18-3.9M328.7 485.0c-.026 1.1-.054 2.3-.084 3.4.026-1.1.056-2.2.084-3.4M850.9 465.2c9.7-.314 20.7-3.9 30.3-2.8 2.6.323 8.7.99 4.5 4.9-2.0 1.8-11.7.907-14.6 1.5-17.9 3.8-38.3 6.2-56.7 5.9-8.6-.148-17.3-.84-25.9-1.2-8.6-.456-9.4-3.9.232-5.0 10.0-1.1 20.4-.727 30.5-.74 10.6-.013 21.2-1.7 31.8-2.4M872.4 441.6c-.942 2.6-1.7 8.8-5.3 9.2-5.0.565-5.8-8.1-5.7-11.2.226-3.8 1.6-10.1 6.3-8.8 4.0 1.1 4.4 7.8 4.7 10.9M841.8 439.6c.739-2.8 1.1-9.3 5.1-9.5 4.5-.245 5.8 6.5 5.8 9.7-.03 3.0-1.1 8.8-4.7 9.5-4.9.961-5.3-6.4-6.1-9.7M790.8 444.8c-1.4 3.4-2.4 8.2-6.9 5.8-3.5-1.8-4.0-9.1-3.3-12.5.688-3.4 2.1-7.4 6.1-5.9 4.6 1.8 4.1 8.7 4.1 12.5M829.4 441.6c-4.3 13.1-12.2 4.2-9.2-5.5 3.1-10.2 8.8-.295 9.2 5.5M808.3 442.2c-1.2 2.3-2.4 7.3-5.7 6.7-3.9-.646-4.1-8.3-3.6-11.1.381-2.4 1.5-6.6 4.8-6.6 4.8.078 4.4 7.9 4.5 10.9M894.9 444.8c-3.2 7.2-7.6 1.0-6.2-4.1 2.1-7.6 6.0-.87 6.2 4.1\" transform=\"translate(35 89)\"></path><path d=\"M815.8 467.6l-10.5-.04c3.5-.665 7.0-.924 10.5.04M885.9 462.3l-9.1.06c3.0-.917 6.1-.937 9.1-.06M850.9 465.2l-7.3.492 7.3-.492M790.8 444.8c-.022-1.7-.046-3.5-.067-5.2.905 1.7.842 3.5.067 5.2M810.0 474.7l4.2.038-4.2-.038M786.2 473.4h4.3-4.3M798.0 467.8l-5.9.493 5.9-.492M825.0 467.6l-5.9.012c1.9-.832 3.9-.856 5.9-.012M808.3 442.2c-.049-1.8-.097-3.6-.143-5.4.05 1.8.096 3.6.143 5.4M862.2 464.5l-5.2.473 5.2-.473M894.9 444.8l-.169-4.6.169 4.6M872.4 441.6l-.32-3.3.32 3.3M829.4 441.6l-.235-3.4.235 3.4M202.8 103.1c-4.7-1.2-5.6-7.9-4.9-12.0l2.6-5.9-1.0-2.2c.436-4.0-.68-5.8 4.0-4.2 8.7 3.0 10.1 24.1-.71 24.4M273.6 90.1c3.9-.31 11.0 4.2 7.1 8.7-2.4 2.7-10.4 1.4-13.6 2.0-4.3.761-8.8 1.8-6.5-4.6 1.8-5.0 8.4-6.1 13.0-6.0M269.4 120.6c-4-3.2-2.2-17.8 3.8-15.1 6.2 2.7-.535 13.0-3.8 15.1\" transform=\"translate(35 89)\"></path><path d=\"M197.9 91.0c0 1.5-.001 3.0-.004 4.6-.834-1.5-.808-3.0.004-4.6M202.8 103.1c.815-.023 1.6-.047 2.4-.068-.819.0-1.6.047-2.4.068M696.6 523.7c-.374 6.6-7.5 1.7-7.0-2.7.92-8.0 5.4-.095 7.0 2.7\" transform=\"translate(35 89)\"></path></g></g></svg>", "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1024 768\"><g fill=\"none\" fill-rule=\"evenodd\" stroke=\"none\" stroke-width=\"1\"><path fill=\"ACC\" d=\"M662 292c-7.6 14.9-15.7 29.4-23.8 44.1-4.3 7.7-18.2 39.8-21.8 41.0-3.8 1.3-27.5-12.6-34.3-15.3-12.0-4.8-23.5-9.4-36.1-12.4-14.1-3.3-28.3-5.8-43.0-4.5-6.4.546-17.0 2.0-10.6-6.9 4.6-6.5 9.1-12.6 15.4-17.3 4.5-3.4 11.3-9.8 16.7-12.1 5.6-2.4 13.9-1.8 20.0-1.7 6.5.155 37.8 9.9 39.5-.257 3.1 2.9 5.0 1.7 8.7 3.1 4.1 1.5 6.6 4.7 10.7 6.5 2.6 1.2 7.5 6.0 10.5 6.0 3.9.039 4.9-3.2 7.7-5.6 6.3-5.3 14.7-8.9 21.5-13.5 6.0-4.1 11.7-8.4 18.7-11.0zm-68.7-118c-.536 6.8 1.3 13.1 1.2 20.1-.02 3.0-.158 6.1.77 9.0.835 2.6.252 7.3.695 10.1-7.8-2.3-22.3-5.9-30.2-2.6-7.6 3.0-8.5 17.2-8.8 24.1-.183 4.6 1.9 11.9.321 16.4-.737 2.0-.743 2.7-.697 2.9l.006.0c-.15-.077-.762-.076-2.9 1.4-2.1 1.5-4.6 2.3-6.8 4.0-3.8 3.1-4.5 6.6-6.4 11.1-1.8 4.3-6.7 8.2-12.2 8.0 4.4-7.9 10.5-15.4 7.0-24.8-2.6-7.0 1.9-15.3 5.6-22.1 1.2-2.2 14.6-19.2 8.6-20.4-3.8-.782-12.7 17.3-14.4 20.4-4.7-3.1-6.8-7.1-3.2-11.9 2.7-3.6 6.2-6.8 8.9-10.6 4.4-6.2 8.7-13.6 13.9-19.1 9.2-9.6 25.2-16.2 38.5-16.3zm-36.7 80.2c.05.0.029.0.006.0l-.007-.017zm160.4-90.7c5.8 5.6 13.3 10.3 19.0 16.2 4.9 5.1 11.6 13.8 14.0 20.7-12.1 2.3-32.2 9.4-37.1 22.2-18.8-17.3-26.1 14.3-29.8 27.5-11.0-4.7-8.8-20.6-8.6-29.9.113-7.3 4.5-16.0-6.0-16.6-7.9-.45-15.7 2.8-22.9 5.8-8.9 3.8-18.4 9.4-25.6 16.0L612 219.5c12.4-6.9 18.8-20.2 26.1-32.5 2.3-3.8 5.4-8.2 7.1-12.4 1.1-2.9 1.9-8.7 3.2-11.3 2.0-4.0 21.7-5.1 26.9-6.2 13.7-2.7 30.2-4.4 41.4 6.3z\"></path><g fill=\"INK\"><path d=\"M645.8 220.7c5.0-.26 10.1.877 15.2.381l-13.2-11.5c-1.9 3.4-2.0 7.3-1.9 11.1zm-120.7-79.0c-13.1.058-29.2 6.6-38.3 16.3-4.8 5.1-8.8 11.9-12.9 17.7-2.7 3.8-5.4 7.5-8.7 10.9-4.8 4.9-3.4 6.0 2.0 9.7 1.7-3.2 10.9-20.6 14.7-19.8 5.8 1.1-5.4 19.5-6.6 21.8-3.6 6.7-9.5 16.2-6.9 23.3 3.5 9.4-1.5 14.7-5.9 22.8 4.6.135 5.0-1.6 6.6-5.6 2.0-5.0 4.2-9.3 8.6-12.8 3.3-2.7 8.8-3.8 10.4-7.1 1.9-4.0.727-12.0.885-16.5.24-6.8.258-23.0 7.8-26.1 7.9-3.1 22.1-.183 29.9 2.1-.967-6.0-4.0-9.9-3.9-16.7.045-7.0 1.9-13.3 2.5-20.1zM423.9 253.8c6.8-2.1 13.4-4.4 20.5-5.9 7.4-1.5 7.9-3.3 12.0-9.6 3.1-4.8 7.0-8.5 6.1-14.4-.576-3.7-2.6-5.6-2.0-9.8.386-2.6 1.6-5.5 2.5-8.0 1.0-3.0 3.3-6.5-1.9-6.7-2.9-.084-3.0 1.4-5.0 4.0-3.6 4.7-7.8 9.0-11.6 13.6-6.7 7.9-13.8 16.3-21.3 23.6-8.2 8.0-15.3 17.7-20.6 28.1-.984 1.9-6.9 13.1-4.4 15.3 2.3 2.0 15.3-2.6 17.7-3.2 10.2-2.3 21.9-3.2 31.5-7.5 4.9-2.2 15.8-4.8 19.7-8.2 3.6-3.1 3.4-10.8 1.3-15.3-5.8 3.6-48.4 17.4-44.6 4.4zm128.1-62.9c6.8-6.2 15-11.1 23.4-14.8 7.5-3.3 17.0-6.9 25.4-6.4 10.5.712 6.1 9.1 6.0 16.4-.05 9.5-4.2 23.3 7.1 28.3 3.7-13.2 11.6-44.6 30.4-27.2 4.8-12.7 22.0-17.0 34.1-19.4-2.1-6.4-8.8-12.2-13.4-17.1-5.7-6.0-10.3-13.1-16.1-19.0-11.4-11.7-32.1-7.9-46.6-5.0-4.8.974-18.8 2.1-21.1 5.7-1.4 2.2-.647 7.6-1.7 10.3-1.5 3.7-4.0 7.2-6.1 10.6-7.4 12.6-15.1 25.3-27.9 32.5l6.3 5.0zm41.9 68.0c-6.7 2.6-11.7 6.9-17.8 10.6-7.3 4.4-15.8 8.6-22.4 14.1-2.3 2.0-3.7 5.4-7.0 5.7-2.8.196-7.2-3.1-9.8-4.3-4.2-1.9-8.3-4.9-12.6-6.6-3.5-1.4-5.0-1.1-8.1-3.9-1.7 10.2-32.9.666-39.4.51-6.0-.143-14.3.575-20.0 3.0-5.3 2.3-9.5 7.4-14.1 10.9-6.3 4.7-12.3 9.5-16.9 16.1-6.3 9.0 3.2 6.4 9.6 5.9 14.6-1.2 28.8 2.2 42.9 5.5 12.5 3.0 25.0 6.6 37.0 11.4 6.7 2.7 13.9 5.2 20.3 8.8 3.3 1.8 8.8 6.4 12.6 5.1 3.5-1.2 7.0-11.3 9.2-15.4 4.1-7.8 8.5-15.5 12.8-23.3 8.1-14.7 16.1-29.2 23.7-44.2zm-83.5 194.7c4.1-2.4 11.0-1.7 15.6-2.7 5.2-1.1 10.4-2.9 15.4-4.9 5.0-1.9 9.8-3.9 14.4-6.4 2.1-1.1 4.9-2.2 6.8-3.7 1.5-1.2 2.1-3.5 3.5-4.7 3.7-2.9 4.8-1.1 5.3-6.8.55-6.2-2.9-9.7-7.2-14.3-3.8-4.1-8.9-7.7-13.8-10.6-2.1-1.2-4.4-2.7-6.6-3.9-3.3-1.8-7.7-4.9-9.5-.966 3.6.93 4.4 5.5 1.1 7.2-1.8.918-4.5-.43-6.5.546-3.1 1.5-6.1 5.7-8.8 7.9-8.8 7.4-17.2 10.2-28.8 10.8-24.1 1.2-49.4-1.5-73.0-5.0-6.0-.922-12.1.077-18.3-.143-5.9-.214-12.2-1.5-18.1-2.5-11.3-1.9-23.2-3.5-34.4-6.4-13.4-3.4-27.0-7.9-39.6-13.7-12.1-5.5-25.8-14.7-39.5-15.4 5.8 5.7 14.5 7.8 21.5 11.6 5.7 3.0 14.6 5.0 18.2 10.0 2.3 3.2 3.5 9.3 5.3 13.1 1.9 4.2 3.7 8.6 5.6 12.9 1.8 4.3 3.7 8.7 5.2 13.2.919 2.7 1.3 8.5 3.4 10.4 3.4 3.0 15.0 4.3 19.7 5.4 8.7 1.8 18.6 1.6 27.5 1.7 3.6.054 7.3.556 10.8.624 4.9.094 4.4-.76 4.3-5.0-.04-2.5.012-7.2 3.4-5.1 2.3 1.4.73 7.8.297 10.1 19.6 1.9 40.1 2.9 59.6 2.2 19.2-.643 37.7-3.1 56.7-5.3zm88.6-45.0c3.4-24.8 7.6-50.1 12.4-74.7 4.7-24.8 10.5-49.3 16.9-74.1l-12.7-3.0c-.158 5.2-1.9 9.7-2.6 14.9-1.0 7.1-3.0 14.1-4.2 21.2-2.2 13.5-6.4 26.8-10.1 40.0-3.7 13.4-5 27.3-8.4 40.9-2.8 11.1-4.2 23.4-5.8 34.9-3.8 27.8-9.3 55.7-13.4 83.5-3.9 26.1-4.3 52.7-4.0 79.0.138 16.0 2.5 32.1 2.4 48.2-.031 3.9.304 7.9.511 11.9.146 2.8-1.3 10.5-.083 12.9.809 1.4 4.2 2.8 5.5 4.9 1.9 3.2 2.3 7.1 5.4 9.6 2.5-10.2 1.3-23.7.782-34.1-.535-10.0.505-20.4.71-30.6.4-20.0 1.4-39.7 2.4-59.7 1.1-21.9 4.3-44.4 7.4-66.2 2.8-19.8 4.7-39.9 6.9-59.6zm-92.7-311.8c-1.3-.127-2.7-.254-4.1-.383.2 2.8-.406 7.5 1.6 9.0 1.5 1.1 4.6.769 6.5 1.1 6.1 1.2 13.2 2.2 19.3.017 2.3-.85.8-2.1 4.1-1.6 3.9.668 2.4 1.2 3.6 3.7.874 1.8 1.3 5.1 2.3 7.3 1.3 3.0 4.0 8.4 2.8 11.9-1.1 3.4-5.2 4.4-7.0 8.3-1.3 2.8-1.0 7.0-1.6 10.2-.914 4.2-2.0 8.4-2.5 12.7-.643 5.4-.423 11.7 6.2 12.6 6.2.78 10.6-1.2 14.8-5.7 7.9-8.6 17.0-20.8 21.7-31.7.547-1.2 1.8-3.3 1.7-4.7-.371-2.6-.533.0-1.3-1.8-.815-1.7-2.0-3.4-2.8-5.3a104.5 104.5 0 01-5.7-22.1c-.492-3.4-.657-6.7-.572-10.2.027-1.1.735-4.7.313-5.5-.43-.819-2.6-1.1-3.3-2.0-1.2-1.5-3.5-5.7-4.9-6.8-1.7-1.3-5.7-.288-6.4-3.0-1.1-4.4 26.0-11.5 13.3-17.4-9.4-4.3-24.0 17.8-27.3.34-.575-3.0.52-7.1-.807-9.9-1.4-3.0-5.4-4.2-8.2-5.7-3.5-1.9-7.1-3.8-10.6-5.9-2.3-1.4-5.7-5.2-8.3-5.5.994 5.1-.911 10.2-.943 15.3 5.4-1.4 9.2-1.5 14.6 1.1 2.5 1.2 12.2 8.3 7.3 11.7-3.9-2.3-8.2-4.3-12.6-5.7-1.7-.545-3.9-1.2-5.7-1.3-4.3-.087-3.7.365-5.3 3.6-1.5 3.1-1.2 11.3-4.6 13.3-3.5 2.0-.811-.828-3.8-.159-1.7.382-3.6 1.6-5.1 2.3 2.1 2.3 6.5 4.4 7.9 7.1 2.0 3.8 1.3 11.6 1.6 15.8 2.7-.982 5.6-1.0 8.4-1.7 2.6-.686 6.2-3.6 6.5.71.3 4.8-7.3 6.1-10.8 6.1zm35.7 128.1c.214-4.2.448-8.4.916-12.5.316-2.8 2.9-10.9 1.4-13.4-1.6-2.6-7.1-2.8-9.7-3.5-5.0-1.2-9.9-2.2-15.0-3.0-4.7-.75-9.2-.909-13.9-1.1-5.2-.235-6.4-1.6-7.6 4.1-.904 4.5-2.1 9.2-2.2 13.8-.159 4.3 1.1 8.0-3.1 11.0 9.4 0 21.7-8.3 30.3-.888 12.3 10.7-9.1 13.8-14.7 16.2 4.6 2.2 11.6 4.0 13.8 9.2 2.4 5.8-1.1 8.3-6.6 8.7.518 2.2 2.5 3.7 3.0 6.4.865 3.9-1.9 2.6 1.6 5.7 4.7 4.0 14.4 6.7 20.2 9.3a81.9 81.9 0 004.1 1.7c2.1 1.9 3.7 1.5 4.8-1.1 2.9-1.8 5.6-6.0 8.2-8.5 5.8-5.4 12.3-10.1 19.2-14.0-2.8-1.1-6.3 1.5-9.1.191-2.2-1.0-1.3-2.9-2.7-4.4.537-1.8-.03-2.5-1.7-2.0a4.0 4.0 0 01-2.3-.425c-1.4-1.7-2.0-2.3-2.1-4.9-.098-2.8 1.5-3.8 2.1-6.1 2.0-1.4 2.0-2.7-.14-4.1a9.7 9.7 0 01-1.4-4.6c-.408-6.2 5.3-8.7 9.6-12.1-7.8-.859-7.5-10.0-2.1-14.0 5.6-4.1 17.4-2.4 24.2-1.5 1.4.194 5.2 2.0 6.6.852.8-.71.2-6.7.297-7.7.092-2.4.676-5.2.293-7.6-.803-5.0.898-2.4-2.7-2.6-8.5-.333-19.5 7.1-27.0 10.6-8.4 3.9-13.8 4.5-13.9 14.3-.084 9.2-2.6 18.5-3.8 27.6-.497 3.9-.852 24.7-8.1 17.0-2.8-2.9-1.0-7.5-.808-11.1.287-5.0.117-10.1.29-15.2zM69.7 535.6c4.1.742 10.9-1.6 15.5-1.9 7.9-.438 16.1-1.1 23.9-2.8 6.1-1.2 13.0-2.4 16.3-8.3 2.9-5.2 3.9-11.9 5.5-17.6.842-3.0 3.0-7.5 3.0-10.6 0-4.1-.556-3.3-4.8-5.5-5.4-2.8-10.7-6.8-16.5-8.4-1.7-.347-3.5-.686-5.3-1.0-2.2-1.3-3.5-.677-3.8 1.9-2.2 2.3-3.5 6.7-5.4 9.4-4.2 6.3-9.3 10.6-16.0 14.2-11.9 6.5-23.1 11.5-35.9 15.8-7.0 2.3-13.5 5.6-20.5 8.2-5.5 2.0-13.1 2.7-17.4 7.3-4.8 5.2 2.5 7.1 6.6 10.6 3.3 2.8 3.4 3.5 8.0 2.1 3.4-1.0 6.4-3.0 9.7-4.4 11.2-4.6 24.8-7.7 37.1-9.1zm257.4 82.9c-4.1-.91-8.3-1.8-12.5-2.7 4.1 7.7 12.8 18.9 6.5 27.9-2.3 3.3-6.2 4.2-9.6 5.9-4.1 2.0-8.0 4.6-12.0 7.1-16.3 10.0-32.9 20.2-50.1 28.8 5.3 1.7 13.6 2.9 19.2 1.4 6.4-1.7 12.4-5.8 19.0-7.5 11.8-3.1 24.4-5.8 36.5-7.5 9.8-1.3 34.6 1.6 33.4-13.1-1.1-14.1-9.5-27.5-12.0-41.5-6.1 1.3-12.0 1.1-18.3 1.2zm250.2-225.8c4.7-23.4 7.6-47.3 13.2-70.6 2.8-11.6 4.8-23.4 7.5-35.0 1.2-5.4 2.2-10.8 3.4-16.2 1.2-5.4 3.9-10.5 4.6-16.1-4.5 1.1-5.6 11.6-7.0 15.5-2.5 7.2-5.3 14.1-8.5 21.0-5.1 11-10.7 21.6-16.5 32.2-6.1 11.2-12.7 22.0-20.4 32.3-2.5 3.3-5.9 6.0-7.6 9.7-2.5 5.8-3.6 12.7-6.1 18.8 1.7.878 6.1 1.0 8.3 1.5 3.9.778 6.7 1.4 10.4 3.3 6.6 3.3 12.2 7.2 16.7 13.1 1.1-3.0 1.4-6.3 1.8-9.6zM391.4 572.0c-.08-22.6-.4-45.4-.03-67.8.103-6.2.61-12.9 1.5-19.1.567-3.8 3.9-12.1 1.7-14.0-1.8-1.5-11.7-.544-14.2-.6-4.7-.11-9.4-.32-14.1-.674 0 8.3 3.2 17.9 4.7 26.1 1.4 7.7 2.5 15.5 3.7 23.2 2.5 16.8 3.2 33.8 6.0 50.7 2.4 15.2 5.7 30.5 7.5 45.8.995 8.3 3.0 16.3 4.5 24.7.817 4.3 3.7 22.3 7.5 24.1.793-6.4-2.4-14.2-3.0-20.8-.599-6.7-1.0-13.5-2.1-20.3-1.2-7.9-1.9-16.1-2.4-24.1-.3-4.9-.392-9.8-.819-14.7-.308-3.5-1.6-9-.69-12.5zm117.8-302.4c.156-2.4-6.2-2.3-7.4-5.1-2.4-5.7 3.0-4.7 6.4-5.3-1.2-3.1-23.7-2.0-18.4-10.6 3.6-5.9 17.4 3.1 21.1-2.5 2.4-3.7-4.1-4.2-6.7-4.6-3.9-.564-13.2 1.2-12.9-3.8.385-6.4 18.4-10.8 23.4-12.7-.561-4.3-22.2 1.8-25.4 3.6-7.1 4.0-12.5 11.2-13.6 19.3-1.2 9.3 3.5 16.7 12.8 19.0 3.9.9 6.7 1.0 10.3 2.5 2.3.947 10.0 3.3 11.6.92l-1.4-.521zm127.5-58.2c.36-3.9 3.7-11.5-.152-14.1-5.4-3.6-7.6 2.3-8.9 6.0-1.5 4.4-7.8 15.3-2.2 18.0 1.2.644 7.3-.105 8.4-.53 2.9.78 3.9-.34 2.9-3.3v-6.0zM504.3 534.2c-.34-10.9 4.5-24.0 7.3-34.7 3.1-12.1 4.8-24.5 8.1-36.4-3.7.446-7.4.81-11.1 1.5-4.9 1.0-5.0.854-4.7 5.7.535 7.3-.166 14.5-.546 21.9-.761 14.7 1.0 29.6-.14 44.3 1.1.2 1.4-.484 1.0-2.2zM642.6 247.8c12 1.8 23.4 5.6 34.4 10.7 6.0 2.8 12.6 5.8 19.3 6.9 7.4 1.2 15.3.664 23.0 1.1 2.6.17 9.7 1.4 12.3-.106 2.5-1.5 2.3-4.2 2.5-7.3.316-8.1-3.3-16.1-6.6-23.4-2.8-6.2-4.9-11.0-9.4-16.4-5.6-6.9-10.6-14.4-15.9-21.6-4.0-5.4-8.0-10.8-12.1-16.2-2.9-3.8-2.7-5.2-7.1-4.8-4.3.43-8.6 2.9-12.7 4.3-6.0 2.0-13.3 3.1-18.9 6.3-3.5 2.0-3.7 2.4-3.6 6.0.039 3.3 1.1 7.5 3.1 10.1 4.2 5.4 11.1 8.4 17.1 11.1 3.4 1.5 6.4 3.8 9.5 6.0 3.3 2.3 10.0 3.7 12.5 6.4 7.3 7.8-6.0 6.2-9.8 6.0-8.1-.51-16.1-.433-24.3-.439-8.9-.006-17.7-.421-26.5-.13-5.1.17-11.0-2.4-14.4-6.8-1.6-2.1-2.2-4.1-4.3-6.2-2.7-2.8-5.1-5.8-8.5-8.1-5.5-3.6-15.5-5.6-22.1-4.3 2.3.329 13.4 4.0 8.5 8.8-.593.5-7.7.953-9.2 1.6-2.7 1.2-6.3 3.1-7.9 5.8 4.7-.799 22.4-1.7 13.4 7.4-2.2 2.2-8.5 4.4-3.1 6.8 1.2.548 3.7-.228 5.3.267 2.3.735 4.3 2.7 6.5 3.7 6.3 2.9 15.0 4.8 21.6 4.1 9.1-.904 18.6.723 27.6 1.9zm-241.6 275.4c.31 13.1-.163 26.3.117 39.5.3 14.0 2.1 27.8 2.9 41.8.773 12.4 2.4 24.7 3.8 37.1.788 7.1 1.6 14.0 2.9 21.1 1.1 6.6 1.3 12.5-6.6 14.3-15.2 3.4-17.5-18.4-20.5-27.6-4.3-13.7-7.2-28.2-9.3-42.4-4.0-26.5-9.4-52.7-11.5-79.5-1.2-16.4-3.1-32.8-4.2-49.3-.209-3.2.615-8.2-2.2-9.6-1.7-.864-6.4-.872-8.5-1.4-5.9-1.7-11.5-4.3-17.3-6.9 4.1 21.7 5.5 43.3 8.6 65.2 1.6 11.6 4.8 23.6 7.5 35.1 2.8 11.8 3.4 24.6 6.7 36.2 1.4 5.1 2.6 7.1.57 12.4-2.5 6.4-.865 7.9 2.3 14.3 5.9 11.6 10.4 25.3 9.4 38.4-.82 10.7-8.9 16.3-18.9 19.2-12.5 3.6-25.6 3.1-38.3 7.2-10.9 3.5-22.1 6.2-32.8 10.9-4.3 1.9-8.3 4.1-13.1 4.5-6.5.476-10.9-3.3-17.1-4.1-3.8-.494-9.5 1.3-11.7-2.7-1.7-3.2.233-10.2 2.4-12.8 6.2-7.2 18.7-13.6 27.1-17.9 9.6-4.9 19.0-11.1 28.0-17.5 5.4-3.8 10.9-7.5 16.4-11.4 3.5-2.5 4.9-2.5 4.5-6.6-.293-3.2-1.7-6.4-2.0-9.7-.196-2.5.698-6.0-.508-7.6-.887-1.2-4.2-2.0-5.5-3.0-4.7-3.3-5.8-7.5-8.0-12.7-4.9-11.7-10.6-23.1-15.3-34.9-10.2-25.3-16.4-52.0-24.9-77.9-8.6-26.4-16.4-54.2-21.2-81.6-6.3 1.9-12.4 10.5-17.5 14.8-6.8 5.7-13.9 11.3-20.6 17.2-11.0 9.6-22.2 19.1-31.3 30.7-4.4 5.5-8.0 11.6-11.9 17.4-2.3 3.3-4.4 7.2-6.9 10.4-.4.5-.41 1.5-.842 2.0-.95.9-2.7-.322-3.3.317-3.7 3.9-3.7 15.0-4.8 20.2-1.6 7.1-3.4 15.3-9 20.2-8.6 7.6-24.4 8.7-35.3 9.1-13.9.506-27.5 4.4-40.8 8.5-6.1 1.9-12.2 4.2-18.4 6.1-3.5 1.0-7.6 3.2-11.4 2.8-4.6-.504-8.2-4.3-11.6-7.2-5.3-4.6-10.3-9.1-10.2-16.7.1-7.9 4.5-14.0 11.3-18.0 13.1-7.6 27.9-12.6 42.1-17.9 5.4-2.0 10.1-4.2 15.3-7.0 7.3-3.8 15.8-7.0 22.3-12.1 1.9-1.5 9.0-6.1 9.6-8.5.078-.31-1.6-3.9-1.6-4.5-.017-1.4.862-3.0 1.4-4.3 3.4-8 9.1-15.7 13.4-23.2 7.9-13.8 16.0-27.7 25.2-40.7 18.4-25.9 39.2-51.2 61.6-73.9 10.9-11.0 20.3-23.5 31.4-34.4 4.3-4.3 9.0-7.8 14.4-10.6 6.0-3.1 12.7-3.7 19.7-4.6 16.7-2.3 30.7 2.6 46.4 6.9 14.8 4.0 29.7 7.5 44.6 11.7 16.4 4.6 32.6 9.1 49.0 14.2 8.7 2.7 17.7 4.3 26.5 6.9 4.2 1.2 20.2 9.1 23.7 6.5-11.1-5.2-22.4-9.9-34.3-13.1-3.5-.925-5.7.1-5.6-3.9.071-2.1 2.5-5.1 3.4-6.9 2.1-4.3 4.5-8.5 6.6-12.8-7.5 2.1-27.7 9.5-33.4 1.8-5.9-8.0-.98-23.7 2.7-31.5 9.7-20.4 26.2-37.5 42.3-52.9 3.4-3.3 10.9-7.6 12.8-11.9.565-1.2-.664-3.1.61-4.8.757-.997 3.8-1.6 5.0-2.7 4.4-3.9 7.9-12.1 11.0-17.3 3.2-5.3 6.0-11.2 10.1-16.0 6.5-7.8 13.3-16.2 24.0-18.1 5.2-.905 10.7-.422 15.8-2.2 6.0-2.1 11.8-5.6 17.9-7.8-1.5-3.1-2.7-8.0-5.6-8.4-2.8-.329-6.9 2.1-10.2 2.0-4.7-.026-8.7-.784-13.3-1.6-5.0-1.0-6.7-.82-8.5-6.3-1.9-5.7-1.4-12.4-1.4-18.4.007-2.9.587-6.5.338-9.4-.373-4.3-1.2-4.4-4.6-7.2-4.2-3.4-9.4-7.9-4.2-13.9 2.8-3.2 8.5-.717 11.0-4.1 2.5-3.5 2.4-12.3 3.1-16.5-7.7 3.8-4.9-10.4-4.9-13.9-.002-5.0-3.3-14.0 1.4-18.1 2.2-1.9 3.9-.335 6.4-1.4 2.9-1.2 4.7-4.6 7.8-5.8 6.1-2.5 12.5.524 18.8.014 7.3-.585 14.4-1.7 21.8-.542 3.4.553 4.9 1.8 7.8 3.3 2.8 1.4 5.7 1.8 8.7 2.7 2.7.817 5.1 1.2 6.9 3.6 1.4 1.8.867 5.0 2.3 6.6 1.4 1.6 4.3 1.3 6.0 3.2 1.6 1.8 2.6 4.8 3.5 7.1 1.1 3.0 1.3 4.2 3.3 6.6 1.7 2.1 4.3 3.8 5.8 6.2 3.5 5.7 3.6 14.0 2.4 20.5-.383 2.2-3.5 7.8-3.0 9.7.475 1.7 3.4 1.3 4.8 2.4 1.1.974 2.2 5.3 3.1 5.5 1.9.572 4.4-3.3 5.9-3.9 2.6-1.0 3.7-2.0 5.1 1.7 1.0 2.8-.424 6.7-1.2 9.5-1.0 3.4-2.1 7.6-4.7 10.3-3.1 3.1-5.6 1.4-9.1 3.0-5.1 2.5-3.6 10.3-10.0 12.5-6.0 2.1-12.7-4.5-17.3-7.6.953 7.4 4.5 14.7 2.8 22.3 13.9-5.4 27.8-13.2 43.0-14.9 7.7-.874 15.6-1.9 22.9 1.3 8.5 3.7 13.8 12.1 19.6 19.0 10.9 13 22.1 25.6 32.5 39.0 9.6 12.3 17.7 26.5 28.2 38.0 10.7 11.6 18.8 30.6 17.6 46.8-.106 1.4-1.2 4.7-1.0 6.3.138 1.2 1.2 2.7 1.2 3.7-.06 3.2-1.1 5.1-4.2 6.9-5.4 3.1-13.4 4.7-19.5 5.5-8.1 1.0-18.0 1.1-26.2.04-8.3-1.1-15.7-5.8-23.4-8.6-6.7-2.4-13.5-4.0-20.6-5.6-3.9-.877-8.2-3.3-10.6-.955-2.2 2.1-2.6 13.2-3.2 16.1-5.6 31.8-12.3 62.7-18.2 94.4-6.7 35.9-11.2 71.9-15.9 108.2-4.2 32.9-5.6 66.3-6.5 99.2-.453 15.7-.518 31.2-.422 46.9.054 8.8 4.4 38.2-8.6 39.3-7.6.664-13.8-10.3-15.8-16.3-3.0-9.0-4.6-18.7-5.1-28.1-.997-19.1-2.3-38.3-3.0-57.5-.837-20.7.228-41.9 1.9-62.6 1.7-20.8 6.0-41.3 7.3-62.2-3.9 5.6-5.2 6.7-11.8 9.2-6.9 2.5-13.6 5.6-20.6 8.0-2.3.822-6.1 1.3-8.0 2.6-3.6 2.4-1.2-.335-2.3 4.5-1.2 5.1-1.4 11.3-1.7 16.6-1.5 24.9-8.4 49.6-11.6 74.4-.768 5.9.328 31.3-9.9 23.3-7.9-6.1-7.7-25.5-8.9-34.5-1.5-12.0-.665-24.5-.428-36.6.27-13.8.503-28.3 3.8-41.9-5.9-1.0-14.1 1.7-20.0 2.2-5.1.4-10.2.655-15.4.937-12.2.671-24.8 1.2-37.2.967-2.2-.044-17.0-2.1-18.9-.445-.613.5-.8 7.9-.915 8.9-.435 3.4-1.0 6.8-1.4 10.2-1.4 10.8-2.6 22.5-2.2 33.4z\" transform=\"translate(67.9 33.0)\"></path><path d=\"M620.5 626.6c9.3 3.6 19.2 4.9 28.6 8.2 8.4 2.9 16.2 6.9 24.4 9.9.485-3.8.742-10.3-.676-13.9-2.0-5.1-7.2-5.2-12.4-7.0-12.6-4.4-25.9-5.3-38.5-10.5 2.1 4.1 1.1 9.6-1.3 13.3m161.0-13.4c-20.1.59-39.3 5.2-59.2 8.1-9.6 1.4-19.3 2.6-29 3.9-3.7.506-10.5-.09-13.2 3.1-2.2 2.6.215 11.7-.78 15.6 4.0.3 11.3-3.5 15.7-4.1 6.8-.979 13.6-2.3 20.6-2.7 11.0-.694 21.8-1.2 32.8-2.5 11.1-1.2 21.9-3.5 33.2-4.4 5.4-.412 7.6.615 8.0-5.1.127-2.2.437-6.0-.197-8.2 1.0-2.7.114-4.0-2.6-3.9a15.8 15.8 0 00-5.3.29M742.6 594.8c5.4-.51 10.9-1.2 16.3-1.5 1.1-.063 6.7.275 7.6-.755 1.2-1.4-.148-6.7-.386-8.4-.81-5.6-1.7-8.8-7.8-8.8-5.1-.012-10.5 1.0-15.6 1.5-23.3 2.2-46.5 3.2-69.6 7.5 1.4 5.9 3 12.1 1.3 18.2 11.0.57 23.2-1.5 34.0-3.7 11.0-2.2 22.7-3.3 34.0-4.0m-36.9-56.3c-8.3.038-17.1 3.7-25.3 2.8-.123 1.5 2.5.261 3.2 1.6 1.5.004 2.0.51 1.6 1.5.028.6-.324 1.0-1.0 1.2-.363.0-.726.0-1.0.094-1.5.052-1.8 1.1-.781 3.2-.46 2.5.23 5.8.33 8.5 14.7-2.0 29.1-4.1 44.0-5.0 7.0-.424 14.0-.423 21.0-1.0 7.7-.636 16.1.728 23.7-.718 4.0-.773 3.6-.72 3.3-5.9-.18-3.1-.113-6.9-2.7-9.3-4.3-3.8-14.2-1.6-19.3-1.5-15.6.412-31.4 1.8-46.9 4.3m8.5 74.9c22.3-2.0 44.4-6.4 66.9-6.4-1.5-1.5-5.0-1.9-7.0-2.8-2.2-.986-4.3-3.0-6.5-3.9-4.4-1.7-8.9.674-13.4 1.7-10.9 2.5-22.1 2.5-33.1 5.0-11.3 2.5-22.8 4.8-34.3 6.1-5.4.614-11.3 1.8-16.8.41-.44-.316-.884-.632-1.3-.946-.475-2.0-1.7-2.5-3.9-1.6-2.7-.523-6.2.153-9.0.222-.112 1.1 10.1 4.5 12.0 5.4 4.6 2.0 7.8 3.5 12.8 2.6 11.2-1.9 22.3-4.3 33.8-5.8m-78.5-65.2c.872 3.4 4.5 1.8 7.6 2.2 4.2.501 8.4 1.9 12.5 3.0 7.4 2.0 14.9 3.9 22.3 6.0-.292-2.9.37-9.8-1.2-12.4-1.6-2.7-9.5-4.0-13.2-4.8-9.2-2.1-19.1-.921-28.5-.471.1 2.1.29 4.2.367 6.4m88.7 21.2c8.7-.743 17.5-1.3 26.3-1.6 10.0-.352 2.7-1.9 2.5-8.0-13.2 2.1-26.5 2.5-39.7 4.3-10.9 1.4-23.9 5.3-35.0 3.3-5.2-.988-10.6-1.3-16.2-1.9-5.2-.527-10.2-2.9-15.4-3.5-5.8-.685-11.8 2.6-17.6 3.4-2.4.369-3.0 2.0-4.2-.927-1.2-3.0 2.2-5.5 3.6-7.4 1.5-2.1.93 1.3 1.8-2.0.248-.94-.423-3.3-.546-4.3-.311-2.5-1.1-5.3-1.2-7.8-.116-2.3-.136-5.9 2.4-7.3 1.5-.836 2.6.384 4.0.147 10.5-1.8 23.0-1.9 33.7-.215 11.6 1.9 21.6-3.1 33.1-5.2 13.4-2.4 27.0-2.7 40.6-3.8 11.6-.876 32.8-5.4 37.2 9.4 1.2 4.2 3.0 15.7-.293 19.3-4.4 4.6-14.6 3.1-20.3 4.4.855 2.4 3.4 4.0 2.5 6.9 8.0.378 9.4 7.9 10.6 15.0 1.2 7.3-1.2 10.2 5.7 14.0 9.7 5.3 20.0 10.6 19.8 23.2-.095 6.3-.806 15.9-7.3 19.2-6.3 3.2-16.7 2.6-23.7 3.8-13.6 2.2-27.2 4.9-40.9 6.2-14.5 1.4-29.4 2.6-44.0 3.2-7.9.354-14.8 1.5-22.5-1.1-7.5-2.6-14.9-4.5-22.7-6.5-7.6-1.9-31.2-4.5-24.3-17.6 1.0-2.1 4.8-3.7 5.4-5.7.978-3.2-2.3-5.7-2.1-8.6.252-5.3 6.2-5.9 10.3-5.9-7.0-4.4 2.4-9.6 2.3-13.4-.1-6.6-8.3-10.9-8.8-16.5-1.1-13.5 41.8.558 48.4 3.4-5.0 7.5-28.6 1.0-35.7-.129.9 2.5 1.8 4.7 2.1 7.3.225 2.1-.578 4.5.157 6.6 1.1 3.3 1.1 2.7 5.2 3.6 3.0.674 6.0 1.4 9.0 2.1 4.6 1.0 11.9 4.0 16.5 3.8 4.0-.14 3.2 1.1 3.9-3.3.399-2.4-.282-4.9-.688-7.3-.85-4.9-2.0-9.6 2.2-13.1 4.1-3.3 12.8-5.0 17.8-6.1 11.2-2.6 24.1-3.3 35.7-3.1\" transform=\"translate(67.9 33.0)\"></path><path d=\"M777.8 484.8c-12.1-2.0-24.5-2.5-36.9-1.9.67 3.0 1.3 6.1 2.0 9.1 11.5-2.9 23.2-4.7 34.9-7.2zm-99.1 23.6c-4.8-.359-1.4 1.8-.28 5.0 1.4 3.9 1.1 8.9 1.5 13.0 14.3-5.4 30.9-8.6 46.1-10.4 7.2-.87 14.5-1.1 21.7-1.4 2.1-.11 9.8.789 11.4-.654 1.1-1.0.347-6.9-.772-8.3-6.0-7.0-29.6-.969-38.1-.333-13.9 1.0-27.6 3.5-41.7 3.1zm20.3-19.0c12.6 1.2 24.9 1.1 37.5 3-.96-8.0.188-10.1-8.9-10.5-8.1-.38-16.2-.687-24.3-.683-18.2.01-36.4-.338-54.6-.338v8.1c16.8-1.7 33.4 1.3 50.3.375zm-60.9 30.1c7.9-.034 15.5 2.9 23.5 3.7 4.7.468 3.2 1.0 6.6 3.4 5.1 3.7 6.6 1.7 6.0-3.3-2.1-17.2-23.9-13.3-36.5-14.3.825 4.1-1.0 7.5-3.8 10.4h4.2zm86.4-22.0c-11.5.187-23.0.84-34.4.602-5.1-.108-11.7-1.1-16.7-.249-3.6.638-6.7 2.5-10.7 3.2 5.9 3.1 8.9 1.0 15.1.308 6.2-.723 12.5-.71 18.7-1.0 10.2-.62 21.1-3.0 31.2-2.4.184-1.4-.875-1.5-3.1-.371zM633.3 534.8c-5.2-.011 1.9-6.0 2.9-6.6-5.8 0-7.2-3.5-5.5-9.1 1.5-5.3 2.7-3.6-1.2-8.0-3.0-3.3-3.4-5.7.083-9.4 3.6-3.7 10.9-2.7 14.1-5.8 5.4-5.3-1.5-15.8 5.9-19.9 5.1-2.7 13.3-2.4 19.0-2.9 5.4-.561 11.1-.67 16.6-.744 11.9-.164 24.4 1.8 36.3 2.9 4.3.402 9.2 2.1 13.5 2.1 4.3.005 8.9-.97 13.4-.858 5.2.132 10.3-.255 15.7.607 4.1.66 13.8 1.0 17 4.0 10.5 10.2-14.4 14.9-18.7 16.1 4.3 4.8 4.2 11.1 3.5 17.2 2.0 0 5.6-.908 6.7 1.4 1.3 2.9-3.6 3.6-4.8 4.0-6.7 1.9-14.6 1.4-21.6 2.1-13.9 1.4-27.6 2.2-41.4 4.8-6.7 1.2-13.3 2.8-20.0 4.1-1.1.217-2.3.39-3.4.52-1.7-.153-2.3.973-1.7 3.3-1.8.91-8.8-1.3-10.9-1.7-12.2-1.9-23.2-1.1-35.4 1.7zM881.5 654.2c-7.9 6.2-15.3 12.1-23.8 17.5 6.0-.189 26.2-9.8 23.8-17.5m-3.0-10.1c-4.3-3.7-8.6-3.3-13.9-4.4-4.9-1.0-9.7-2.8-14.6-4.0-3.8-.933-7.6-2.1-11.5-3.0-5.4-1.2-5.9.125-10.9 2.9-17.7 10.1-37.5 17.0-56.2 25.2 5.4 4.8 17.8 5.0 24.6 6.5 5.0 1.1 9.7 2.6 14.5 4.4 4.4 1.6 11.6 5.4 16.3 5.5 3.9.108 7.2-3.8 10.6-5.9 4.4-2.7 8.9-5.4 13.5-8.1 9.5-5.7 18.5-12.7 27.6-19.1m-80.1 40.9c-2.0-1.9-8.2-1.8-10.7-2.4-5.0-1.1-10.0-2.4-15.1-3.2-8.3-1.4-21.4-2.0-22.3-12.8-.752-8.9 10.0-11.0 16.4-14.1 9.5-4.5 19.2-8.7 29.0-12.8 9.1-3.7 18.4-6.9 27.7-10.2 1.8-.636 3.2-.548 4.7-2.0 1.1-1.1.81-3.3 2.0-4.5 2.9-2.7 6.7-1.3 10.2-.597 8.0 1.6 16.3 3.7 23.9 6.6 7.9 3.0 15.0 3.7 16.9 12.7 4.0-1.9 7.1-2.1 6.6 3.4-.142 1.6-1.3 3.4-1.6 5.1-.422 2.5.317 5.1-.1 7.6-1.5 9.1-13.8 15.8-21.4 19.4-9.3 4.4-21.5 10.9-32.0 11.8-11.1.92-23.3-3.4-34.4-3.8\" transform=\"translate(67.9 33.0)\"></path><path d=\"M656.0 533.6l-10 .063c3.3-.625 6.6-.632 10-.063M461.0 180.9l-3 5c.34-2.1 1.1-3.9 3-5M656.0 581.4c2.0.019 4.0.035 6 .054-2.0-.016-4.0-.034-6-.053M702.0 472.6l-7-.38 7 .38M662.0 533.6c-2.0-.02-4.0-.037-6-.056a10.8 10.8 0 016 .056M741.5 249.9l-.17-6c.058 2.0.113 4 .17 6M401.5 551.9c-.04-1.6-.082-3.3-.123-5l.123 5M456.0 470.4c1.3 0 2.6.002 4 .005-1.3 0-2.6-.003-4-.005M635.0 111.2l-5 .362c1.6-.12 3.3-.24 5-.362M761.0 476.4l-6-.04 6 .04M592.5 599.9c-.05-1.3-.102-2.6-.15-4l.15 4M594.5 548.9l-.108-4 .108 4M560.4 571.9l.144 4-.144-4M464.0 469.4l3-.041-3 .04M754.0 521.5l3-.13-3 .13M562.4 603.9l.17 4-.17-4M669.6 596.9l-.202 4 .202-4M554.3 1.1l-4.2-.538c1.4.3 2.9-.878 4.2.538M407.6 635.9l-.206-4 .206 4M731.0 523.4c1.0-.02 2.0-.043 3-.062-1.0.022-2.0.042-3 .062M391.4 280.9l.021 4c-.008-1.3-.014-2.6-.02-4M619.7 572.9c-.036 1.3-.071 2.6-.11 4-.547-1.3-.485-2.7.1-4M433.0 471.4h3-3M593.5 566.9l-.031-4c.01 1.3.02 2.6.032 4M798.0 685.4l3 .083-3-.083M762.0 558.4l2-.035-2 .035M737.0 561.4c.67-.003 1.3-.004 2-.005l-2 .004M347.5 567.9l-.12-3 .12 3M757.0 567.1c-.869.8-1.9.36-3 .416l3-.416M638.0 535.2c-1.3.624-2.6.71-4 .043l4-.043M725.0 569.4c-1.3-.01-2.6-.022-4-.034l4 .034M669.0 534.6l-4-.363 4 .363M593.4 583.9l.154-3-.154 3M731.0 526.2l-4 .335 4-.336M401.5 522.9l-.083-3 .083 3M568.6 445.9c-.08 1.0-.158 2.0-.236 3l.236-3M751.0 476.2c-1.3.692-2.6.605-4-.007l4 .007M592.5 614.9l-.177-3c.06 1.0.117 2.0.177 3M592.5 622.9l-.126-3 .126 3M403.4 490.9l.042-3-.042 3M688.0 650.4c.67-.02 1.3-.038 2-.055-.673.0-1.3.037-2 .055M365.5 658.9l-.162-3 .162 3M582.0 667.4l2 .04c-.673-.012-1.3-.026-2-.04M727.0 475.6l-4-.303 4 .303M734.0 476.6l-3-.415 3 .415zM582.4 581.9c.058-3.0.113-6.0.169-9l-.168 9M332.0 618.4c-1.6.02-3.3.04-5 .062 1.6-.02 3.3-.04 5-.062M469.0 419.4c-1.6-.026-3.3-.053-5-.077 1.6.027 3.3.052 5 .077M448.0 418.4l-4 .066 4-.066M340.0 618.4l-4-.021c1.3.008 2.6.014 4 .02M520.0 107.6l5-.346c-1.6.116-3.3.23-5 .347M542.4 224.9l.186-5-.186 5M502.0 240.4l-3 .002c1.0 0 2.0 0 3-.002M394.0 456.2l4 .325-4-.325M391.4 506.9l.063-4c-.02 1.3-.042 2.6-.063 4M506.0 453.6c1.3-.13 2.6-.26 4-.392l-4 .392M597.3 429.9l.238-4c-.08 1.3-.16 2.6-.238 4M615.0 245.6l4-.311-4 .31M503.6 530.9c2.1 5.4.958 1.5 1.0 2.8-1.8.25-2.2-.694-1.0-2.8M412.0 415.5c-1.0-.036-2.0-.072-3-.11l3 .11M616.4 313.9l.19-4c-.064 1.3-.128 2.6-.19 4M391.5 571.9l-.01-4 .01 4M391.4 541.9l.21-3-.21 3M599.3 410.9l.28-3-.28 3M378.3 544.9l.269 3c-.09-1-.18-2-.268-3M376.3 536.9l.296 3c-.1-1.0-.197-2.0-.296-3M576.3 399.9l.224-3c-.076 1.0-.15 2.0-.224 3M66.0 535.6c1.3-.105 2.6-.211 4-.315l-4 .315M583.3 562.9l.223-3-.223 3M577.3 395.9c.105-1 .212-2 .316-3l-.316 3M74.0 534.6l4-.393-4 .393M498.0 419.4l-2 .022 2-.022M391.5 532.9l-.01-3 .01 3M585.5 530.9c-.355-1.0-.53-2.0.156-3l-.156 3M568.5 511.9c-.028 1.0-.058 2.0-.085 3 .03-1.0.057-2.0.085-3M569.4 610.9l.187 3-.187-3M643.0 247.2a3677.3 3677.3 0 000 0M639.0 247.3c1.3.08 2.8-.564 4 .38l-4-.38zM468.0 458.4l4-.02-4 .02M498.0 246.2l4 .347-4-.347M432.0 458.1l4 .018c-1.3.644-2.6.707-4-.018M541.4 247.9l.044-3-.044 3M457.0 458.6l4-.323-4 .323M570.4 634.9l.067 3-.067-3M574.0 222.6l4-.381-4 .38M591.3 477.9c.092-1 .184-2.0.274-3l-.274 3M637.3 210.9l.23-3-.23 3M542.4 124.9c.019 1.0.037 2.0.058 3l-.058-3M507.0 106.2c1.3.112 2.6.224 4 .334l-4-.333M307.0 674.6c1.3-.13 2.6-.26 4-.392l-4 .392M263.0 687.6c1.3-.688 2.6-.492 4 .005l-4-.005M782.0 629.6l7-.358c-2.3.12-4.6.24-7 .358M782.0 612.4l-4 .092 4-.092M762.0 592.5l5-.38c-1.5.976-3.3.253-5 .38M743.0 594.6c1.6-.12 3.3-.24 5-.362l-5 .362M715.0 612.6l4-.312-4 .312M722.0 612.6l4-.317c-1.3.105-2.6.21-4 .317M727.0 611.6l4-.354-4 .354M734.0 577.4c-1.0.007-2.0.014-3 .018 1.0-.008 2.0-.013 3-.018M759.0 632.5c1.3-.113 2.6-.227 4-.339-1.2.874-2.6.371-4 .338M721.0 552.6l4-.382-4 .382M706.0 538.4l-2 .009 2-.01M682.0 541.2c-.336.8-2.1.717-1.9-.127l1.9.127M635.4 544.9l.122 3-.122-3M772.0 550.2l3-.05c-.988.7-1.9.607-3 .05M734.0 535.4c-.67.0-1.3.02-2 .028l2-.028M708.0 598.6c1.3-.125 2.6-.25 4-.373l-4 .373M692.0 600.6l4-.35-4 .35zM770.0 630.6l4-.376-4 .376M722.0 636.6c1.3-.488 2.6-.655 4 .012l-4-.012M719.8 498.8l-1.8-.65 7-.086c.005.0-4.8.757-5.1.736M702.0 481.4l-5-.003 5 .003M639.0 519.6c1.6-.666 3.3-.536 5-.018l-5 .018M740.0 503.4l-3 .035 3-.036M719.0 490.2l5 .327c-1.6-.11-3.3-.218-5-.327M698.0 500.6c1.6-.118 3.3-.235 5-.354-1.6.12-3.3.236-5 .354M700.0 489.2c1.3.11 2.6.22 4 .328l-4-.328M681.0 508.4l-2-.042 2 .042M702.0 498.5l-2-.125c.672.0 1.3.083 2 .125M689.0 498.4a1710.7 1710.7 0 000 0M725.0 497.5c0 .259 3.0-1.0 3 .167l-3-.167zM714.0 481.4c-.67 0-1.3.002-2 .003l2-.003M359.0 434.0c1.0-4.4.788-7.8 4.6-5.0 2.1 1.5 5.6 9.4 5.3 12.0-.327 3.2-1.8 4.5-4.9 3.5-3.5-1.2-4.9-7.2-5.0-10.5M553.8 407.2c8.9 0 5.0 9.5-2.4 9.7-3.4.098-8.3-.58-7.2-5.1.594-2.4 9.2-5.7 9.6-4.5M457.7 425.9c6.4 3.1-2.6 16.8-8.5 13.4-7.5-4.3 5.8-11.5 8.5-13.4M442.0 438.9c2.1 2.3 11.6 10.1 6.3 13.2-6.4 3.8-11.3-8.9-6.3-13.2M333.6 432.9c-2.1-4.0.79-14.7 7.2-12.7 6.4 1.9-3.6 11.6-7.2 12.7M476.3 435.3c4.1-1.6 3.3 3.3 4.0 4.9.718 1.8 4.4 6.2 3.4 8.2-1.3 2.8-4.6 1.0-6.4-.828-3.1-3.2-2.9-8.5-1.0-12.3M412.4 439.9c-3.4 0-11.8-10.0-6.9-11.7 6.0-2.0 11.1 12.5 6.9 11.7M533.2 423.9c3.2.7 7.4 9.8 2.6 10.9-5.3 1.1-6.2-8.3-2.6-10.9M513.8 440.9c-2.5-4.8-3.1-15.1 3-6.8 1.3 1.8 2.6 1.0 2.0 4.0-.596 2.5-2.9 2.8-5.0 2.8M381.5 415.9c2.5 3.8 1.8 15.9-3.5 8.7-2.2-3.0-.708-8.6 3.5-8.7M510.1 53.0c4.9-1.2 6.1 10.4 3.2 11.7-4.0 1.8-3.5-9.7-3.2-11.7M824.1 647.6c-4.6-.269-11.0-1.5-4.0-4.7 4.4-2.0 11.0-2.2 15.6-1.3 3.2.586 8.0 3.2 3.1 6.7-2.8 2.0-11.2-.46-14.7-.559M818.9 655.9l-3.9-.45c1.0-1.9 4.1-2.3 3.9.45M825.0 647.4l4 .087-4-.087\" transform=\"translate(67.9 33.0)\"></path></g></g></svg>", "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1024 768\"><g fill=\"none\" fill-rule=\"evenodd\" stroke=\"none\" stroke-width=\"1\"><path fill=\"ACC\" d=\"M372.1 194.4L370 229.0c4.5-1.3 33.4-9.8 31.6-1.1-1.2 6.1-9.3 12.8-13.5 17.1a298.4 298.4 0 01-11.7 11.5 548.7 548.7 0 0122.3-8.0c5.6-1.8 11.3-3.7 17.2-5.1 2.1-.528 7.9-2.6 10.0-1.2 5.3 3.8-23.7 32.2-27.7 36.2 5.6-2.6 11.4-5 17.2-7.0 4.2-1.4 17.3-7.1 21.0-2.2 4.0 5.1-5.9 16.9-8.6 20.7-3.9 5.3-8.2 10.5-12.7 15.4 18.6 16.7 40.5 31.6 63.9 40.9 17.1 6.8 33.9 8.5 51.9 4.8 18.5-3.8 36.3-11.1 53.2-19.5 9.9-4.9 19.7-10.2 29.0-16.2a398.5 398.5 0 01-11.2-14.3c-5.1-6.9-11.5-14.5-14.5-22.7-2.8-8.0 7.9-6.4 13.1-6.0 7.5.636 15.0 1.9 22.4 3.5a364.9 364.9 0 01-15.3-11.3c-6.5-5.0-15.2-10.8-19.5-18.1-3.7-6.4 4.5-4.8 8.3-3.9 9.1 2.0 17.9 5.4 26.6 8.7a516.1 516.1 0 0118.9 7.7 197.9 197.9 0 01-11.2-10.6c-4.8-4.9-11.4-10.9-13.5-17.7-4.4-13.8 25.4-3.4 30.5-1.2L645.1 186 526.6 217.5c-4.2 1.1-9.6 3.6-14.0 3.7-4.0.12-8.9-1.6-12.8-2.4l-71.5-13.6-56.0-10.7\"></path><g fill=\"INK\"><path d=\"M581.8 648.5c-4.2 2.4-9.2 4.3-14.0 5.5-2.7.744-7.3 3.0-9.8.935-1.1-1.0-1.4-3.3-2.1-4.6-1.0-2.1-2.6-3.9-4.1-5.7a238.0 238.0 0 00-11.0-13.0c-1.8-2.0-5.1-6.7-8.3-6.3-4.0.384-3.9 5.9-2.9 8.7 3.2 9.0 12.8 16.8 19.2 23.7-1.6 2.4-10.4 2.1-12.8 1.6-3.7-.885-4.1-3.5-5.8-6.6-3.9-7.1-12.1-11.1-18.7-15.3-2.4-1.5-7.5-5.7-10.7-4.7-3.0 1.0-2.8 4.8-1.9 7.3 1.4 3.7 5.5 6.4 8.5 8.8 4.0 3.1 7.7 6.6 11.1 10.5-4.8.397-9.7 1.0-14.5 1.4-5.8.485-10.7-2.7-16.1-4.5-5.0-1.6-10.0-3.1-14.9-5.0-5.5-2.1-11.3-2.9-16.9-4.8-21.9-7.5-43.4-17.0-64.6-26.6-10.0-4.5-19.9-9.1-30.4-12.7-7.6-2.6-19.6-7.7-21.5-16.9-.966-4.8 2.5-9.9 3.0-14.8.608-5.6.13-11.8-1.5-17.3-1.5-4.7-4.0-9.2-6.0-13.8-2.3-5.3-.242-5.2 4.2-5.8 5.3-.73 11.6-3.7 16.7-5.7 5.8-2.2 11.5-5.4 16.9-8.7 4.8-2.9 9.0-6.7 12.8-10.8 3.9-4.2 6.4-9.1 10.2-13.4 13.9 17.1 27.1 34.5 42 50.9 6.9 7.7 14.5 14.1 23.2 20.0 3.5 2.4 7.1 5.2 11.0 7.2 4.9 2.4 10.3 3.9 15.4 6.1 19.3 8.5 37.7 17.8 55.7 28.7 8.7 5.3 16.0 11.4 23.7 18.0 2.3 2.0 21.9 14.1 15.3 17.9m-226.5-140.4c-3.1 1.4-6.0 3.2-9.4 4.1.944-5.7 6.3-14.4 13.1-13.4 2.6.363 4.6 2.4 3.4 5.2-1.0 2.5-4.9 3.0-7.2 4.0M138.0 352.3c-3.5 1.9-6.8 3.0-8.9-1.1 1.5-.309 8.5-1.2 8.9 1.1m-5.8-11.8c-2.7-.83-.548-1.7.393-2.7.733-.778 3.1-3.5 4.0-3.9 3.7-1.9 6.6 5.4 8.4 7.8-4.2-.377-8.7.111-12.8-1.1m29.2 25.5c-5.1.878-4.6-5.6-4.4-8.8 1.0 1.3 8.4 8.2 4.4 8.8m17.1-11.2c-6.3 1.0-10.4-9.8-9.3-14.6.996-4.2 5.8-6.5 9.7-7.1 3.7-.602 9.0.219 10.1 4.5.992 3.8-6.3 16.5-10.5 17.2M328.1 519.7c-4.5 1.3-8.9 1.5-13.5 2.9-5.1 1.5-9.9 1.4-15.1 2.4-2.1.429-7.8 3.5-9.8 2.8-2.0-.68-4.9-7.0-6.1-8.6 9.1-3.8 17.0-8.7 23.0-16.7 4.8-6.3 9.9-15.9 6.9-24.2-3.4-9.3-15.1-11.3-23.0-7.4-3.7 1.8-7.3 4.1-10.4 6.9-3.4 3.2-4.8 6.6-7.1 10.6-2.2 3.9-3.9 1.7-6.1-1.6-1.9-2.9-1.7-5.8-4.1-8.6-1.2-1.4-3.1-2.8-3.8-4.7-.413-1.1.457-3.3-.326-4.2-1.1-1.3-2.4.232-3.3-.948-.67-.858-.45-2.8-1.1-3.8a9.6 9.6 0 00-2.0-1.5c-.896-.443-1.0-.997-.49-1.6-.713-1.3-.027-1.7-1.5-3.3-2.3-2.5-4.5-4.8-6.2-7.8-.773-1.3-.697-3.3-1.6-4.5-1.3-1.6-3.5-1.3-4.6-3.3-1.0-1.7-.334-4.8-2-6.4-.878-.25-1.7-.496-2.6-.74a3.7 3.7 0 01-1.1-2.3c-.925-1.4-1.1-3.0-2.2-4.6-2.2-2.8-5.2-5.5-7.2-8.5-2.0-3.1-.975-3.7 2.6-4.8 3.2-1.0 6.2-1.9 9.2-3.7 13.9-8.1 27.1-29.6 5.0-36.2-8.2-2.4-14.9-8.9-24.0-6.4-3.9 1.1-7.6 3.4-10.6 6.3-2.0 1.9-3.9 7.1-6.4 8.1-4.4 1.7-2.5-2.6-3.8-4.7-.609-.985-3.0-2.1-3.9-3.0a17.5 17.5 0 01-2.8-3.6c-1.3-2.4-2.2-3.7-4.1-5.7-.746-.742-4.4-4.5-1.1-4.0-1.3-4.1.625-4.7 3.3-7.8 3.2-3.5 6.5-8.5 6.5-13.4.037-9.5-11.3-13.8-18.4-8.1-1.4 1.1-10.0 12.3-8.2 5.2.945-3.8 9.7-13.8 13.7-11.2-4.5-6.6-15.0 9.4-17.4 12.7-2.0-3.8-2.2-6.8-5.6-9.7-2.7 4.4-1.3-.417-1.9-1.4-1.3-2.1-.601.3-1.3-.455-.9-.953-2.3-1.7-3.2-2.9-1.6 2.2-.985-.17-1.4-1-1.1-1.9-.72-3.0-2.7-4.7-1.4-1.2-4.3-3.1-6.3-3.3-2.2-.202-2.9.67-5.2.024-2.9-.82-6.6-2.0-5.2 2.8 1.0 3.5 5.2 5.6 6.1 9.2.93 3.6-2.7 7.4-4.4 10.4-2.2 3.8-4.1 3.5-8.2 4.4-2.6.56-6.1 1.7-3.8 4.9 1.6 2.2 5.3 1.7 7.5 3.1 2.9 1.8 2.9 6.5 6.7 7.3 4.1.894 6.5-3.7 10.1-4.8 2.5-.801 10.2-.712 12.2 1.1 2.6 2.5.367 7.4 1.0 10.6 1.0 4.7 4.2 5.0 8.2 5.1 4.9.186 6.7 4.9 9.4 8.7 6.2 8.8 11.7 18.3 18.1 27.1 2.8 3.8 7.0 7.3 9.3 11.5 2.8 5.2-1.1 8.2-4.5 11.9-4.5 4.8-7.8 10.4-11.7 15.7-3.4 4.7-7.7 3.5-13.3 3.5 1.2-2.5 2.7-4.1 5.7-3.8-3.1-3.8-5.7.56-7.7 3.0-2.9 3.5-6.8 4.4-10.7 6.7-1.3.829-8.7 6.2-6.5 8.0.255.2 12.4-7.8 13.8-8.5 0 2.9-.65 6.0-.233 9.0.305 2.1 1.8 4.4 1.5 6.6-.615 4.2-6.1 7.6-8.4 10.9-1.7 2.4-1.3 4.4-2.2 7.1-.825 2.4-.392 1.7-2.4 2.4-4.1 1.5-11.2.708-15.0-1.4-2.3-1.3-4.1-3.5-6.0-5.3-1.4-1.4-5.0-3.8-5.4-5.8-.686-3.4 6.1-9.8 7.4-13.3 3.8-9.9-2.7-17.7-12.8-18.3 3.1-2.4 7.0-.595 10.3.327-5.6-7.8-15.2-1.3-20.0 3.9-3.2-8.2-4.8-16.9-6.8-25.6-1.3-5.8-6.5-16.3-4.2-22.3 1.1-2.9 4.2-4.5 6.4-6.5 2.4-2.3 4.6-5.0 6.4-7.9 4.2-6.7 6.7-15.1.856-21.8l5.3-.881c-2.9-2.7-7.4-1.4-11.2-2.2-2.3-.513-9.2-.18-10.8-1.5-1.9-1.6-.69-9.1-.621-11.3.158-5.1.59-10.1 1.1-15.3.542-4.8.433-10.1 1.4-14.9.8-3.8 3.4-5.0 6.4-7.3 7.1-5.4 13.0-12.1 10.5-21.5l2.6-.415c-2.8-2.0-6.4-1.2-9.5-2.3 2.8-8.0 9.2-22.3 19.5-23.0.355 3.6.112 7.9 2.5 10.9 2.7 3.4 7.6 3.7 11.4 1.9 3.4-1.6 6.6-5.1 8.1-8.5 1.0-2.3.873-6.2 2.7-8.0 2.5-2.4 19.7-.979 19.2 3.1-.312 2.4-4.9 6.5-6.2 8.7-2.3 3.9-4.2 8.2-5.1 12.8-1.3 6.9-.554 16.0 6.4 19.7 7.9 4.1 17.7-1.1 24.3-5.6a115.1 115.1 0 0010.3-8.1c1.7-1.5 3.5-3.1 5.0-4.8 1.1-1.2 2.0-3.3 3.4-4.3 3.3-2.2 6.5 1.5 9.3 3.5 4.5 3.1 9.1 6.2 14.0 8.8 9.9 5.3 19.0 12.5 27.8 19.6 8.8 7.1 17.9 14.4 25.1 23.3-4.3 2.6-3.5 3.3-5.5 8.1-1.3 3.3-3.2 6.2-3.4 10.0-.377 6.4 3.7 12.0 10.1 13.4 3.5.803 6.9.16 10.1-1.2 2.5-1.1 5.0-3.8 7.7-4.5 4.9-1.2 8.9 8.0 11.6 11.3 12.3 14.6 25.3 28.6 36.9 43.8 1.2 1.6 5.0 4.9 5.4 7.2.445 3.2-4.5 6.2-6.6 8.0-1.0.964-12.7 11.9-8.8 13.6 1.1.495 4.3-6.2 5.1-6.7 3.0-2.1.743 2.0.561 4.1-.455 5.2 3.1 8.1 8.2 7.5 5.4-.715 10.3-5.0 13.6-9.0 4.2 4.9 10.8 12.3 12.0 18.8.781 4.1-2.8 14.4 3.9 15.2 1.0.13 4.7-2.6 5.4-1.0.58 1.3-3.4 3.5-4.0 3.9-2.4 1.8-3.9 3.8-5.9 6.0-2.3 2.6-5.5 4.8-8.2 7.3-2.7 2.6-8.3 9.8-12.0 6.4-1.8-1.7-1.3-4.0-4.3-5.0-2.7-.938-6.1.252-8.6 1.2-2.8 1.1-12.1 5.4-13.1 8.9-1.4 4.8 6.2-.982 7.6-1.8-1.5 3.9-2.4 9.6-6.3 12.0-3.3 1.9-8.0 3.0-11.6 4.1m-52.7-29.9c2.6-8.4 18.2-23.6 28.0-18.8-11.4 2.4-20.5 10.2-28.0 18.8m5.8 24.3c-3.8-2.1-3.6-8.3-4.9-11.9-.77-2.0-2.3-3.6-1.8-5.9.53-2.7 3.9-5.7 5.8-7.6 5.8-6.1 16.0-14.5 25.3-13.1 11.8 1.7 3.8 17.7-.22 23.2-3.4 4.6-16.7 19.6-24.1 15.5m-27.7-10.3c-12.8-.859-25.6-2.0-38.3-4.3-4.4-.837-8.2-.713-5.6-5.8.85-1.7 5.9-12.3 7.1-12.0.685.1.529 7.5.73 8.3.908 3.7 3.4 7.3 7.7 7.0 7.0-.391 11.5-9.4 15.2-14.3 2.9 3.9 5.1 8.4 8.0 12.3 1.4 1.8 6.3 6.2 5.0 8.9m-75.3-50.4c-2.1 4.9-6.4 9.6-9.5 14.1-1.7-3.6-2.9-11.8 1.1-14.5 1.5-1.0 9.7-2.7 8.3.428m44.5 14.7a80.3 80.3 0 011.9-5.6c1.2 3.9 1.9 4.0-1.9 5.6m11 4.0c1.5 2.6 4.1 5.2 3.7 8.5-.31 2.5-2.5 5.0-4.2 6.8-2.6 2.9-8.6 8.4-12.5 4.6-3.2-3.2-2.1-12.0-.607-15.6 2.1-5.1 9.8-10.6 13.5-4.3m-7.6-5.4c.894-.356-.984-6.1.76-6.7 1.5 3.4 2.9 4.4-.76 6.7m-24.5-77.6c-.58-2.1-1.9-2.0-1.4-4.6.314-1.7 1.6-3.5 2.7-4.9 2.0-2.7 4.8-4.9 7.7-6.6 6.2-3.5 14.8-5.0 20.3.54-5.2.824-21.2 5.9-21.3 13.1 5.8-1.1 10.3-6.9 16.1-8.7 4.7-1.5 9.9-1.4 14.7.19 13.0 4.3 7.6 15.6.257 22.9-4.3 4.3-9.5 7.5-15.3 9.8-2.6 1.0-4.2 1.1-6.8.629-.487-.098-1.0-1-1.6-1.1-1.4-.481-1.0 1.1-2.2.416-1.0-.638-3.2-4.7-3.9-5.9-1.1-1.8-1.6-3.6-3.0-5.4-1.3-1.7-2.0-4.0-3.3-5.5-.616-.746-2.3-.716-2.7-1.4-.68-1.0.185-1.8-.119-3.0m-19.9 83.8c2.9-5.1 8.0-9.5 11.9-13.9.241 7.3-5.0 12.4-11.9 13.9m3.9 2.3c6.1-2.1 9.4-7.2 10.0-13.5.79-7.8 5.7-12.0 8.7-19.1 1.1-2.7 2.4-11.6 6.9-9.1 1.5.878 2.4 4.1 3.2 5.6 1.9 3.6 4.1 7.1 6.1 10.6 1.6 2.8 4.1 5.7 3.4 9.2-.638 3.0-2.6 6.2-3.8 9.1-2.8 6.7-6.5 12.9-9.6 19.5-1.2 2.6-2.7 8.9-6.5 8.9-3.0-.026-2.6-3.3-4.6-4.4-2.5-1.4-5.3 1.2-7.4 2.4 2.3-4.0 6.5-6.3 11.2-5.5-5.6-5.5-9.4 1.9-14.2 3.6-4.5 1.5-12.6-5.9-16.5-8.0 1.4-2.4 2.8-5.5 5.3-7.1 2.4-1.5 5.3-1.3 7.9-2.2m-49.6 51.1c.669-3.2 2.5-5.1 3.7-8.0 1.3 3.5-1.8 5.6-3.7 8.0m97.0 19.7c-.328 10.8-1.2 21.6-1.5 32.5-.147 5.0-1.0 9.7-1.6 14.7-.498 4.1-.245 8.2-2.8 11.8-4.1 5.6-12.2 7.2-18.4 9.3-4.6 1.5-9.2 2.9-13.7 4.6-4.0 1.5-7.3 3.8-11.2 5.6-3.4 1.6-7.2 2.5-10.6 4.3-3.5 1.7-6.4 3.9-10.0 5.5-4.4 1.9-8.0 5.3-11.9 8.0-3.4 2.3-7.0 4.2-10.0 7.2-2.7 2.8-6.2 4.0-9.4 6.5-3.3 2.6-6.8 4.3-10.4 6.4-7.5 4.2-17.7 11.4-26.7 7.3 2.5-3.3 7.9-6.5 8.3-11.0.525-5.9-4.6-3.7-7.6-1.8-4.5 2.8-7.0 6.3-10.5 10.1-4.0 4.4-9.1 1.4-14.0.205 3.3-3.0 6.7-6.1 10.1-9.1 2.8-2.5 7.2-5.3 8.9-8.9 1.2-2.5 1.1-6.0-1.8-7.3-3.3-1.4-7.1 1.6-9.6 3.4-6.5 4.9-10.9 11.1-15.2 18.0-2.2 3.6-3.3 3.3-7.5 2.6-4.4-.772-8.9-1.5-13.4-2.1 5.9-6.1 12.6-12.8 17.4-20.0 1.5-2.3 3.5-8.4-1.1-9.0-1.9-.232-5.7 3.7-7.2 4.7-6.4 4.6-12.7 10.4-17.0 17.2-1.4 2.2-1.8 4.7-4.6 4.9-3.5.243-10.2-3.1-13.7-4.2 6.6-8.3 13.1-16.7 20.9-24.1 7.1-6.7 14.1-11.6 22.5-16.8 8.9-5.5 17.2-11.9 25.3-18.5 7.8-6.2 16.0-12.2 23.2-19.2 14.3-14.0 27.2-30.1 37.8-47.2 2.4-3.9 4.8-8.0 6.8-12.3 1.8-3.9 2.7-8.7 5.3-12.3.885-1.2 2.1-2.1 2.9-3.4.744-1.2.492-2.7 1.6-3.8 2.6-2.5 7.4-1 9.8.766 3.9 2.8 7.1 6.2 11.4 8.6 4.3 2.3 9.0 4.1 13.9 5.3 11.2 2.7 22.4 4.9 33.9 6.6-1.1 4.3 1.7 5.0 2.6 9.0 1.1 4.7-.33 10.8-.476 15.6M124.2 472.8c-2.5-3.8-4.8-7.7-7.3-11.6-1.5-2.3-3.4-4.8-2.1-7.6 2.2-4.8 9.9-5.6 14.2-3.5 9.5 4.7.682 18.3-4.7 22.8M98.8 385.9c-.884-7.4 1.9-12.7 8.6-16.6 4.7-2.7 8.6 1.0 7.9 6.0-.995 7.7-9.2 16.2-15.5 20.3-.411-3.2-.76-6.5-1.1-9.7m-1.0-21.2c1.9-1.5 7.2.435 9.5.572l-9.4 8.2c-.207-1.8-1.9-7.4-.111-8.8m10.6-71.7c15.9-2.0-2.4 15.0-7.0 17.7.754-3.6 2.6-17.1 7.0-17.7m42.5-30.0c-2.1 8.7-18.8 18.3-19.0 3.9-.064-5.3 2.9-4.9 7.3-5.4 2.5-.292 12.8-3.5 11.6 1.4m-57.6 13.6c-1.8 4.9-3.3 9.9-5.2 14.8-.814 2.1-1.7 3.6-3.2 5.4-1.2 1.4-2.7 1.8-2.7 4.0 1.5-.306 2.8-1.2 4.1-2.1-.311 4.5-1.9 9.3-2.6 13.9-.928 5.4-1.7 10.8-1.9 16.3-.622 11.9-.627 23.8-.365 35.7.134 6.0.194 12.1.522 18.2.164 3.0.35 6.0.723 9.0.152 1.2 1.0 3.7.488 4.9-2.1 4.4-11.5-7.7-15.7-5.9.591-3.3-.772-2.6-3.0-4.3-1.1-.81-1.8-2.1-2.9-2.9a7.2 7.2 0 00-1.1-1.0c-.475-.648-.977-.579-1.5.207-4.6-2.7-5.8-8.6-8.3-12.6-1.2-2.0-2.5-2.3-2.7-5.1-.189-2.4.181-4.9.081-7.4-.113-2.7-.276-5.8-1.0-8.5-.906-3.1-2.1-2.8-4.5-4.5.748-.327 1.2-.877 1.4-1.6-.775.1-3.1 1.1-3.7.409-1.1-1.3 1.5-1.5 2.2-2.0-3.0-1.3-2.3-2.4-1.2-4.9.311-.702.6-1.7.873-2.3.578-1.2.91-.474 1.1-2.0.181-1.5-1.1-4.5-1.5-6.1-.67-2.7-1.0-5.1-.439-7.9.488-2.3 1.8-4.3 1.8-6.7.026-.666-.99-.887-1.0-1.5-.02-.941.8-1.3 1.0-2.2.583-2.2.32-4.5 1.3-6.6.897-1.8 2.7-4.3 3.9-6.0.89-1.1 3.0-2.4 3.3-3.9.158-1.0-1.4-.888-1.3-1.6.095-1.0.953-1.3 1.1-2.1.65-2.0.812-4.0 2.4-5.6 2.1-2.0 3.0-1.1 3.1-4.4.042-1.6-1.2-1.8-.559-3.7.377-1.0 1.4-1.6 2.2-2.3 2.1-2.1 3.5-4.0 5.0-6.6 1.3-2.3 3.4-3.6 4.8-5.6 1.7-2.6-.879-3.9 2.7-4.6-.512-1.6-1.0-2.9.291-4.3.85-.868 3.0-.337 3.7-1.3.862-1.1-.412-3.8.887-4.6 1.0-.606 2.6 1.2 4.2.34 1.2-.707 3.1-4.6 2.7-6.0 3.2 1.8 2.4.573 4.0-1.7.35-.53 1.4-.647 1.7-1.1.604-1.0.466-2.1 1.3-3.0 1.4-1.4 3.8-1.0 5.4-2.1 1.3-.853 1.2-1.7 2.3-2.5.9-.686 2.3-.818 3.2-1.5 1.7-1.3 1.7-2.8 3.8-4.0 2.5-1.4 4.7-2.6 7.0-4.5 1.5-1.2 2.9-3.4 4.6-4.2 2.4-1.1 4.3-1.2 6.7-2.8 1.7-1.1 3.3-3.0 5.0-4.0 1.2-.733 2.1-.575 3.7-1.0 2.8-.82 3.5-3.5 5.9-4.6 1.6-.762 3.9-.064 5.7-.464 5.5-1.2 10.9-3.9 16.5-5.4 6.7-1.8 13.6-3.3 20.4-4.9-6.2 8.5-14.2 16.1-22.3 22.9-2.6 2.2-17.2 12.3-9.3 16.6 3.1 1.7 10.0-3.8 12.5-5.2 5.1-2.7 10.4-4.9 15.8-7.1 8.6-3.6 19.9-10.0 29.6-9.4-5.8 7.2-13.2 12.9-19.9 19.3-6.1 5.8-15.4 11.3-12.5 20.9-8.6-2.2-16.4-4.8-25.4-4.2-4.0.259-8.0-.228-12.1.339-4.3.618-8.4 2.0-12.6 3.3-3.3 1.0-6.9 1.0-10.0 2.7-1.4.816-3.3 1.9-4.6 2.9-1.7 1.3-2.1 2.2-3.5 4.0-4.9 6.3-9.7 12.3-12.7 20.0M66.2 396.6c-.271-1.1-.517-2.1-.828-3.3 2.7 1.7 2.7 1.7.8 3.3m-20.8-35.0c-.34.4-1.7.622-2.1.215-.517-.505.8-2.4 1.0-2.8.539.4 1.7 1.7 1.1 2.6m-5.9-12.7l1.0-4.0c.449 1.2 2.4 2.6 2.5 3.8.028.7-3.2.395-3.6.221m1.1 1.8c3.1 2.0 3.5 4.5 3.5 8.1-3.7-1.2-3.2-4.9-3.5-8.1m55.0-142.0c-.32.8-1.6 3.5-2.6 1.6-.318-.603 2.0-1.4 2.6-1.6m-.91-2.9c.784-.705 2.3.173 3.2-.398.6-.4.4-.805.7-1.0.058-.048.9-1.7 1.2-2.1.61-.682 1.9-1.1 2.6-1.7 2.0-1.7 3.2-3.9 4.5-6.2 1.5-2.7 2.0-3.0 4.5-4.3 1.7-.867 3.0-1.9 4.4-3.4 1.6-1.6 1.5-2.9 2.8-4.7.659-.916 1.6-1.0 2.3-1.7.92-.883 1.3-2.1 2.2-3.0.367-.386 1.5-.385 1.7-.716.2-.417.5-2.0.77-2.3l1.5 2.0c2.0-3.5 3.4-6.4 6.8-8.7 3.5-2.4 6.5-6.0 10.1-8.2.817-.495 2.4-.704 3.1-1.4 1.0-1.2.141-2.3.91-3.3.874-1.1 2.5-.227 3.6-.739 1.4-.648 1.8-2.5 3.6-2.3-5.9 7.0-5.8 17.9-6.1 26.7-.137 3.7 2.2 5.6-1.2 8.4-2.9 2.3-7.2 1.6-10.7 3.2-4.4 1.9-9.2 2.9-13.7 4.6-4.6 1.7-8.4 4.8-12.9 6.8-3.9 1.7-6.7 4.3-10.3 6.5-1.3.825-3.4 2.0-5.0 1.0-1.0-.618-2.2-1.6-.951-2.8m67.1-59c.258-.999 5.3-3.6 6.5-4.4 1.8-1.2 4.6-4.4 6.7-3.1.725-2.9 3.5-6.1 6.0-6.7 2.7-.683 7.5-3.0 10.2-5.1.797-.606 1.0-1.4 1.9-2.0 1.6-.991 3.2-.45 4.8-1.8.2-.207 2.4-3.8 2.5-3.7.111.3.213.7.301 1.1 1.6-.915 3.1-1.6 4.1-2.8.234-.265-1.2-.954-.801-1.4.585-.642 1.8.076 2.4-.534-1.8 9.1-.469 20.8 8.7 25.4-11.0 1.1-21.7-2.1-32.9-.087-5.3.974-10.7 2.5-15.6 5.0-2.9 1.5-6.7 6.8-9.7 4.2 1.1-1.5 2.9-2.5 4.3-3.8m53.4-26.2c4.1-5.0 10.3-7.0 16.6-5.2 7.3 2.1 4.2 7.2 3.1 12.9-2.1-3.1-6.7-6.2-10.6-6.2-5.5-.132-3.4 4.4-.12 6.1 3.0 1.5 8.2 1.9 10.4 4.6 2.1 2.6 1.3 7.0 1.6 10.1l-4.9-.733c1.3-7.3-4.6-7.6-10.3-9.7-5.7-2.0-10.4-6.2-5.8-11.9m18.4-18.0v6.8l-6.8-3.9 6.8-2.8m18.4 54.4c7.6 2.0 15.2 4.2 22.5 7.1 2.6 1.0 5.5 1.4 8.2 2.5 2.4 1.1 2.8.999 1.9 3.1-2.4 6.1-8.3 5.0-13.5 4.1-8.0-1.4-15.9-3.4-23.9-5.4-7.7-1.8-15.7-3.0-23.3-5.4-7.8-2.3-15.5-4.6-23.6-6.2-2.3-.463-21.0-2.1-20.8-4.1 11.7-1.5 23.8-.023 35.6.136 12.2.166 24.9.846 36.8 4.0m-10.3-23.6c.146-4.2.205-8.4.727-12.5 3.4 4.3 6.6 5.6 11.0 1.5 4.2-3.8 5.1-5.8 10.5-2.2 4.6 3.1 9.0 3.0 13.9.249 3.0-1.6 7.8-8.5 10.9-7.1 1.5.676 2.6 3.4 4.1 4.4 1.9 1.2 4.8 2.1 7.0 2.6 5.2 1.1 8.3-2.2 11.6-5.8 4.7-5.2 4.6-2.1 9.0 1.4 4.9 4.0 9.0 2.0 13.5-1.3 2.7 7.9 3.7 16.7 4.5 25.0.26 2.8 1.2 6.8-1.3 8.8-1.7 1.4-5.5 1.4-7.7 2.2-7.7 2.7-15.1 6.7-21.5 11.7-2.5 1.9-4.7 4.3-8.1 3.9-3.2-.428-6.4-3.1-9.0-4.9-2.8-1.9-5.7-4.1-9.0-5.2-1.9-.64-5.0-.409-6.7-1.5-3.1-2.1.562-7.9-.23-11.7-.599-2.9-2.2-8.9-6.2-7.2-5.9 2.5-2.4 12.4.788 15.5-6.7-1.1-14.1-2.9-20.6-5.1-5.0-1.7-7.3-7.3-7.2-12.4m112.7 20.4c13.8-3.8 26.7-6.4 41.0-7.1 6.3-.313 12.5-.116 18.8-.058 3.6.033 6.3-2.8 3.4-6.2-4.0-4.6-16.2-2.8-21.6-3.0-14.4-.56-27.7 1.0-41.5 5.8 1.4-2.6 4.9-3.0 7.3-4.4 2.9-1.6 4.9-4.4 6.1-7.6 3.2-8.0-.022-15.6-3.4-23.0 6.6 1.8 13.6 5.7 20.3 6.7 1.4.21 2.3.074 3.5.589.7.315 1.0 1.4 1.9 1.6.459.1 1.5-.922 2.0-.775 2.0.58.4.733 1.7 1.5 1.0.666.9 1.5 2.8 1.2.837-.139 1.7-1.4 2.1-1.4.562-.046.4-.73 1.2-.53 1.5.364 1.4 2.3 1.9 3.3.556 1.0-.234 2.4 1.4 3.0 1.2.432 1.5-.9 2.6-.804.6.058 2.0.996 2.5 1.5 1.8 1.8 4.3 3.8 6.8 5.0-.245-.246 1.1-.84.8-.979-.228-.092 1.2.267 1.2.262 1.4.327 2.2 2.5 2.9 3.3 1.3 1.4 3.4 3.0 5.2 3.6 3.2 1.1 3.1-.22 4.3 3.6 2.3-3.6 3.1 2.4 6.0 3.1 1.4.346 1.3-.288 2.6.486.9.531 1.5 2.1 2.2 2.9.3-1.1.597-2.2.895-3.3 2.0 3.9 6.5 10.0 11.3 8.9 0 1.0-.439 2.3.385 3.2.575.6 1.5-.086 1.9.282.3.323 1.3 1.6 1.6 1.8.593.4 1.6.72 2.1 1.1.454.3.679 2.1 1.1 2.7.946 1.1 2.5 1.4 3.3 2.8l.529-4.2c1.5 1.1 1.6 2.1 2.0 3.8.537 2.4-.175 1.8 1.5 2.9 1.6 1.0 2.5.91 4.0 2.6 1.5 1.7 1.5 2.8 3.6 1.0.403 1.3.533 3.0 1.6 4.1.815.7 4.1.811 4.5 2.6-6.3-5.3-2.1 2.7.004.0.457 2.9 2.6 3.9 5.0 6.0 2.3 1.9 2.6 1.8 3.4 5.1-.018-.073 1.1.656 1.2.801-2.2.32 1.2 2.8 1.8 3.2.429.3.988-.464 1.7.0.815.6 1.4 2.0 2.1 2.8 1.7 2.3 3.1 4.2 5.0 6.1 2.0 2.0 3.0 4.5 4.9 6.9 2.1 2.6 3.3 5.6 5.1 8.4 1.7 2.7 4.0 4.8 6.0 7.3 3.1 3.9 4.2 12.6 10.2 12.8-.348.3.137 3.0.194 3.5.281 2.4.094 4.7 1.5 7.0.332-2.5 1.6-1.5 2.8-.225 1.9 2.2.233 1.6.334 3.8.122 2.7.43.6 1.4 2.9.809 1.8 1.2 3.0 1.6 5.1-3.3.266-4.9-2.4-6.1-5.1-.52-1.1-.699-2.9-1.6-3.8-.978-.926-2.3-.998-3.3-2.0-1.9-1.9-2.7-5.0-5.0-7.0-2.5-2.1-3.1-3.2-5.2-5.8-2.3-2.8-5.5-4.9-8.0-7.7-2.4-2.7-2.2-1.2-5.3-2.2-3.2-1.0-8.6-11.4-12.7-7.4.164-2.6-3.7-5.0-5.7-6.0-.855-.408-1.8-.038-2.7-.651-.928-.665-.994-1.9-1.9-2.7.001.0-1.4.348-1.7.202-.592-.3-.597-1.3-1.1-1.7a59.5 59.5 0 00-4.7-2.8c-3.7-2.0-7.0-4.4-10.6-6.8-3.0-2.0-6.8-5.7-10.3-6.8-3.1-.951-5.0-.467-7.6-2.3-1.3-1.0-.98-1.3-3.2-2.0-2.1-.614-3.3-.299-4.4-2.5-1.9-3.9-.727-11.6-1.1-16.0-.405-4.6-.886-9.5-2.1-14.0-1.4-5.3-3.3-8.2-9.1-6.9-11.4 2.5-22.8 4.9-34.3 7.1-22.9 4.4-45.5 11.6-67.9 17.9-1.7.487-11.2 2.6-9.3-2.2.898-2.2 6.9-3.1 8.9-3.8 11.0-3.9 22.2-7.9 33.5-11.1m-3.8-10.0c-1.6.64-3.3 1.2-5.0 1.9v-4.6l5.0 2.7m-6.9-24.6c1.4 1.1 4.4-1.6 5.6-2.2 2.1-.992 4.8-1.8 7.1-1.6 4.3.378 7.5 4.6 6.7 9.0-1.3 7.3-11.8 10.8-17.6 13.7-.185-2.6-1.0-5.7.8-8.0 1.5-1.9 4.6-1.8 6.1-3.9 3.6-5.2-6.3-5.7-8.5-1.5l-2.6-7.9c2.1-.352 1.1 1.6 2.2 2.5m10.3-14.4l-6.2 4.0c-1.0-4.6 2.4-5.2 6.2-4.0m189.6 162.1c-2.7 1.3-3.4-1.8-5.3-1.9 2.3-1.4 2.3-1.4 5.3 1.9m11.0 67.8c.34 4.4.074 8.9.67 13.4.452 3.3 1.8 6.5 1.9 9.9.32 7.4-2.2 15.1-7.3 20.6-4.8 5.1-11.7 9.6-18.2 11.8-2.9.983-6.0 3.1-8.8 3.9-3.1.894-6.1-1.0-8.7 2.4-1.7-14.9-.468-30.5-.605-45.5-.137-15.0.025-30.1-2.5-45.0-2.2-13.2-6.7-28.2-14.9-39.0-3.3-4.4-7.4-8.0-11.8-11.4-2.2-1.7-4.5-3.6-7.0-5.0-3.8-2.1-7.1-1.8-11.3-2.4-6.0-.87-11.6-1.6-17.6.092-5.6 1.5-11.8 3.3-16.8 6.1-5.0 2.7-10.8 3.8-16.0 6.3-3.5 1.6-10.9 7.2-14.8 6.2-3.8-.97-9.4-7.4-11.8-10.3-3.1-3.7-5.6-7.9-8.4-11.9-.968-1.3-2.9-3.5-3.1-5.3-.437-3.1.811-2.0 3.7-1.7 7.6.898 14.8 2.3 22.1 4.7 3.6 1.1 10.7 6.0 14.4 3.1 5.5-4.4-2.8-12.0-5.9-14.6-5.2-4.3-11.4-7.6-17.0-11.4-5.9-4.1-13.8-8.5-17.7-14.8 11.2 3.3 22.4 7.1 33.4 11.4 4.9 1.9 9.9 4.0 14.6 6.6 2.6 1.4 7.9 5.4 11.1 3.5 6.8-4.1-8.9-16.0-11.2-18.5-3.5-3.7-7.0-7.5-10.9-11.0-2.6-2.3-6.7-3.9-7.9-7.3 4.3 1.5 7.9 4.6 12.0 6.7 2.1 1.1 4.0 1.7 6.4 2.0 2.5.362 2.8.764 4.8 1.7 1.5.782 3.1 1.8 4.8 2.3 1.2.38 3.4.445 4.4 1.1.554.7 1.1 1.5 1.7 2.3a22.4 22.4 0 011.9.671c.96.8 1.5 2.0 2.4 2.9 6.7 6.4 15.8 11.0 23.4 16.3 7.1 5.0 14.8 9.6 21.7 15.2 7.9 6.3 16.1 13.2 22.9 20.9 3.8 4.3 6.9 9.2 10.1 14.0 2.3 3.4 5.7 6.3 7.7 9.9 4.3 7.7 8.0 16.2 12.7 23.8 4.8 7.8 11.0 15.5 11.7 25.0m-64.6 45.1c1.3-5.4 8.7-11.7 13.4-14.0-2.3 5.8-8.7 9.9-13.4 14.0m12.1 18.8c-4.0 8.3-21.7 9.3-19.3-3.0 1.1-6.0 6.1-9.7 10.4-13.7 1.9-1.8 6.8-8.3 9.9-7.3-.144 4.7-.421 9.4-.411 14.1.006 3.1.799 7.0-.627 9.9m-5.1-96.3c1.6 3.6 3.2 6.7.231 10.0-1.3 1.4-5.8 4.7-7.8 4.0-6.4-2.3 5.8-12.3 7.6-14.0m-39.1-32.6c1.5-.085 3.0.147 4.6.052 1.5-.096 1.6-.368 3.1-.174l.45.6c.194 1.4.964 1.6 2.3.478 1.8.416 3.0.693 4.8 1.7-4.8 3.4-10.6 7.5-16.6 8.6-9.3 1.8-6.7-10.9 1.2-11.3m-143.2 78.1c-.97 1.9-3.7-2.9-4.4-3.8 1.2-.004 5.4 1.8 4.4 3.8m75.0-51.2c7.2-4.2 15.8-7.9 23.6-11.1 1.3 6.6-5.3 15.1-9.4 19.6-3.3 3.6-7.3 7.4-11.8 9.5-4.8 2.2-10.2 1.2-9.9-5.1.087-2.3.618-6.0 1.5-8.2 1.2-2.7 3.5-3.3 6.0-4.7m-98.1-120.1c1.0-.063 12.8-1.5 12.7-.12-.185 4.3-11.5.942-12.7.12m-82.9 84.7c6.1-7.6 16.2-15.9 16.3-26.5.216-15.7-17.2-7.8-26.0-7.2 4.6-4.5 27.9-23.6 14.1-30.4-3.9-1.9-9.5-.044-13.5.978-7.0 1.8-13.6 4.9-20.5 7.1 4.9-5.2 13.5-11.2 13.2-19.2-.343-9.7-8.3-7.3-15.2-5.9-2.6.549-14.5 5.2-16.7 2.0-.815-1.1.504-2.6.783-3.7.494-1.8.34-2.4.358-4.3.034-3.8 2.5-8.6.5-12.2-.471.8-.875 1.6-1.2 2.5-.68-2.0-.224-4.2-.904-6.3 17.2 4.4 34.7 6.8 52.0 10.5 8.7 1.9 17.0 5.1 25.9 6.6 8.9 1.4 17.7 3.7 26.7 5.1 8.2 1.2 16.0 3.4 24.1 5.1 7.9 1.6 16.0-1.9 23.7-3.7 17.3-4.0 34.6-8.1 51.9-11.9 20-4.4 40.8-8.3 59.9-15.7a350.9 350.9 0 002.3 29.8c-8.4-3.9-21.0-9.2-29.5-2.0-3.4 2.8-4.4 7.8-3.1 12.0 1.4 4.5 5.9 6.6 8.9 10.1-9.0-2.3-32.4-18.6-36.5-2.1-2.9 11.6 11.3 19.2 18.3 25.7-6.9-1.3-16.2-6.9-20.3 2.0-3.5 7.7.722 16.1 5.0 22.4 2.3 3.4 5.0 6.7 7.5 10.0 1.3 1.7 2.6 3.5 4.0 5.2 1.3 1.7 4.0 3.5 5.0 5.3 1.9 3.7-2.0 3.9-5.1 5.3-3.8 1.6-7.1 4.5-10.7 6.7-8.0 5.1-15.1 9.9-24.7 11.6-9.8 1.6-19.3 3.4-29.0 5.8-9.6 2.3-17.5 4.6-27.4 1.5-4.5-1.3-8.1-2.6-12.9-2.3-5.0.276-7.9.015-12.1-3.1-17.7-13.3-37.0-24.3-55.4-37.0m-32.0-13.4c6.8-3.4 13.7-6.9 20.8-9.8 5.8-2.4 14.8-5.3 21.2-4.2-1.8 4.6-5.1 8.4-8.6 11.9-3.1 3.0-7.0 7.6-10.8 9.7-3.4 1.9-7.4-1.1-10.8-2.3-3.7-1.4-8.8-2.0-11.7-5.1m1.7 17.4c3.4-1.4 10.7 3.3 13.9 4.5 6.1 2.4 12.2 4.9 17.6 8.8-6.5 7.6-14.0 14.5-22.9 19.4-5.8 3.2-15.6 6.9-21.1 1.0-6.9-7.3 1.3-22.3 6.2-28.5l.488 3.2c1.5-2.5 2.7-7.3 5.7-8.6m125.7 65.1c-4.2.9-5.7.087-8.5-3.1-1.9-2.2-3.7-4.5-5.9-6.5-2.1-2.0-7.6-6.9-.71-4.1 6.2 2.5 11.6 3.8 18.6 2.8 7.9-1.1 15.3-4.4 23.1-6.1-4.2 3.7-8.5 7.5-12.8 11.2-4.5 3.9-7.9 4.6-13.7 5.8m.977 30.1c-9.3 7.0-28.2 6.2-21.8-9.2.964-2.3 2.3-4.5 3.8-6.5.52-.67 1.4-2.0 2.1-2.5 2.0-1.2 1.4-1.4 3.4.687 1.7 1.8 15.1 16.5 12.3 17.6m-2.7-26.9c.858-.278 4.4-2.3 5.2-1.2.834 1.1-6.2 5.2-5.2 1.2m68.1 107.5c-2.1 5.0-18.9 12.3-15.8 2.1 1.3-4.5 2.7-7.9 7.9-8.2 3.0-.197 9.7 1.6 7.8 6.0m30.2-68.2c2.7-4.0 11.9-9.5 15.8-3.4 1.8 2.9-2.6 4.3-5.4 3.6-1.4-.402-2.7-1.2-4.3-1.3-2.0-.085-4.1 1.5-6.0 1.1m7.3 4.0c-1.8 1.9-13.2 11.4-15.1 10.0 3.7-5.3 7.9-11.2 15.1-10.0m-18.5 96.8c-3.9.223-1.9-5.7-1.5-8.1.956 1.6 5.9 7.8 1.5 8.1m10.0-10.6c-1.2-2.2-4.7-5.6-3.9-8.5.596-2.2 5.9-5.2 8.2-3.9 2.9 1.7-1.3 12.9-4.2 12.5m93.7-23.8c-1.6 5.8-3.4 4.3-8.7 5.4-5.3 1.1-8.9 5.6-13.6 8.0 1.6-3.4 2.6-7.6 5.3-10.4.63-.644 4.4-1.9 2.2-3.4-1.9-1.3-4.6 2.9-5.5 4.0-4.0 5.6-6.8 12.6-9.2 19.1-1.1 3.2-2.0 6.4-2.6 9.8-.486 3.0.038 6.1-.457 9.0-.797 4.7-7.1 4.7-11.0 5.9-3.4 1.0-6.9 2.2-10.5 2.8-3.1.513-6.3-.422-9.4.195-3.2.668-4.7 2.6-8.5 2.1-3.0-.358-5.8-1.7-8.9-1.9-2.8-.13-5.7.87-8.6.056-2.9-.822-2.7-1.1-2.1-3.9.412.7.825 1.5 1.2 2.3 1.1-.906 1.9-3.6 2.6-4.9 1.0-2.0 1.9-2.7 1.5-5.2-.6-3.6-3.9-6.3-4.6-9.8-.789-3.6 1.9-6.6 3.5-9.7 2.1-4.1 2.1-7.3.326-11.6l4.1 1.0c-1.8-4.1-8.3-2.4-11.5-1.2-1.6.612-4.1 3.0-5.9 2.9-2.4-.084-3.6-3.2-4.6-4.9-2.9-5.0-6.3-9.9-9.9-14.6-.971-1.2-2.2-2.1-1.9-3.5.286-1.2 3.0-3 3.9-3.7 3.3-2.8 7.6-4.4 10.8-7.4 4.8-4.5 10.3-7.8 15.2-12.2 5.1-4.6 10.3-8.9 15.7-13.3 5.4-4.4 10.0-9.6 15.4-14.1 1.3 2.5 4.0 11.5 7.1 12.2 3.5.813 3.4-3.4 3.3-5.9-.255-3.6-2.2-7.1-2.5-10.6-.242-3.7 3.3-5.3 6.0-7.5 4.1-3.3 13.4-10.8 8.4-17.1-4.2-5.3-18.1 4.9-22.0 8.0-3.2 2.6-5.7 5.0-9.4 7.0-2.5 1.4-6.9 7.0-9.9 6.5-3.6-.615-5.0-4.5-9.5-4.4-4.3.126-8.0 3.2-10.7 6.4-6.0 7.1-8.1 16.6-13.7 24.0-2.7 3.6-6.2 6.6-9.2 10.1-3.2 3.7-3.9 8.1-7.1 11.8-9.2-12.2-19.2-23.8-28.9-35.7-4.8-5.9-9.5-11.9-14.3-17.9-1.7-2.2-3.7-4.3-5.4-6.7-2.2-3.2-1.8-5.8-2.7-9.4-.388-1.6-2.2-3.5-1.7-5.0.655-2.0 5.2-3.6 6.9-4.5 6.7-3.4 12.8-7.7 19.2-11.9 11.6-7.7 23.4-15.0 35.9-21.6-.213 2.8-2.0 5.8-.824 8.6.582-1.6 1.5-8.9 3.7-9.3-.422.0-.075 9.4.266 10.7 1.0 3.9 3.9 6.7 8.1 6.6 8.0-.051 15.2-8.7 19.7-14.5 3.0-3.9 5.9-8.4 6.9-13.3.957-4.4-.095-7.4 4.4-9.7 9.3-4.5 18.8-8.3 28.9-10.7-.45 4.3-1.7 9.6 2.2 12.7 4.3 3.4 10.0.374 14.1-1.9 4.0-2.2 10.3-8.4 15.0-6.6 4.6 1.7 7.9 7.6 10.5 11.5 2.3 3.4 4.8 5.9 2.1 9.7-2.9 4.2-4.9 8.4-7.3 13.1-.924 1.7-1.8 2.9-1.1 4.7.211.5 2.6 4.1 3.2 4.6 4.1 3.2 9.8-2.9 12.7-5.2 1.0 10.0 1.2 20.1 1.7 30.2.31 7.4 3.1 14.7-2.9 20.1-6.0 5.4-11.1 10.9-14.8 18.3-1.9 3.9-3.7 7.9-5.8 11.7-1.4 2.5-4.4 6.3-2.6 9.3 1.9-1.8 2.5-4.6 4.1-6.7.973 4.3 1.9 9.1 6.5 10.9 5.2 2.1 10.5-1.5 15.1-3.5-1.6 11.5-4.9 22.8-8.1 34.0m-5.3 13.3c-3.6 7.7-6.8 17.0-13.5 22.7-1.4 1.2-7.6 6.1-10.0 5.3-2.0-.695-.905-4.7-.554-6.5 1.7-8.8 4.8-14.4 12.0-20.0 2.9-2.3 6.7-5.3 10.6-5.8 4.1-.62 2.9 1.4 1.5 4.4M590.1 635.7c-9.3-12.7-22.6-22.6-35.1-32.2-5.6-4.3-11.9-7.5-17.6-11.9-6.4-4.9-13.0-9.6-20.3-13.3-13.7-7.0-28.7-11.8-41.7-20.1-6.3-4.0-13.2-7.9-19.2-12.4-2.6-1.9-4.9-4.5-7.2-6.8-2.1-2.1-6.9-5.2-7.7-8.3 3.6-.598 5.7-4.1 8.9-4.5 1.0-.12 7.8 1.6 6.8-1.6 2.4-.061 2.7-.098 4.7-.632.8-.221 1.8.125 2.7-.179 1.3-.462 2.2-1.7 3.5-2.3.941-.364 4.4.042 4.9-.411 1.4-1.2-.09-1.1-.953-2.6 2.8-.072 4.7 1.3 7.5-.161.8-.46 1.5-1.5 2.4-2.0 1.4-.974 2.0.537 3.0-1.4.945 2.7.92 2.0 3.1 1.1 2.2-.818 3.9-1.4 6.4-1.6 6.1-.488 12.3.26 18.5-.178 2.2-.16 4.1-.671 6.4-.377 1.9.259 1.3 1.6 3.0-.216.3-.428-.848-1.6-.26-2.2.26-.272 1.1-.08 1.4-.22 2.8-1.2 2.8.498 3.3 2.7 1.6-.395 3.4-.752 4.8-1.7-.74-.66-1.9-1.3-1.2-2.5 2.4.921 4.0.496 2.8 3.1 2.4.807 2.9-.245 5.0-.476 1.3-.136 3.1.67 4.1-.367 1.1-1.1-.682-2.3 1.4-3.3.446.2.775.5.99 1.0 1.1.354.9.816-.631 1.3 4.2 2.2 3.2-.26 5.0-2.8.414-.602 2.2-2.4 3.1-1.5 1.2 1.3-1.3 1.8-.774 3.1.972 2.3 4.3-.666 5.4-1.8.788-.905 1.1-2.6 1.9-3.3 1.1-.94 2.8.513 4.3.253 6.7-1.1 13.1-10.2 8.0-16.3-1.3-1.6-2.5-1.3-4.1-2.3-1.6-1.0-2.5-2.7-3.8-4.2a27.2 27.2 0 00-10.6-7.3c-9.5-3.6-19.8-6.3-29.8-8.3-4.6-.917-9.5-2.3-14.3-2.3-2.8.005-7.0 2.1-9.6 1.1-5.0-2.0 2.3-12.4 3.6-15.7 3.6-9.8 6.3-20.3 8.1-30.7.351-2.0.216-4.6.946-6.5.838-2.2 1.0-1.9 2.8-2.0 3.2-.327 6.7 1.3 10.1.785 3.7-.65 7.7-.348 11.5-1.5 1.7-.531 3.3-1.1 4.4-2.5.36-.46-.04-.86.1-1.1.07-.102 1.3-1.4 1.4-1.5-.013-.72.0-1.4.188-2.1 1.3 1.0.663 3.3 2.8 3.4.393-2.4.397-2.9 1.9-4.2-.121.1 1.2-1.0 1.0-.898.0-.433.2-.837.4-1.2a5.7 5.7 0 012.3-.573c1.7-1.7 1.0-2.7 1.0-5.1l4.1 2.1c.337-7.0 4.6-10.9 7.4-16.6 1.2-2.4 2.4-4.3 2.7-7.2.168-1.6-.27-3.1.433-4.7.637-1.4 2.0-2.2 2.6-3.8 1.1-3.1.298-7.0.362-10.3.09-4.4.537-8.9.684-13.4.287-8.7-.597-17.8-1.9-26.5-.63-4.1-1.6-8.1-2.5-12.3-.68-3.3-2.3-6.5-2.8-9.6-.242-1.3.132-2.4-.262-3.9-.52-1.9-1.3-3.7-2.0-5.6-1.5-4.3-2.9-8.7-4.6-13.0-3.2-8.3-7.1-16.3-10.7-24.5-3.5-7.8-6.4-15.9-10.9-23.2-4.4-7.2-9.3-14.3-14.2-21.2-5.1-7.1-11.6-13.3-16.6-20.6-9.3-13.6-22.4-24.8-36.1-34.1-28.2-19.1-58.7-38.2-92.6-44.8-5.1-.989-10.2-1.6-15.4-1.8-3.2-.08-8.5 1.4-11.6.387-3.4-1.2-3.1-5.0-3.9-8.0-1.1-3.8-3.5-6.4-6.4-9.1-2.9-2.8-5.6-6.2-9.3-8.2-3.7-1.9-8.1-2.7-12.3-3.3-3.7-.537-9.2-.035-12.6-1.6-3.0-1.4-1.5-3.0 1.3-1.7.212-1.2.383-2.1 1.2-3.0.41-.496 2.3-1.1 2.3-1.6.055-.541-1.5-2.0-1.8-2.7-.5-1.5-.216-3.5.378-4.9 2.9 2.5 3.7 3.7 7.0 1.2 1.3-1.0 1.7-1.5 3.3-2.0.432-.143 1.4.3 1.7.051 1.4-.947.1-.724.8-1.8-.173.2 1.0-2.6.978-2.0.147-1.5.616-1.0-.341-3.0-1.8-3.8-6.6-3.9-4.2-8.3.957-1.7 1.8-1.5 2.0-4.0.145-1.3-.035-2.8-.041-4.2-.012-2.7.51-4.7-2.0-6.1-2.5-1.3-4.8.132-5.8-3.2-1.0-3.5.007-8.0-3.8-10.4-2.8-1.7-6.8-.257-9.9-1.1-3.1-.867-5.9-4.0-9.1-1.6-2.2 1.7-3.4 5.9-7.6 3.6-1.9-1.0-2.9-4.5-4.1-6.4-1.9-3.1-3.4-4.2-6.3-1.2-1.8 1.8-5.6 6.4-5.8 9.0-.257 2.8 2.2 4.0-.895 5.7-3.1 1.6-4.8.45-7.3 3.8-2.5 3.3-.567 5.2-3.4 8.5-3.6 4.0-5.5 5.8-5.5 11.2.035 3.7-3.2 6.9-1.3 10.5 2.1 3.9 8.4 5.6 12.3 7.2-1.2 2.3-3.0 3.8-1.5 6.3 1.3 2.2 5.1 2.6 7.5 2.2 1.5-.269 1.6-.028 2.9-1.1.822-.734-.305-1.6 1.3-2.0 1.8-.434 4.6 3.0 5.8 3.9-2.6 3.3-9.7 4.0-13.5 5.7-2.3 1.0-4.4 2.6-6.7 3.5-2.1.85-4.7.652-6.6 1.9-3.3 2.2-4.7 7.9-6.7 11.2-2.3 3.7-4.5 5.4-9.0 6.2-5.5.97-10.0 1.3-15.2 3.7-6.3 2.9-12.5 6.0-18.7 9.2-10.0 5.1-19.3 10.4-28.6 16.6-9.7 6.5-19.2 13.2-28.6 20.0-9.2 6.7-17.1 14.9-25.1 23.1-6.5 6.5-12.2 13.6-18.7 20.2-7.6 7.7-13.3 17.5-20.4 25.7-3.8 4.5-7.6 8.9-10.0 14.2-1.9 4.2-5.4 8.5-7.7 13.0-2.9 5.7-5.7 11.4-9.0 17.0-1.3 2.2-2.9 4.2-4.3 6.4-1.8 2.7-1.7 5.4-2.2 8.7l-1.5-2.3c-.932 2.0-2.0 4.0-2.8 6.1-.515 1.3-.434 3.2-.951 4.3-.65 1.4-1.4 1.2-2.2 2.4-.865 1.3-1.1 3.0-2.0 4.4-3.9 6.0-5.4 13.6-7.4 20.5-2.7 9.2-2.2 19.8-2.1 29.3.157 10.0.706 20.0 2.2 30.0 1.3 9.0 4.2 17.6 8.8 25.5 3.9 6.8 9.4 10.8 16.5 14.4 3.2 1.6 6.2 1.1 9.6 1.3 3.7.283 6.2 1.2 10.2.4 1.8-.427 2.7-1.8 4.2-2.2.93-.284 1.4.18 2.3.072 1.2-.155 3.9-.78 5.3-.63 4.3.47 3.5 6.9 4.0 10.3.652 5.1 1.1 10.2 2.0 15.3 1.8 10.7 5.8 20.7 8.2 31.2-10.9 1.3-20.3 3.3-30.5 7.5-10.2 4.1-20.6 5.5-31.5 7.6-10.1 1.9-19.8 5.5-27.9 12.0-3.7 3.0-7.7 6.6-4.9 11.6 1.7 3.2 4.9 4.0 7.7 5.9.561-.709-1.0-2.2-1.3-2.6 2.3.48 2.2 1.5 3.9 2.5 1.4.829 2.7.8 4.3 1.3 3.9 1.4 5.9 4.9 9.8 6 1.2.314 2.8 1.0 4.1 1.2 1.5.257 2.6-.408 4.2-.126.8.547 1.7.94 2.6 1.1.634-.294 1.2-.605 1.8-.932 2.2.23 3.5 1.6 5.3 2.7.12-1.4-.053-2.9 1.3-3.8.533 1.4-.328 2.2 1.1 3.2 1.8 1.2 4.2-.304 5.9-1.0.467 4.6 11.2 4.3 14.6 4.3 4.7-.092 9.4-1.9 14.2-.922 2.4.534 5.0 1.0 7.4 1.7 2.9.834 6.4 1.5 9.3 2.6 1.1.419 2.5 1.7 3.7 1.6.97-.073 1.2-1.5 2.3-1.4 1.2.047 1.7 1.4 2.8 1.8 1.6.64 3.1-.576 4.7.038.5.22 1.3 1.1 2.0 1.4 1.0.468 3.2.474 4.4.7 1.7.321 3.2.105 4.7.21 1.1.087 1.1.891 1.7.943.6.06 1.8-2.1 2.6-2.5 1.2-.482 3.6.666 4.9.868-9.4 12.8-20.9 24.2-33.3 34.1-13.3 10.7-27.0 21.4-41.4 30.8-13.0 8.5-25.6 15.9-35.7 28.0-8.5 10.1-22.0 21.0-19.9 35.8 2.0 14.7 18.0 20.7 30.9 23.5 16.1 3.5 32.7 2.1 48.9 4.1 6.8.849 14.5.396 21.5-.327 8.2-.855 15.2-6.2 22.2-10.0 12.6-6.9 23.5-16.2 36.0-23.4 15.6-8.9 31.1-18.5 48.2-24.5 7.9-2.8 16.1-5.9 22.6-11.7.958-.858 1.6-2.1 2.7-2.8 1.8-1.2 2.3.017 3.4-.347.8-.28 1.6-1.1 2.3-1.4 1.8-.675 2.6-.396 4.6-.396-1.7-.997-3.3-3.5-1.5-5.6 3.0-3.5 3.6 2.1 4.7 3.4.979-1.2.604-2.3.353-3.8.827.5 1.6 1.0 2.4 1.6-.57-2.7-.028-5.3 1.4-7.7 1.3-2.2 1.6-1.9 2.0-4.9 4.1 3.8 5.0-5.4 5.3-8.8.365-3.2.004-5.6 2.1-8.5 2.3-3.0 5.8-5.0 8.7-7.4 4.6-3.7 9.7-8.5 16.2-4.9 5.0 2.8 7.8 9.9 12.6 13.5 2.8 2.1 5.9 2.4 7.7 5.8 1.4 2.7 1.9 6.0 3.3 8.8 3.4 6.8 8.3 14.6 13.9 19.9 5.2 4.8 11.8 4.8 17.9 7.8 6.0 2.9 12.3 6.2 18.6 8.4 6.9 2.3 14.5 3.3 21.2 6.2 3.4 1.4 6.6 3.7 10.1 5.1 3.8 1.5 7.8 2.6 11.6 4.0 15.2 5.5 30.2 12.3 46.2 15.4 7.1 1.3 13.6 5.0 20.8 5.8 3.0.335 5.5.758 8.5 1.5 4.7 1.2 3.7 1.8 5.4 5.7 2.8 6.4 9.8 2.6 15.2 2.8 8.6.26 17.0-1.1 25.7-1.2 15.0-.115 29.5-1.8 44.0-6.7 14.6-4.9 31.2-16.9 19.1-33.4M416.3 129.7c.206.2.69.3 0 0\" transform=\"translate(215 39.6)\"></path><path d=\"M151.3 405.5c3.2-3.3 17.1-2.6 18.2 3.2 1.1 6.6-11.2 16.5-15.7 19.3-5.8 3.6-12.9 4.2-11.9-4.7.784-6.8 4.8-13.1 9.5-17.9m11.4-6.8c.423 1.8-2.7 1.2-3.5.774-.406-.833 3.1-2.6 3.5-.774m-23.9 12.1c2.7.249 5.9-4.1 8.0-5.7.925 1.4-5.1 9.2-5.8 11.0-1.6 4.4-2.6 10.1-.324 14.6 6.6 13.0 23.7-5.5 28.0-12.0 2.9-4.5 5.0-10.2.8-14.6-1.5-1.5-3.9-2.0-5.3-3.5-1.8-1.9-.392-4.5-4.0-4.1-2.5.3-5.6 2.6-8.0 3.4-2.9 1.0-5.6 2.0-8.2 3.9-.588.4-8.3 6.8-4.8 7.1M334.8 415.2c-1.7 8.9-10.6 18.1-19.9 18.5-9.3.355-12.3-9.4-10.6-17.1 1.4-6.6 7.1-18.1 15.3-16.8 6.4.997 16.8 7.8 15.3 15.5m-5.9-14.9c-5.9-4.5-14.0-6.6-20.9-3.0-2.2 1.1-11.2 6.4-8.4 9.9 3.6-2.8 6.8-6.8 11.6-7.7-.803 3.7-5.3 7.0-7.0 10.6-1.8 4.2-2.9 9.0-2.6 13.6.551 8.2 6.0 14.6 14.6 13.5 7.8-1.0 14.6-7.0 18.3-13.7 4.9-8.9 2.1-17.1-5.6-23.2M274.0 435.6c-4.2 6.2-10.6 12.0-18.0 14.0-9.5 2.4-6.9-5.4-4.0-11.1 2.5-5.0 6.8-13.6 13.5-13.6 2.2.015 6.4 1.1 8.4 2.3 3.8 2.3 2.3 5.1.146 8.4m-8.9-13.6c1.5-1.6 8.1-8.8 9.0-3.2 1.9-2.2.405-4.0-2.0-4.3-2.9-.284-6.2 3.0-8.3 4.6-4.4 3.3-7.7 6.8-10.7 11.5-3.2 5.2-11.4 16.9-4.2 22.1 7.7 5.5 19.0-4.7 23.8-10.0 3.1-3.4 7.2-8.4 6.0-13.4-1.4-6.1-8.5-6.7-13.6-7.3M232.0 321.6c-4.3 4.9-13.1 12.1-20.4 11.3-6.6-.775-4.0-8.2-1.6-11.8 3.5-5.4 8.2-10.4 15.0-10.7 2.9-.128 6.7-.069 9.0 2.1 3.1 3.0.31 6.4-1.9 9.1m-.461-13.7c-5.0-1.7-7.0-2.4-12.0.366-3.9 2.2-7.4 5.4-10.2 9.0-4.0 5.3-8.1 17.5 2.2 19.0 11.4 1.6 38.7-21.8 19.9-28.3M247.2 338.8c-3.3 3.3-7.4 6.1-12.1 7.0 1.9-4.4 6.4-14.1 11.7-15.4 2.4-.623 5.1.193 4.9 2.9-.144 1.9-3.2 4.1-4.5 5.4m4.2-11.7c-2.7-1.3-1.8-2.3-5.0-1.2-2.5.845-5.6 2.3-7.7 4.0-1.1.924-4.6 4.1-4.2 5.8.787 3.0 3.4-1.6 4.1-2.5 1.1.97-4.9 9.6-5.2 11.1-1.3 5.3 2.8 5.9 6.9 4.1 5.5-2.3 21.9-16.0 11.2-21.4M332.6 470.8c.409-3.5.99-7.2 4.2-9.2 2.9-1.7 5.9-1.5 6.3 2.1.404 3.4-2.9 9.4-5.6 11.3-3.7 2.5-4.4-.64-4.9-4.2m4.8 8.0c7.7-4.5 12.6-25.2-1.6-19.4-8.1 3.3-5.1 23.4 1.6 19.4M271.4 392.7c1.2-2.5 2.6-3.3 5.0-4.4-1.6 1.5-3.3 2.9-5.0 4.4m1.7-6.1c-1.7 1.7-5.7 4.4-5.2 7.4.513 2.7 2.6 2.5 4.5 1.7 4.0-1.8 6.2-9.6 10.4-10.4-4.6-2.9-5.7-2.8-9.7 1.2M273.8 230.1c.223 8.3.419 16.7.604 25.1.065 2.9-.639 7.1.246 9.9.39 1.2 3.9 6.6 5.1 6.9 4.3 1.2 2.8-9.7 2.8-12.4.107-9.1-.027-18.2-.064-27.4-.02-4.7 1.3-44.1-4.8-43.9-1.0.034-3.6 4.5-4.0 5.4-1.2 2.8-.776 7.0-.748 10.0.083 8.7.537 17.4.769 26.2M310.8 254.6c.344 2.3.163 6.1 2.7 7.3 2.2 1.0 3.1-.199 3.9-2.1 1.9-4.4 1.2-11.3 1.2-15.9-.072-9.1-1.1-18.2-1.8-27.4-.314-4.0.337-8.0-.163-12.2-.22-1.8-.44-9.2-3.8-8.8-3.0.311-2.8 8.0-2.9 10.0-1.3 16.6-1.6 32.5.82 49.1M456.3 445.6c-1.3 6.6-22.6 29.9-27.9 16.9-3.1-7.7 3.7-16.1 9.1-20.5 3.3-2.7 7.4-5.4 12.0-4.6 3.8.711 7.6 4.0 6.8 8.3m-11.0-11.9c-1.5.356-14.0 9.1-14.2 9.0-1.0-1.0 6.8-12.9 7.6-13.9 6.7-8.5 11.1-2.0 15.4 4.6-.896-4.0-3.3-9.8-7.4-11.5-5.2-2.1-9.2 3.1-11.7 6.9-3.5 5.3-5.4 11.1-7.4 17.2-.938 2.8-2.0 5.5-3.5 8.1-1.5 2.5-4.3 5.3-3.9 8.6 2.2-1.2 3.4-3.6 4.8-5.6 1.5.634 1.0 5.6 1.3 6.8.799 3.1 2.9 5.6 6.3 6.2 6.2 1.0 13.0-4.7 17.2-8.7 4.4-4.1 9.2-9.8 9.1-16.2-.04-6.6-6.6-13.2-13.6-11.5M462.4 326.2c-3.5 5.4-9.8 12.0-16.4 13.2-4.8.93-8.0-2.6-6.1-7.5 1.6-4.1 7.2-6.7 10.9-8.5 2.9-1.4 16.5-4.7 11.6 2.7m-2.6-8.9c-7.3-.276-13.2 5.0-18.6 9.2 1.2-4.8 4.0-10.1 7.9-13.2 5.3-4.2 10.3-1.6 16.0.52-1.3-4.3-7.6-5.9-11.5-5.3-5.0.781-8.6 5.0-11.1 9.1-3.0 4.9-4.0 10.7-7.6 15.3-1.6 2.1-11.7 10.0-9.4 13.2l11.3-11.9c.978 4.7 2.0 10.1 8.0 9.6 4.8-.368 10.3-4.4 13.8-7.5 4.5-4.0 13.5-18.6 1.2-19.0M357.4 363.9c-3.0 1.4-9.9 3.3-11.6-.919-2.4-5.9 5.3-16.3 9.0-20.3 2.2-2.4 3.8-3.6 6.9-2.1 2.5 1.2 6.2 4.8 7.1 7.5 2.0 5.9-6.6 13.5-11.5 15.7m7.1-28.5c2.5.568 2.8 3.7-.323 2.5-2.3-.92-2.9-3.2.323-2.5m3.1 4.5c-.941-2.8.974-7.3-3.6-7.5-2.6-.117-7.4 2.5-9.7 3.6-3.1 1.5-6.1 3.8-7.8 7.0-1.5 2.9-.44 3.7 1.9 1.3.2.194-5.3 14.6-5.3 16.0-.219 6.6 4.4 10.9 11.0 9.7 6.0-1.0 11.4-6.0 14.7-10.9 1.6-2.5 3.0-5.4 3.1-8.4.194-4.7-2.9-6.6-4.3-10.7M396.6 337.5c-2.5-4.9 3.3-13.1 8.6-10.7 10.9 5.0-5.2 17.1-8.6 10.7zm9.8-6.3c-1.1.047-8.6 2.9-7.5 4.8 1.5 2.6 6.9-3.8 7.5-4.8zM45.9 322.0c-.295-2.0-4.9.942-4.9 2.2.774-1.5 5.5 2.0 4.9-2.2M301.8 164.3c5.9-.438-1.6-30.4-5.9-27.8-4.7 2.8.507 28.2 5.9 27.8M312.9 150.3c5.5.8 4.6-12.0 1.6-14.3-5.5-4.2-8.4 13.3-1.6 14.3\" transform=\"translate(215 39.6)\"></path></g></g></svg>"];   // Open Doodles by Pablo Stanley, CC0 public domain (opendoodles.com)
+const doodleCache = {};
+function doodleURL(i, ink, acc){
+  const k = i+ink+acc;
+  if(!doodleCache[k]) doodleCache[k] = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(DOODLES[i % DOODLES.length].split("INK").join(ink).split("ACC").join(acc));
+  return doodleCache[k];
 }
+const BOOK_ON = ["#2A1A1D","#C2566A"], BOOK_OFF = ["#CDBFC2","#EEE4E5"];
+let focusAfter = null, addingTo = null, qaCat = null;
+const bookPct = b => b.goal > 0 ? Math.max(0, Math.min(1, (b.current||0) / b.goal)) : 0;
+const readingNow = () => settings.books.filter(b => (b.status||"reading") === "reading");
+const pagesToday = () => { const t = todayKey(); return settings.books.reduce((a,b)=>a + Math.max(0, (b.log||{})[t]||0), 0); };
+function bookVis(b){
+  const p = Math.round(bookPct(b)*100), i = b.doodle ?? 0;
+  const photo = b.photo && atts[b.photo];
+  if(photo) return `<div class="bk-vis photo" style="--p:${p}%"><img src="${photo}" alt="" aria-hidden="true" class="bk-gray"><img class="bk-on" src="${photo}" alt="Your photo of ${esc(b.name)}, coloured in to ${p}%"></div>`;
+  return `<div class="bk-vis" style="--p:${p}%"><img src="${doodleURL(i,...BOOK_OFF)}" alt="" aria-hidden="true"><img class="bk-on" src="${doodleURL(i,...BOOK_ON)}" alt="Illustration that colours in as you read: ${p}% read"></div>`;
+}
+function bookCard(b){
+  const p = Math.round(bookPct(b)*100), td = (b.log||{})[todayKey()]||0;
+  return `<article class="bk" data-book="${b.id}">
+    ${bookVis(b)}
+    <div class="bk-info">
+      <div class="bk-top"><div><div class="bk-title">${esc(b.name)}</div>${b.author?`<div class="bk-author">${esc(b.author)}</div>`:""}</div>
+        <button class="bk-more" data-act="booksheet" data-b="${b.id}" aria-label="Edit ${esc(b.name)}">⋯</button></div>
+      <div class="bk-prog"><label class="bk-page">p.<input type="number" inputmode="numeric" min="0" value="${b.current||0}" data-bkpage="${b.id}" aria-label="Page you're on in ${esc(b.name)}"></label><span>of ${b.goal}</span><b>${p}%</b></div>
+      <div class="bk-bar"><i style="width:${p}%"></i></div>
+      <div class="bk-btns">${[5,10,25].map(n=>`<button class="bk-step" data-act="bkstep" data-b="${b.id}" data-n="${n}">+${n}</button>`).join("")}<span class="bk-td">${td>0?`+${td} today`:""}</span></div>
+    </div></article>`;
+}
+function renderReadingStrip(){
+  const rs = readingNow();
+  if(!rs.length) return `<button class="rd-empty" data-act="bookaddsheet"><span class="rd-empty-img"><img src="${doodleURL(0,...BOOK_ON)}" alt=""></span><span><b>Reading something?</b><br>Add a book and watch it colour in as you read.</span></button>`;
+  return `<section class="reading"><div class="rd-head"><h3>Currently reading</h3><span class="rd-today">${pagesToday()} pages today</span></div>
+    <div class="rd-row">${rs.map(bookCard).join("")}<button class="rd-add" data-act="bookaddsheet" aria-label="Add a book"><span>+</span>Add a book</button></div></section>`;
+}
+function setBookPage(b, page){
+  page = Math.max(0, Math.min(b.goal||page, Math.round(page)));
+  const delta = page - (b.current||0); if(!delta) return;
+  const t = todayKey(); b.log = b.log || {}; b.log[t] = (b.log[t]||0) + delta;
+  b.current = page; if(!b.startedAt) b.startedAt = t;
+  let finished = false;
+  if(b.goal && page >= b.goal && (b.status||"reading") !== "done"){ b.status = "done"; b.finishedAt = t; finished = true; }
+  saveSettings(); render();
+  if(finished) setTimeout(()=>finishSheet(b.id), 250);
+}
+
+/* ---- bottom sheets ---- */
+function sheet(html, onMount){
+  closeSheet();
+  const ov = document.createElement("div"); ov.className = "sheet-ov";
+  ov.innerHTML = `<div class="sheet" role="dialog" aria-modal="true">${html}</div>`;
+  ov.addEventListener("click", e=>{ if(e.target===ov || e.target.closest("[data-close]")) closeSheet(); });
+  document.body.appendChild(ov);
+  const s = ov.querySelector(".sheet");
+  if(onMount) onMount(s);
+  setTimeout(()=>{ const f = s.querySelector("input:not([type=file]):not([type=checkbox]),button:not([data-close])"); f && f.focus(); }, 30);
+  return s;
+}
+function closeSheet(){ document.querySelector(".sheet-ov")?.remove(); }
+document.addEventListener("keydown", e=>{ if(e.key==="Escape") closeSheet(); });
+
+function bookSheet(id){
+  const b = id && settings.books.find(x=>x.id===id), isNew = !b;
+  let status = b?.status || "reading", doodle = b?.doodle ?? (settings.books.length % DOODLES.length), photo = b?.photo || null;
+  sheet(`<h3>${isNew?"Add a book":"Edit book"}</h3>
+    <form id="bkForm" class="sheet-form">
+    <label class="fld"><span>Title</span><input id="bkT" value="${esc(b?.name||"")}" placeholder="Book title" autocomplete="off"></label>
+    <label class="fld"><span>Author</span><input id="bkA" value="${esc(b?.author||"")}" placeholder="Optional" autocomplete="off"></label>
+    <div class="fld-row"><label class="fld"><span>Total pages</span><input id="bkG" type="number" inputmode="numeric" min="1" value="${b?.goal||""}" placeholder="e.g. 320"></label>
+    <label class="fld"><span>Page you’re on</span><input id="bkC" type="number" inputmode="numeric" min="0" value="${b?.current??0}"></label></div>
+    <div class="fld"><span>Shelf</span><div class="seg" id="bkS">${[["reading","Reading now"],["want","Want to read"],["done","Finished"]].map(([v,l])=>`<button type="button" data-v="${v}" aria-pressed="${status===v}">${l}</button>`).join("")}</div></div>
+    <div class="fld"><span>Picture that colours in</span><div class="doodle-pick" id="bkD">${DOODLES.map((_,i)=>`<button type="button" data-d="${i}" aria-pressed="${!photo && doodle===i}" aria-label="Illustration ${i+1}"><img src="${doodleURL(i,...BOOK_ON)}" alt=""></button>`).join("")}
+      <label class="doodle-photo" aria-pressed="${!!photo}">${photo?`<img src="${atts[photo]}" alt="">`:"📷<small>Your photo</small>"}<input type="file" accept="image/*" hidden id="bkP"></label></div></div>
+    <p class="err" id="bkE" role="alert"></p>
+    <div class="sheet-btns">${isNew?"":`<button type="button" class="btn ghost danger" id="bkDel">Delete</button>`}<button type="button" class="btn ghost" data-close>Cancel</button><button class="btn" type="submit">${isNew?"Add book":"Save"}</button></div>
+    </form>`, s=>{
+    s.querySelector("#bkS").onclick = e=>{ const t = e.target.closest("[data-v]"); if(!t) return; status = t.dataset.v; s.querySelectorAll("#bkS [data-v]").forEach(x=>x.setAttribute("aria-pressed", x===t)); };
+    s.querySelector("#bkD").onclick = e=>{ const t = e.target.closest("[data-d]"); if(!t) return; doodle = Number(t.dataset.d); photo = null;
+      s.querySelectorAll("#bkD [data-d]").forEach(x=>x.setAttribute("aria-pressed", x===t)); const ph = s.querySelector(".doodle-photo"); ph.setAttribute("aria-pressed","false"); ph.firstChild.nodeType===1 && (ph.innerHTML = `📷<small>Your photo</small><input type="file" accept="image/*" hidden id="bkP">`); };
+    s.addEventListener("change", e=>{ if(e.target.id!=="bkP" || !e.target.files[0]) return;
+      makePhoto(e.target.files[0]).then(u=>{ const aid = "p"+Date.now().toString(36); atts[aid] = u; persistAtts(); markDirty("a-"+aid); photo = aid;
+        s.querySelectorAll("#bkD [data-d]").forEach(x=>x.setAttribute("aria-pressed","false"));
+        const ph = s.querySelector(".doodle-photo"); ph.setAttribute("aria-pressed","true"); ph.innerHTML = `<img src="${u}" alt=""><input type="file" accept="image/*" hidden id="bkP">`; }); });
+    s.querySelector("#bkForm").onsubmit = e=>{
+      e.preventDefault();
+      const name = s.querySelector("#bkT").value.trim(), goal = Number(s.querySelector("#bkG").value), current = Number(s.querySelector("#bkC").value)||0, author = s.querySelector("#bkA").value.trim();
+      const err = s.querySelector("#bkE");
+      if(!name){ err.textContent = "Give the book a title."; s.querySelector("#bkT").focus(); return; }
+      if(!goal || goal < 1){ err.textContent = "Add how many pages the book has."; s.querySelector("#bkG").focus(); return; }
+      const t = todayKey();
+      const target = b || {id:"b"+Date.now().toString(36), start:0, log:{}};
+      const was = target.status;
+      Object.assign(target, {name, author, goal, current: Math.min(current, goal), status, doodle});
+      if(photo) target.photo = photo; else delete target.photo;
+      if(status !== "want" && !target.startedAt) target.startedAt = t;
+      if(status === "done" && !target.finishedAt){ target.finishedAt = t; target.current = goal; }
+      if(status !== "done") delete target.finishedAt;
+      delete target.hidden;
+      if(isNew) settings.books.unshift(target);
+      saveSettings(); closeSheet(); render();
+      if(status === "done" && was !== "done") setTimeout(()=>finishSheet(target.id), 250);
+    };
+    const del = s.querySelector("#bkDel");
+    if(del) del.onclick = ()=>{ if(confirm(`Delete “${b.name}”? Its notes and rating will be gone.`)){ settings.books = settings.books.filter(x=>x!==b); saveSettings(); closeSheet(); render(); } };
+  });
+}
+
+/* ---- share card (drawn on the phone, no upload) ---- */
+function loadImg(src){ return new Promise((res, rej)=>{ const i = new Image(); i.onload = ()=>res(i); i.onerror = rej; i.src = src; }); }
+function wrapLines(ctx, text, maxW){
+  const words = String(text).split(/\s+/), lines = []; let line = "";
+  for(const w of words){ const t = line ? line+" "+w : w; if(ctx.measureText(t).width > maxW && line){ lines.push(line); line = w; } else line = t; }
+  if(line) lines.push(line); return lines;
+}
+function rrect(ctx, x, y, w, h, r){ ctx.beginPath(); ctx.moveTo(x+r,y); ctx.arcTo(x+w,y,x+w,y+h,r); ctx.arcTo(x+w,y+h,x,y+h,r); ctx.arcTo(x,y+h,x,y,r); ctx.arcTo(x,y,x+w,y,r); ctx.closePath(); }
+async function makeShareCard(b){
+  try{ await Promise.all(["700 120px Caveat","700 40px Figtree","600 30px Figtree"].map(f=>document.fonts.load(f))); }catch(e){}
+  const W = 1080, H = 1350, c = document.createElement("canvas"); c.width = W; c.height = H;
+  const x = c.getContext("2d");
+  x.fillStyle = "#F6EEEE"; x.fillRect(0,0,W,H);
+  x.fillStyle = "#EAD3D6"; x.beginPath(); x.arc(W-90, 120, 330, 0, Math.PI*2); x.fill();
+  x.fillStyle = "#F0DFE1"; x.beginPath(); x.arc(-60, H-260, 260, 0, Math.PI*2); x.fill();
+  // label
+  x.font = "700 26px Figtree, sans-serif"; const lab = "FINISHED  ·  " + new Date((b.finishedAt||todayKey())+"T00:00").toLocaleDateString(undefined,{month:"long", day:"numeric", year:"numeric"}).toUpperCase();
+  const lw = x.measureText(lab).width + 48; x.fillStyle = "#7B1E2C"; rrect(x, 80, 80, lw, 56, 28); x.fill();
+  x.fillStyle = "#FFFFFF"; x.textBaseline = "middle"; x.fillText(lab, 104, 109);
+  // title + author
+  x.textBaseline = "alphabetic"; x.fillStyle = "#5C1420";
+  let size = 118; x.font = `700 ${size}px Caveat, cursive`; let lines = wrapLines(x, b.name, 920);
+  while(lines.length > 2 && size > 70){ size -= 8; x.font = `700 ${size}px Caveat, cursive`; lines = wrapLines(x, b.name, 920); }
+  lines = lines.slice(0,3); let y = 170 + size*0.9;
+  for(const l of lines){ x.fillText(l, 80, y); y += size*0.92; }
+  if(b.author){ x.font = "600 36px Figtree, sans-serif"; x.fillStyle = "#6B5A5E"; x.fillText("by " + b.author, 84, y + 8); y += 50; }
+  // picture
+  const top = Math.max(y + 30, 430), boxH = 1060 - top;
+  try{
+    if(b.photo && atts[b.photo]){
+      const im = await loadImg(atts[b.photo]); const bw = 920, bh = boxH;
+      const r = Math.max(bw/im.width, bh/im.height); x.save(); rrect(x, 80, top, bw, bh, 36); x.clip();
+      x.drawImage(im, 80 + (bw - im.width*r)/2, top + (bh - im.height*r)/2, im.width*r, im.height*r); x.restore();
+    } else {
+      const im = await loadImg(doodleURL(b.doodle ?? 0, ...BOOK_ON));
+      const h = Math.min(boxH, 920*0.75), w = h/0.75; x.drawImage(im, (W - w)/2, top + (boxH - h)/2, w, h);
+    }
+  }catch(e){}
+  // stats
+  const s0 = b.startedAt ? new Date(b.startedAt+"T00:00") : null, s1 = new Date((b.finishedAt||todayKey())+"T00:00");
+  const daysTook = s0 ? Math.max(1, Math.round((s1 - s0)/864e5) + 1) : null;
+  const stats = [[String(b.goal||b.current||0), "pages"]];
+  if(daysTook){ stats.push([String(daysTook), daysTook===1?"day":"days"]); stats.push([String(Math.round((b.goal||0)/daysTook)), "pages a day"]); }
+  if(b.rating && ratingOn("books")) stats.push(["★".repeat(b.rating), "my rating"]);
+  const gap = 16, sw = (920 - gap*(stats.length-1)) / stats.length;
+  stats.forEach(([v,l],i)=>{
+    const sx = 80 + i*(sw+gap); x.fillStyle = "#FFFFFF"; rrect(x, sx, 1090, sw, 150, 28); x.fill();
+    x.fillStyle = v.startsWith("★") ? "#D99A06" : "#7B1E2C"; x.font = `800 ${v.startsWith("★")?44:58}px Figtree, sans-serif`; x.textAlign = "center"; x.fillText(v, sx + sw/2, 1168);
+    x.fillStyle = "#6B5A5E"; x.font = "600 26px Figtree, sans-serif"; x.fillText(l, sx + sw/2, 1210); x.textAlign = "left";
+  });
+  x.fillStyle = "#9A8A8E"; x.font = "600 24px Figtree, sans-serif"; x.fillText("my reading log", 80, 1300);
+  return c;
+}
+const canvasBlob = c => new Promise(res=>c.toBlob(res, "image/png"));
+async function shareOrSave(c, name){
+  const blob = await canvasBlob(c), file = new File([blob], name, {type:"image/png"});
+  if(navigator.canShare && navigator.canShare({files:[file]})){ try{ await navigator.share({files:[file], title:name}); return; }catch(e){ if(e && e.name==="AbortError") return; } }
+  const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); a.remove();
+}
+function finishSheet(id){
+  const b = settings.books.find(x=>x.id===id); if(!b) return;
+  const fname = (b.name.replace(/[^\w\- ]+/g,"").trim().replace(/\s+/g,"-") || "book") + "-finished.png";
+  let card = null;
+  sheet(`<div class="fin"><p class="fin-k">${b.status==="done"?"You finished it!":"Share card"}</p><h3>${esc(b.name)}</h3>
+    <div class="fin-card"><img id="finImg" alt="Share card for ${esc(b.name)}"><span class="fin-load" id="finLoad">Making your card…</span></div>
+    ${ratingOn("books")?`<div class="fin-rate" role="group" aria-label="Your rating">${[1,2,3,4,5].map(n=>`<button type="button" data-n="${n}" class="${n<=(b.rating||0)?"on":""}" aria-label="${n} star${n>1?"s":""}">★</button>`).join("")}</div>`:""}
+    <div class="sheet-btns"><button type="button" class="btn ghost" data-close>Close</button><button type="button" class="btn ghost" id="finDl">Download</button><button type="button" class="btn" id="finShare">Share</button></div></div>`, async s=>{
+    const draw = async ()=>{ card = await makeShareCard(b); const img = s.querySelector("#finImg"); img.src = card.toDataURL("image/png"); s.querySelector("#finLoad")?.remove(); };
+    draw();
+    s.querySelector(".fin-rate")?.addEventListener("click", e=>{ const t = e.target.closest("[data-n]"); if(!t) return; const n = Number(t.dataset.n); b.rating = b.rating===n ? 0 : n; saveSettings();
+      s.querySelectorAll(".fin-rate [data-n]").forEach(x=>x.classList.toggle("on", Number(x.dataset.n) <= (b.rating||0))); draw(); });
+    s.querySelector("#finShare").onclick = async ()=>{ if(card) await shareOrSave(card, fname); };
+    s.querySelector("#finDl").onclick = async ()=>{ if(!card) return; const blob = await canvasBlob(card); const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = fname; document.body.appendChild(a); a.click(); a.remove(); };
+  });
+  render();
+}
+
+/* ---- categories, groups, emoji ---- */
+const EMOJIS = ["🧠","🎬","📺","📱","🌐","💰","🎨","🎵","🎧","📍","✅","💬","🚀","🗓️","📓","✍️","🧴","💇‍♀️","💄","🌈","🧩","🎲","🛠️","🍳","🥗","🏋️","🧘‍♀️","🚶‍♀️","💧","😴","🙏","💼","📊","💻","📚","🌱","🐶","✈️","🏡","🛍️","🎁","💜","⭐","🔥","☕","🧹","🧼","💪"];
+function emojiSheet(current, onPick){
+  sheet(`<h3>Pick an icon</h3><div class="emo-grid">${EMOJIS.map(e=>`<button type="button" data-e="${e}" aria-pressed="${e===current}">${e}</button>`).join("")}</div>
+    <form class="fld-row emo-own" id="emoOwn"><label class="fld"><span>Or type any emoji</span><input id="emoIn" maxlength="8" value="" placeholder="${esc(current||"")}"></label><button class="btn" type="submit">Use</button></form>
+    <div class="sheet-btns"><button type="button" class="btn ghost" data-close>Cancel</button></div>`, s=>{
+    s.querySelector(".emo-grid").onclick = e=>{ const t = e.target.closest("[data-e]"); if(!t) return; closeSheet(); onPick(t.dataset.e); };
+    s.querySelector("#emoOwn").onsubmit = e=>{ e.preventDefault(); const v = s.querySelector("#emoIn").value.trim(); if(v){ closeSheet(); onPick(v); } };
+  });
+}
+function categorySheet(name = "", emoji = "⭐"){
+  sheet(`<h3>New category</h3><form id="catForm" class="sheet-form">
+    <div class="fld-row"><button type="button" class="cat-emo big" id="catE" aria-label="Choose icon">${esc(emoji)}</button>
+    <label class="fld" style="flex:1"><span>Name</span><input id="catN" value="${esc(name)}" placeholder="e.g. Podcasts" autocomplete="off"></label></div>
+    <p class="err" id="catErr" role="alert"></p>
+    <div class="sheet-btns"><button type="button" class="btn ghost" data-close>Cancel</button><button class="btn" type="submit">Add category</button></div></form>`, s=>{
+    s.querySelector("#catE").onclick = ()=>{ const n = s.querySelector("#catN").value; emojiSheet(emoji, e=>categorySheet(n, e)); };
+    s.querySelector("#catForm").onsubmit = e=>{ e.preventDefault(); const n = s.querySelector("#catN").value.trim();
+      if(!n){ s.querySelector("#catErr").textContent = "Give it a name."; s.querySelector("#catN").focus(); return; }
+      const id = "hd"+Date.now().toString(36); settings.headings.push({id, name:n, emoji}); saveSettings(); closeSheet();
+      if(view==="plan" && !editing){ addingTo = id; focusAfter = "add-"+id; } render(); };
+  });
+}
+function addWeekItem(wk, hid, text){
+  const w = weeks[wk] = weekOf(wk), nid = newId();
+  w.items.push({id:nid, oid:nid, h:hid, text, done:false}); saveWeek(wk);
+}
+
+/* ---- reminders (your calendar sends them, so they work offline and when the app is closed) ---- */
+function nextAt(time, weekday){
+  const [hh, mm] = time.split(":").map(Number), d = new Date(); d.setSeconds(0,0); d.setHours(hh, mm);
+  if(weekday != null){ while(d.getDay() !== weekday || d < new Date()) d.setDate(d.getDate()+1); }
+  else if(d < new Date()) d.setDate(d.getDate()+1);
+  return d;
+}
+const icsDate = d => `${d.getFullYear()}${String(d.getMonth()+1).padStart(2,"0")}${String(d.getDate()).padStart(2,"0")}T${String(d.getHours()).padStart(2,"0")}${String(d.getMinutes()).padStart(2,"0")}00`;
+function reminderEvents(r){
+  const ev = [], app = location.href.split("?")[0];
+  if(r.daily) ev.push({title:"Daily stuff: tick off today’s habits", start: nextAt(r.time), rule:"FREQ=DAILY", desc:"Open your tracker: "+app});
+  if(r.weekly) ev.push({title:"Daily stuff: plan next week", start: nextAt("18:00", 0), rule:"FREQ=WEEKLY;BYDAY=SU", desc:"Pick what to learn, watch and try next week: "+app});
+  return ev;
+}
+function icsFile(r){
+  const now = icsDate(new Date());
+  const body = reminderEvents(r).map((e,i)=>[
+    "BEGIN:VEVENT", `UID:dailystuff-${i}-${Date.now()}@reminder`, `DTSTAMP:${now}`, `DTSTART:${icsDate(e.start)}`, `DTEND:${icsDate(new Date(e.start.getTime()+10*60000))}`,
+    `RRULE:${e.rule}`, `SUMMARY:${e.title}`, `DESCRIPTION:${e.desc}`,
+    "BEGIN:VALARM","ACTION:DISPLAY",`DESCRIPTION:${e.title}`,"TRIGGER:PT0S","END:VALARM","END:VEVENT"].join("\r\n")).join("\r\n");
+  return ["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Daily stuff//Reminders//EN","CALSCALE:GREGORIAN", body, "END:VCALENDAR"].join("\r\n");
+}
+const gcalLink = e => "https://calendar.google.com/calendar/render?action=TEMPLATE&text="+encodeURIComponent(e.title)+"&details="+encodeURIComponent(e.desc)+
+  "&dates="+icsDate(e.start)+"/"+icsDate(new Date(e.start.getTime()+10*60000))+"&recur="+encodeURIComponent("RRULE:"+e.rule);
+function reminderSheet(){
+  const r = Object.assign({time:"20:00", daily:true, weekly:true}, settings.reminder||{});
+  sheet(`<h3>Reminders</h3><p class="sub">Your calendar sends these, so they pop up even when this app is closed or you’re offline.</p>
+    <label class="fld"><span>Daily check-in time</span><input type="time" id="rmT" value="${r.time}"></label>
+    <label class="chk"><input type="checkbox" id="rmD" ${r.daily?"checked":""}> Every day: tick off today’s habits</label>
+    <label class="chk"><input type="checkbox" id="rmW" ${r.weekly?"checked":""}> Sundays at 6 pm: plan next week</label>
+    <div class="sheet-btns col"><button type="button" class="btn" id="rmIcs">Add to my calendar</button><div id="rmG" class="gcal"></div><button type="button" class="btn ghost" data-close>Not now</button></div>
+    <p class="sub" style="margin-top:10px">“Add to my calendar” works with iPhone, Android and Outlook calendars. Google Calendar links add one reminder each.</p>`, s=>{
+    const read = ()=>({time: s.querySelector("#rmT").value || "20:00", daily: s.querySelector("#rmD").checked, weekly: s.querySelector("#rmW").checked});
+    const links = ()=>{ const ev = reminderEvents(read()); s.querySelector("#rmG").innerHTML = ev.map(e=>`<a class="btn ghost" target="_blank" rel="noopener" href="${gcalLink(e)}">Google Calendar: ${e.rule.startsWith("FREQ=DAILY")?"daily":"Sundays"}</a>`).join(""); };
+    links(); s.addEventListener("change", links); s.addEventListener("input", links);
+    const remember = ()=>{ settings.reminder = read(); settings.reminderAsked = true; saveSettings(); };
+    s.querySelector("#rmG").addEventListener("click", remember);
+    s.querySelector("#rmIcs").onclick = async ()=>{
+      const v = read(); if(!v.daily && !v.weekly) return; remember();
+      const txt = icsFile(v), file = new File([txt], "daily-stuff-reminders.ics", {type:"text/calendar"});
+      if(/iPhone|iPad|iPod/.test(navigator.userAgent)){ location.href = "data:text/calendar;charset=utf-8," + encodeURIComponent(txt); return; }
+      if(navigator.canShare && navigator.canShare({files:[file]})){ try{ await navigator.share({files:[file]}); return; }catch(e){ if(e && e.name==="AbortError") return; } }
+      const a = document.createElement("a"); a.href = URL.createObjectURL(file); a.download = file.name; document.body.appendChild(a); a.click(); a.remove();
+    };
+  });
+}
+
+
 function renderToday(){
   const k = key(cur), r = dayOf(k).routine;
   if(editing) return renderEdit();
   const hs = habitsFor(r), groups = settings.groups || [];
   let h = "";
-  if(!hs.length) h = `<ul class="lines"><li class="empty">No habits in this routine yet. Tap “Edit habits” to add some.</li></ul>`;
-  else if(!groups.length) h = `<ul class="lines">${hs.map(x=>habitRow(x,k,r)).join("")}</ul>`;
+  if(!settings.reminderAsked) h += `<div class="nudge"><span class="nudge-ic" aria-hidden="true">🔔</span><div class="nudge-txt"><b>Want a daily reminder?</b><span>I can put a check-in on your calendar.</span></div>
+    <div class="nudge-btns"><button class="btn" data-act="remyes">Yes</button><button class="chipbtn" data-act="remno">No thanks</button></div></div>`;
+  if(k === todayKey()) h += renderReadingStrip();
+  h += renderTrackers(k);
+  if(!hs.length && !groups.length) h += `<ul class="lines"><li class="empty">No habits in this routine yet. Tap “Edit habits” to add some.</li></ul>`;
+  else if(!groups.length) h += `<ul class="lines">${hs.map(x=>habitRow(x,k,r)).join("")}</ul>`;
   else{
     const known = new Set(groups.map(g=>g.id));
     const sections = groups.map(g=>({g, list: hs.filter(x=>x.group===g.id)}));
     const loose = hs.filter(x=>!x.group || !known.has(x.group));
     if(loose.length) sections.push({g:{id:"__other", name:"Other", emoji:"✨"}, list: loose});
     for(const {g, list} of sections){
-      if(!list.length) continue;
+      if(!list.length){
+        if(g.id !== "__other" && !settings.habits.some(x=>x.group===g.id))
+          h += `<div class="card hgroup hg-empty"><div class="hg-head"><span class="hg-emo" aria-hidden="true">${esc(g.emoji||"📁")}</span><span class="hg-text"><span class="hg-name">${esc(g.name)}</span><span class="hg-sub">No habits in this group yet</span></span>
+            <button class="chipbtn" data-act="addhabitto" data-g="${g.id}">+ Add a habit</button></div></div>`;
+        continue;
+      }
       const done = list.filter(x=>isDone(k,x)).length, all = done===list.length, closed = !!g.collapsed;
       h += `<div class="card hgroup ${all?"alldone":""} ${closed?"closed":""}">
         <button class="hg-head" data-act="togglegroup" data-g="${g.id}" aria-expanded="${!closed}">
@@ -791,18 +1306,23 @@ function renderToday(){
 
 function renderEdit(){
   const groups = settings.groups || [];
-  let h = `<section><h2>Groups</h2><p class="sub">Main headings on Today, like Hygiene with your skincare inside. Tap a group on Today to fold it.</p>`;
+  let h = `<section><div class="ed-top"><h2>Groups</h2><button class="btn" data-act="doneedit">Done</button></div>
+    <p class="sub">Main headings on Today, like Hygiene with your skincare inside. Hold ⋮⋮ and slide to reorder.</p>
+    <button class="newcat" data-act="addgroup">+ New group</button><ul class="cat-list" data-sort="groups">`;
   groups.forEach((g,i)=>{
-    h += `<div class="edit" data-gid="${g.id}"><span class="hrow"><input type="text" class="emo-in" data-gf="emoji" value="${esc(g.emoji||"")}" aria-label="Group icon"><input type="text" value="${esc(g.name)}" data-gf="name" aria-label="Group name"></span>
-      <span><button class="del" data-act="gup" aria-label="Move up" ${i?"":"disabled"}>↑</button><button class="del" data-act="delgroup" aria-label="Delete group ${esc(g.name)}">×</button></span>
-      <div class="opts">${(n=>n+" habit"+(n===1?"":"s"))(settings.habits.filter(x=>x.group===g.id).length)}</div></div>`;
+    const n = settings.habits.filter(x=>x.group===g.id).length;
+    h += `<li class="cat-row" data-gid="${g.id}">
+      <button class="drag" aria-label="Drag to reorder ${esc(g.name)}" title="Hold and slide up or down">${GRIP}</button>
+      <button class="cat-emo" data-act="emopick" data-kind="group" data-id="${g.id}" aria-label="Change icon for ${esc(g.name)}">${esc(g.emoji||"📁")}</button>
+      <span class="cat-mid"><input class="cat-name" id="gname-${g.id}" value="${esc(g.name)}" data-gf="name" aria-label="Group name"><small>${n} habit${n===1?"":"s"}</small></span>
+      <button class="cat-ic del" data-act="delgroup" aria-label="Delete group ${esc(g.name)}">${TRASH}</button></li>`;
   });
-  h += `<div class="toolbar"><button class="btn ghost" data-act="addgroup">Add a group</button></div>
-    <h2>Habits</h2><p class="sub">Pick a group for each habit. Leave a routine’s target empty to hide it on those days.</p>`;
+  h += `</ul>` + trackerEdit() + `<div class="ed-top" style="margin-top:26px"><h2>Habits</h2></div><p class="sub">Pick a group for each habit. Leave a routine’s target empty to hide it on those days.</p>
+    <button class="newcat" data-act="addhabit">+ New habit</button>`;
   for(const x of settings.habits){
     h += `<div class="edit" data-id="${x.id}">
-      <input type="text" value="${esc(x.name)}" data-f="name" aria-label="Habit name">
-      <button class="del" data-act="delhabit" aria-label="Delete ${esc(x.name)}">×</button>
+      <input type="text" id="hname-${x.id}" value="${esc(x.name)}" data-f="name" aria-label="Habit name">
+      <button class="del" data-act="delhabit" aria-label="Delete ${esc(x.name)}">${TRASH}</button>
       <div class="opts">
         <label>Icon <input type="text" class="emo-in" data-f="emoji" value="${esc(habitEmoji(x))}" aria-label="Icon"></label>
         ${groups.length ? `<label>Group <select data-f="group"><option value="">None</option>${groups.map(g=>`<option value="${g.id}" ${x.group===g.id?"selected":""}>${esc((g.emoji?g.emoji+" ":"")+g.name)}</option>`).join("")}</select></label>` : ""}
@@ -817,9 +1337,251 @@ function renderEdit(){
           <label>Step <input type="number" min="1" data-f="step" value="${x.step||5}"></label>`}
       </div></div>`;
   }
-  h += `<div class="toolbar"><button class="btn ghost" data-act="addhabit">Add a habit</button><button class="btn" data-act="doneedit">Done</button></div></section>`;
+  h += `<div class="toolbar"><button class="btn" data-act="doneedit">Done</button></div></section>`;
   return h;
 }
+
+const TRASH = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3"/></svg>`;
+
+function tileItem(t, wk){
+  const cls = t.done ? "done" : t.moved ? "moved" : t.carried ? "carried" : "";
+  const tag = t.moved && !t.done ? `<span class="ti-tag">→ next week</span>` : t.carried && !t.done ? `<span class="ti-tag">↻ from last week</span>` : "";
+  return `<li class="ti ${cls}" data-iid="${t.id}" data-wk="${wk}">
+    <button class="ti-check" data-act="itemcheck" aria-pressed="${!!t.done}" aria-label="${t.done?"Undo":"Done"}: ${esc(t.text)}">${CHECK}</button>
+    <div class="ti-body"><span class="ti-text">${esc(t.text)}</span>${tag}${t.done && ratingOn(t.h) ? stars(t.rating, `data-wk="${wk}" data-iid="${t.id}"`) : ""}</div>
+    <button class="ti-x" data-act="itemdel" aria-label="Remove ${esc(t.text)} from this week (it stays in your dashboard)" title="Remove from this week">×</button></li>`;
+}
+function renderPlan(){
+  if(editing) return renderHeadingEdit();
+  const wk = curWeekKey(), all = weekOf(wk).items, items = all.filter(i=>!i.removed), cw = key(mondayOf(new Date()));
+  const open = items.filter(i=>!i.done && !i.moved).length, done = items.filter(i=>i.done).length, carried = items.filter(i=>i.carried && !i.done).length;
+  if(!qaCat || !settings.headings.some(hd=>hd.id===qaCat)) qaCat = settings.headings[0]?.id;
+  const now = new Date(); now.setHours(0,0,0,0);
+  let h = `<section class="wb">${weekNav("Week of")}
+    <div class="wk-strip" aria-label="Days this week">${weekDays().map(d=>{ const k = key(d), r = d<=now ? dayRatio(k) : 0;
+      return `<div class="wk-day ${k===todayKey()?"now":""} ${d>now?"later":""}"><span>${"MTWTFSS"[(d.getDay()+6)%7]}</span><b style="--r:${Math.round(r*100)}%" title="${Math.round(r*100)}% of daily habits">${d.getDate()}</b></div>`; }).join("")}</div>
+    <form class="qa" id="qaForm"><input id="qaText" placeholder="Add something to this week…" aria-label="What do you want to add?" autocomplete="off">
+      <select id="qaCat" aria-label="Category">${settings.headings.map(hd=>`<option value="${hd.id}" ${hd.id===qaCat?"selected":""}>${esc(headEmoji(hd.id))} ${esc(hd.name)}</option>`).join("")}</select>
+      <button class="btn" type="submit">Add</button></form>
+    <div class="wb-sum"><span class="wb-count"><b>${done}</b>/${items.length} done${carried?` · ${carried} carried over`:""}</span>
+      <span class="wb-actions">${wk<=cw && open ? `<button class="chipbtn" data-act="movenext">Move ${open} to next week →</button>` : ""}<button class="chipbtn" data-act="editheads">Edit categories</button></span></div>`;
+  const rs = readingNow();
+  if(rs.length) h += `<button class="wb-read" data-act="gotoreading">📚 ${rs.map(b=>`${esc(b.name)} <b>${Math.round(bookPct(b)*100)}%</b>`).join(" · ")}<span>Update →</span></button>`;
+  const used = settings.headings.filter(hd=>items.some(i=>i.h===hd.id) || addingTo===hd.id);
+  h += `<div class="tiles">`;
+  for(const hd of used){
+    const its = items.filter(i=>i.h===hd.id), d = its.filter(i=>i.done).length;
+    h += `<div class="tile ${its.length && d===its.length ? "complete" : ""}" style="--c:${colorFor(hd.id)}">
+      <div class="tile-head"><span class="tile-emo" aria-hidden="true">${headEmoji(hd.id)}</span><span class="tile-name">${esc(hd.name)}</span><span class="tile-count">${d}/${its.length}</span></div>
+      <div class="tile-bar"><i style="width:${its.length ? d/its.length*100 : 0}%"></i></div>
+      <ul class="tile-list">${its.map(t=>tileItem(t, wk)).join("")}</ul>
+      ${addingTo===hd.id
+        ? `<form class="tile-add" data-addform="${hd.id}"><input id="add-${hd.id}" placeholder="Add to ${esc(hd.name)}" aria-label="Add to ${esc(hd.name)}" autocomplete="off"><button class="tile-addbtn" type="submit">Add</button></form>`
+        : `<button class="tile-plus" data-act="tileadd" data-h="${hd.id}">+ Add</button>`}
+    </div>`;
+  }
+  h += `</div>`;
+  const empty = settings.headings.filter(hd=>!used.includes(hd));
+  if(!used.length) h += `<p class="empty">Nothing planned for this week yet. Add something above, or tap a category below.</p>`;
+  h += `<div class="empty-cats"><h4>${used.length ? "Nothing planned yet" : "Your categories"}</h4><div class="cat-chips">${empty.map(hd=>`<button class="cat-chip" data-act="tileadd" data-h="${hd.id}" style="--c:${colorFor(hd.id)}">${headEmoji(hd.id)} ${esc(hd.name)}</button>`).join("")}<button class="cat-chip new" data-act="headnew">+ New category</button></div></div>`;
+  return h + `</section>`;
+}
+
+function renderHeadingEdit(){
+  const n = settings.headings.length;
+  let h = `<section><div class="ed-top"><h2>Your categories</h2><button class="btn" data-act="headsdone">Done</button></div>
+    <p class="sub">The same categories every week. Hold ⋮⋮ and slide to reorder. Tap an icon to change it, ★ to turn ratings on or off.</p>
+    <button class="newcat" data-act="headnew">+ New category</button><ul class="cat-list" data-sort="heads">`;
+  settings.headings.forEach((hd,i)=>{
+    const on = ratingOn(hd.id);
+    h += `<li class="cat-row" data-hid="${hd.id}" style="--c:${colorFor(hd.id)}">
+      <button class="drag" aria-label="Drag to reorder ${esc(hd.name)}" title="Hold and slide up or down">${GRIP}</button>
+      <button class="cat-emo" data-act="emopick" data-kind="head" data-id="${hd.id}" aria-label="Change icon for ${esc(hd.name)}">${headEmoji(hd.id)}</button>
+      <span class="cat-mid"><input class="cat-name" value="${esc(hd.name)}" data-hf="name" aria-label="Category name"></span>
+      <button class="cat-ic star ${on?"on":""}" data-act="catstar" aria-pressed="${on}" aria-label="Star ratings for ${esc(hd.name)}" title="Star ratings ${on?"on":"off"}">★</button>
+      <button class="cat-ic del" data-act="hdel" aria-label="Delete ${esc(hd.name)}">${TRASH}</button></li>`;
+  });
+  return h + `</ul></section>`;
+}
+
+function renderBooksFolder(){
+  const shelves = [["reading","Reading now"],["want","Want to read"],["done","Finished"]];
+  let h = `<div class="toolbar" style="margin-top:12px"><button class="btn" data-act="bookaddsheet">+ Add a book</button></div>`;
+  for(const [st, label] of shelves){
+    const list = settings.books.filter(b=>(b.status||"reading")===st);
+    if(st==="done") list.sort((a,b)=>(b.finishedAt||"").localeCompare(a.finishedAt||""));
+    if(!list.length) continue;
+    h += `<h2>${label}</h2><div class="rec-list">`;
+    for(const b of list){
+      const p = Math.round(bookPct(b)*100);
+      const meta = st==="done" ? (b.finishedAt ? "Finished " + shortDate(b.finishedAt) : "Finished") : st==="want" ? `${b.goal} pages` : `p. ${b.current}/${b.goal} · ${p}%`;
+      h += `<details class="rec-d" data-oid="book-${b.id}" ${expanded.has("book-"+b.id)?"open":""}>
+        <summary class="rec"><span class="shelf-thumb">${bookVis(b)}</span><span class="t">${esc(b.name)}${b.author?`<small class="note-prev">${esc(b.author)}</small>`:""}${b.note?`<small class="note-prev">${esc(b.note.slice(0,90))}</small>`:""}</span>
+          ${st==="done" && ratingOn("books") ? stars(b.rating, `data-bookid="${b.id}"`) : ""}<span class="d">${meta}</span>${attCount(b)}<span class="pen" aria-hidden="true">✎</span></summary>
+        <textarea class="note" data-nbook="${b.id}" placeholder="Your thoughts, favourite parts, what you took away…" aria-label="Notes on ${esc(b.name)}">${esc(b.note||"")}</textarea>${attBlock(b, `b|${b.id}`)}
+        <div class="item-tools">${st==="done" ? `<button class="chipbtn" data-act="bookshare" data-b="${b.id}">Share card</button>` : ""}${st==="want" ? `<button class="chipbtn" data-act="bookstart" data-b="${b.id}">Start reading</button>` : ""}<button class="chipbtn" data-act="booksheet" data-b="${b.id}">Edit</button></div></details>`;
+    }
+    h += `</div>`;
+  }
+  if(!settings.books.length) h += `<p class="empty">No books yet. Add the one you’re reading and it’ll colour in as you go.</p>`;
+  return h;
+}
+
+
+/* ===================== v10: trackers (water, mood, period) + drag to reorder ===================== */
+const TK = ()=> (settings.trackers = Object.assign({water:true, mood:true, cycle:true, waterGoal:8, glassMl:250}, settings.trackers||{}));
+const MOODS = [
+  {v:1, e:"😣", l:"Awful", c:"#8E6C88"},
+  {v:2, e:"🙁", l:"Low",   c:"#7C93B8"},
+  {v:3, e:"😐", l:"Okay",  c:"#B8A58C"},
+  {v:4, e:"🙂", l:"Good",  c:"#E0A458"},
+  {v:5, e:"😄", l:"Great", c:"#D9705E"}];
+const FLOW = [["0","None"],["1","Light"],["2","Medium"],["3","Heavy"]];
+function setDayField(k, f, v){ const d = days[k] = dayOf(k); if(v==null || v===0) delete d[f]; else d[f] = v; markDirty(k); render(); }
+const water = k => Number(dayOf(k).water||0), mood = k => Number(dayOf(k).mood||0), flow = k => Number(dayOf(k).period||0);
+
+/* period: starts are period days whose previous day wasn't one */
+function cycleInfo(todayK){
+  const ks = Object.keys(days).filter(k=>/^\d{4}-\d{2}-\d{2}$/.test(k) && Number(days[k].period)>0 && k<=todayK).sort();
+  const starts = ks.filter(k=>!(Number(days[key(addDays(new Date(k+"T00:00"),-1))]?.period)>0));
+  if(!starts.length) return null;
+  const gaps = []; for(let i=1;i<starts.length;i++){ const g = Math.round((new Date(starts[i]+"T00:00")-new Date(starts[i-1]+"T00:00"))/864e5); if(g>=15 && g<=60) gaps.push(g); }
+  const recent = gaps.slice(-6), len = recent.length ? Math.round(recent.reduce((a,b)=>a+b,0)/recent.length) : 28;
+  const last = starts[starts.length-1], t = new Date(todayK+"T00:00");
+  const day = Math.round((t - new Date(last+"T00:00"))/864e5) + 1;
+  let next = addDays(new Date(last+"T00:00"), len); while(next < t) next = addDays(next, len);
+  return {last, len, day, next, guessed: !recent.length, inDays: Math.round((next - t)/864e5)};
+}
+
+function jugSVG(p){
+  const H = 96, y = 18 + (1-p)*(H-22);
+  return `<svg class="jug" viewBox="0 0 80 110" aria-hidden="true">
+    <defs><clipPath id="jugClip"><path d="M14 16h44l4 8c3 6 4 12 4 20v50a10 10 0 0 1-10 10H22a10 10 0 0 1-10-10V44c0-8 1-14 4-20z"/></clipPath></defs>
+    <g clip-path="url(#jugClip)"><rect x="0" y="0" width="80" height="110" fill="#EAF4F8"/>
+      <g class="jug-water" style="transform:translateY(${y}px)">
+        <path class="jug-wave" d="M-80 6 q10 -6 20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 V120 H-80z" fill="#5AAFD6"/>
+        <path class="jug-wave2" d="M-80 8 q10 -5 20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 V120 H-80z" fill="#3D96C2" opacity=".55"/></g></g>
+    <path d="M14 16h44l4 8c3 6 4 12 4 20v50a10 10 0 0 1-10 10H22a10 10 0 0 1-10-10V44c0-8 1-14 4-20z" fill="none" stroke="#2E5E73" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M12 10h48" stroke="#2E5E73" stroke-width="4" stroke-linecap="round"/>
+    <path d="M66 34c10 0 12 6 12 14s-3 16-12 18" fill="none" stroke="#2E5E73" stroke-width="3.5" stroke-linecap="round"/>
+    <path d="M20 48v34" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".7"/></svg>`;
+}
+
+function renderTrackers(k){
+  const tk = TK(); if(!tk.water && !tk.mood && !tk.cycle) return "";
+  let h = `<div class="trk">`;
+  if(tk.water){
+    const w = water(k), g = Math.max(1, tk.waterGoal), p = Math.min(1, w/g);
+    h += `<div class="trk-card trk-water ${w>=g?"full":""}">
+      <div class="trk-jug">${jugSVG(p)}</div>
+      <div class="trk-main"><span class="trk-k">Water</span><span class="trk-big"><b>${w}</b>/${g} glasses</span>
+        <span class="trk-sub">${w>=g ? "Goal reached 💧" : `${((g-w)*tk.glassMl/1000).toFixed(2).replace(/\.?0+$/,"")} L to go`}</span>
+        <div class="trk-btns"><button class="trk-b" data-act="wminus" aria-label="Remove a glass" ${w?"":"disabled"}>−</button><button class="trk-b plus" data-act="wplus" aria-label="Add a glass">+ Glass</button></div></div></div>`;
+  }
+  if(tk.mood){
+    const m = mood(k), cur = MOODS.find(x=>x.v===m);
+    h += `<div class="trk-card trk-mood" ${cur?`style="--mc:${cur.c}"`:""}><span class="trk-k">Mood${cur?` · <b>${cur.l}</b>`:""}</span>
+      <div class="moods" role="radiogroup" aria-label="How do you feel today?">${MOODS.map(x=>`<button role="radio" aria-checked="${m===x.v}" class="mood ${m===x.v?"on":""}" data-act="mood" data-m="${x.v}" style="--mc:${x.c}" aria-label="${x.l}"><span>${x.e}</span><small>${x.l}</small></button>`).join("")}</div></div>`;
+  }
+  if(tk.cycle){
+    const f = flow(k), ci = cycleInfo(k);
+    let line;
+    if(f>0 && ci) line = `Period · <b>day ${ci.day}</b>`;
+    else if(ci) line = ci.inDays===0 ? `Period may start <b>today</b>` : `Next period in <b>~${ci.inDays} day${ci.inDays===1?"":"s"}</b>`;
+    else line = `Log your period to see predictions`;
+    const ring = ci ? Math.min(1, (Math.round((new Date(k+"T00:00") - new Date(ci.last+"T00:00"))/864e5) % ci.len) / ci.len) : 0;
+    h += `<div class="trk-card trk-cycle">
+      <div class="cyc-ring" style="--r:${Math.round(ring*100)}%"><span>${ci ? `<b>${((Math.round((new Date(k+"T00:00") - new Date(ci.last+"T00:00"))/864e5)) % ci.len) + 1}</b><small>cycle day</small>` : "🌸"}</span></div>
+      <div class="trk-main"><span class="trk-k">Cycle</span><span class="trk-line">${line}</span>
+        ${ci ? `<span class="trk-sub">${ci.guessed ? "Using a 28-day cycle until you log two periods" : `Your cycle is about ${ci.len} days`}</span>` : ""}
+        <div class="flow" role="radiogroup" aria-label="Period today">${FLOW.map(([v,l])=>`<button role="radio" aria-checked="${String(f)===v}" class="${String(f)===v?"on":""}" data-act="flow" data-f="${v}">${v==="0"?"":"<i></i>".repeat(Number(v))}${l}</button>`).join("")}</div></div></div>`;
+  }
+  return h + `</div>`;
+}
+
+function trackerEdit(){
+  const tk = TK();
+  return `<div class="ed-top" style="margin-top:26px"><h2>Trackers</h2></div><p class="sub">Little trackers that sit on Today. Turn off any you don’t want.</p>
+    <div class="card tk-edit">
+      <label class="tk-row"><span>💧 Water</span><input type="checkbox" class="sw" data-tk="water" ${tk.water?"checked":""}></label>
+      ${tk.water ? `<div class="tk-sub"><label>Daily goal <input type="number" min="1" max="30" data-tk="waterGoal" value="${tk.waterGoal}"> glasses</label>
+        <label>Glass size <input type="number" min="50" max="1000" step="50" data-tk="glassMl" value="${tk.glassMl}"> ml</label></div>` : ""}
+      <label class="tk-row"><span>🙂 Mood</span><input type="checkbox" class="sw" data-tk="mood" ${tk.mood?"checked":""}></label>
+      <label class="tk-row"><span>🌸 Period</span><input type="checkbox" class="sw" data-tk="cycle" ${tk.cycle?"checked":""}></label>
+    </div>`;
+}
+
+/* history rows for the month table */
+function trackerHistRows(ds, t){
+  const tk = TK(); let h = "";
+  if(tk.water) h += `<tr><th>💧 Water</th>${ds.map(d=>{ const k = key(d); if(d>t) return `<td class="c" style="opacity:.25"></td>`;
+    const w = water(k), r = Math.min(1, w/Math.max(1,tk.waterGoal)); return `<td class="c" title="${k}: ${w} glasses" style="${w?`background:color-mix(in srgb,#3D96C2 ${Math.round(25+r*75)}%,transparent)`:""}"></td>`; }).join("")}<td class="streak"></td></tr>`;
+  if(tk.mood) h += `<tr><th>🙂 Mood</th>${ds.map(d=>{ const k = key(d), m = MOODS.find(x=>x.v===mood(k)); if(d>t) return `<td class="c" style="opacity:.25"></td>`;
+    return `<td class="c" title="${k}: ${m?m.l:"no mood logged"}" style="${m?`background:${m.c}`:""}"></td>`; }).join("")}<td class="streak"></td></tr>`;
+  if(tk.cycle) h += `<tr><th>🌸 Period</th>${ds.map(d=>{ const k = key(d), f = flow(k); if(d>t) return `<td class="c" style="opacity:.25"></td>`;
+    return `<td class="c" title="${k}: ${f?FLOW[f][1]:"none"}" style="${f?`background:color-mix(in srgb,#C2456A ${30+f*23}%,transparent)`:""}"></td>`; }).join("")}<td class="streak"></td></tr>`;
+  return h;
+}
+
+/* drag to reorder: grab the ⋮⋮ handle and slide up or down */
+const GRIP = `<svg width="14" height="20" viewBox="0 0 14 20" aria-hidden="true"><g fill="currentColor"><circle cx="4" cy="4" r="1.8"/><circle cx="10" cy="4" r="1.8"/><circle cx="4" cy="10" r="1.8"/><circle cx="10" cy="10" r="1.8"/><circle cx="4" cy="16" r="1.8"/><circle cx="10" cy="16" r="1.8"/></g></svg>`;
+function sortDone(list){
+  const ids = [...list.children].map(li=>li.dataset.hid || li.dataset.gid);
+  const arr = list.dataset.sort==="heads" ? settings.headings : settings.groups;
+  arr.sort((a,b)=>ids.indexOf(a.id) - ids.indexOf(b.id));
+  saveSettings(); render();
+}
+document.getElementById("view").addEventListener("pointerdown", e=>{
+  const hnd = e.target.closest(".drag"); if(!hnd) return;
+  const row = hnd.closest("li"), list = row.parentElement; if(!list.dataset.sort) return;
+  e.preventDefault();
+  const grab = e.clientY - row.getBoundingClientRect().top;
+  let y = e.clientY, raf = 0, scrollT = 0;
+  row.classList.add("dragging"); list.classList.add("sorting");
+  const place = ()=>{
+    row.style.transform = "";
+    const nx = row.nextElementSibling, pv = row.previousElementSibling;
+    if(nx && y > nx.getBoundingClientRect().top + nx.offsetHeight/2) list.insertBefore(nx, row);
+    else if(pv && y < pv.getBoundingClientRect().top + pv.offsetHeight/2) list.insertBefore(row, pv);
+    row.style.transform = `translateY(${y - grab - row.getBoundingClientRect().top}px)`;
+  };
+  const edge = ()=>{ const v = y < 90 ? -10 : y > innerHeight - 140 ? 10 : 0; if(v){ scrollBy(0, v); place(); } scrollT = requestAnimationFrame(edge); };
+  scrollT = requestAnimationFrame(edge);
+  const move = ev=>{ y = ev.clientY; cancelAnimationFrame(raf); raf = requestAnimationFrame(place); };
+  const up = ()=>{
+    cancelAnimationFrame(raf); cancelAnimationFrame(scrollT);
+    removeEventListener("pointermove", move); removeEventListener("pointerup", up); removeEventListener("pointercancel", up);
+    row.style.transform = ""; row.classList.remove("dragging"); list.classList.remove("sorting");
+    sortDone(list);
+  };
+  addEventListener("pointermove", move); addEventListener("pointerup", up); addEventListener("pointercancel", up);
+});
+/* keyboard: focus the handle and use the arrow keys */
+document.getElementById("view").addEventListener("keydown", e=>{
+  const hnd = e.target.closest?.(".drag"); if(!hnd || !["ArrowUp","ArrowDown"].includes(e.key)) return;
+  e.preventDefault();
+  const row = hnd.closest("li"), list = row.parentElement, sib = e.key==="ArrowUp" ? row.previousElementSibling : row.nextElementSibling;
+  if(!sib) return;
+  e.key==="ArrowUp" ? list.insertBefore(row, sib) : list.insertBefore(sib, row);
+  const id = row.dataset.hid || row.dataset.gid; sortDone(list);
+  document.querySelector(`[data-hid="${id}"] .drag, [data-gid="${id}"] .drag`)?.focus();
+});
+
+function habitRow(x, k, r){
+  const done = isDone(k,x), t = x.targets[r], v = val(k,x);
+  const check = `<button class="check" data-act="check" data-id="${x.id}" aria-label="${done?"Undo":"Mark done"}: ${esc(x.name)}" aria-pressed="${done}">${CHECK}</button>`;
+  let h = `<li class="row habit ${done?"done":""}"><span class="emo" aria-hidden="true">${habitEmoji(x)}</span>
+    <div class="info"><div class="name">${esc(x.name)}</div>`;
+  if(x.unit!=="check"){
+    const tid = k+"|"+x.id, on = !!timers[tid];
+    h += `<div class="prog"><div class="mini"><i style="width:${Math.min(100,v/t*100)}%"></i></div>
+      <span class="ptext"><input type="number" inputmode="numeric" min="0" value="${v}" data-act="set" data-id="${x.id}" aria-label="${esc(x.name)} amount"> / ${t} ${UNIT[x.unit]}</span></div></div>
+      <div class="ctrls"><button class="step" data-act="add" data-id="${x.id}" aria-label="Add ${x.step||5}">+${x.step||5}</button>
+      ${x.unit==="min" ? `<button class="timer ${on?"on":""}" data-act="timer" data-id="${x.id}" data-tid="${tid}" aria-label="${on?"Stop":"Start"} timer for ${esc(x.name)}">${on?"0:00":"▶"}</button>`:""}</div>`;
+  } else h += `<div class="ptext" style="margin-top:3px">${done?"Done":"Tap the circle when done"}</div></div>`;
+  return h + check + `</li>`;
+}
+
 
 function weekDays(){
   const mon = addDays(mondayOf(new Date()), weekOffset*7);
@@ -836,42 +1598,6 @@ const headName = id => (settings.headings.find(h=>h.id===id) || {name:"Other"}).
 function stars(rating, attrs){
   return `<span class="stars" role="group" aria-label="Rating">${[1,2,3,4,5].map(n=>
     `<button class="${n<=(rating||0)?"on":""}" data-act="rate" data-n="${n}" ${attrs} aria-label="${n} star${n>1?"s":""}">★</button>`).join("")}</span>`;
-}
-function renderPlan(){
-  if(editing) return renderHeadingEdit();
-  const wk = curWeekKey(), items = weekOf(wk).items, cw = key(mondayOf(new Date()));
-  const openHere = items.filter(i=>!i.done && !i.moved).length;
-  let h = `<section>${weekNav("Week of")}
-    <p class="sub">Headings stay the same every week. Anything unfinished moves to next week on its own when the week turns over.</p>
-    <div class="legend"><span><i style="background:var(--ink)"></i>done</span><span><i style="background:var(--carry)"></i>carried over / moved on</span></div>
-    <div class="toolbar" style="margin-top:8px">${wk<=cw && openHere ? `<button class="btn ghost" data-act="movenext">Move ${openHere} unfinished to next week now</button>` : ""}
-    <button class="btn ghost" data-act="editheads">Edit headings</button></div>`;
-  h += `<div class="heading"><h3><span class="h-emo" aria-hidden="true">📚</span>Books</h3><ul class="lines">`;
-  for(const b of settings.books){
-    const pct = b.goal>b.start ? Math.min(100,(b.current-b.start)/(b.goal-b.start)*100) : 0;
-    h += `<li class="wk ${b.current>=b.goal?"met":""}" data-book="${b.id}" style="list-style:none"><div class="wk-top"><span class="wk-name">${esc(b.name)}</span>
-      <button class="del" data-act="delbook" aria-label="Remove ${esc(b.name)}">×</button></div>
-      <div class="bar"><i style="width:${Math.max(0,pct)}%"></i></div>
-      <div class="book-inputs"><label>On page <input type="number" data-bf="current" value="${b.current}"></label>
-      <label>Goal <input type="number" data-bf="goal" value="${b.goal}"></label>
-      <button class="step" data-act="bookadd">+10</button></div></li>`;
-  }
-  h += `</ul><div class="add-inline"><input id="newBook" placeholder="Add a book" aria-label="Book title"></div></div>`;
-  for(const hd of settings.headings){
-    const its = items.filter(i=>i.h===hd.id);
-    h += `<div class="heading ${its.length?"":"empty"}"><h3><span class="h-emo" aria-hidden="true">${headEmoji(hd.id)}</span>${esc(hd.name)}<span class="h-count">${its.filter(i=>i.done).length}/${its.length}</span></h3><ul class="lines">`;
-    for(const t of its){
-      const cls = t.done ? "done" : t.moved ? "moved" : t.carried ? "carried" : "";
-      const tag = t.moved && !t.done ? `<span class="tag">moved to next week · tap ○ if you finish it here</span>` : t.carried && !t.done ? `<span class="tag">from last week</span>` : "";
-      h += `<li class="row ${cls}" data-iid="${t.id}" data-wk="${wk}">
-        <button class="check" data-act="itemcheck" aria-label="${t.done?"Undo":"Done"}: ${esc(t.text)}" aria-pressed="${!!t.done}">${CHECK}</button>
-        <div class="name"><span>${esc(t.text)}</span>${tag}</div>
-        ${t.done && ratingOn(t.h) ? stars(t.rating, `data-wk="${wk}" data-iid="${t.id}"`) : ""}
-        <button class="del" data-act="itemdel" aria-label="Delete ${esc(t.text)}">×</button></li>`;
-    }
-    h += `</ul><div class="add-inline"><input id="add-${hd.id}" data-addh="${hd.id}" placeholder="Add to ${esc(hd.name)}" aria-label="Add to ${esc(hd.name)}"></div></div>`;
-  }
-  return h + `</section>`;
 }
 
 /* every item across all weeks, newest copy wins (carried items share an oid) */
@@ -896,7 +1622,7 @@ function coverStyle(id){
   return {cls: img ? "img" : "blank", style:`--c:${c};${img?`background-image:url('${img}')`:""}`};
 }
 function folderStats(id){
-  if(id==="books") return {done: settings.books.filter(b=>b.current>=b.goal).length, open: settings.books.filter(b=>b.current<b.goal).length, latest: settings.books[0]?.name};
+  if(id==="books"){ const rd = readingNow(); return {done: settings.books.filter(b=>b.status==="done").length, open: rd.length, latest: rd[0]?.name || settings.books[0]?.name, openLabel:"reading"}; }
   const mine = records().filter(r=>r.h===id), done = mine.filter(r=>r.done).sort((a,b)=>(b.doneAt||b.wk).localeCompare(a.doneAt||a.wk));
   return {done: done.length, open: mine.length-done.length, latest: done[0]?.text || mine.find(r=>!r.done)?.text};
 }
@@ -919,17 +1645,18 @@ function renderDash(){
     h += `<div class="rep-group" style="margin-top:12px">${hits.length ? hits.map(r=>`<div class="rec ${r.done?"":"open"}"><span class="t ${r.done?"ok":""}">${esc(r.text)}</span><span class="d">${esc(headName(r.h))}${r.done?` · ${shortDate(r.doneAt||r.wk)}`:""}</span>${r.done && ratingOn(r.h)?stars(r.rating,`data-wk="${r.wk}" data-iid="${r.id}"`):""}</div>`).join("") : `<p class="empty">Nothing matches “${esc(dashQuery)}”.</p>`}</div>`;
   } else {
     h += `<div class="folders">`;
-    for(const f of [{id:"books", name:"Books"}, ...settings.headings]){
+    for(const f of [{id:"books", name:"Reading"}, ...settings.headings]){
       const st = folderStats(f.id), cv = coverStyle(f.id);
       h += `<div class="folder" role="button" tabindex="0" data-act="openfolder" data-f="${f.id}" style="--c:${colorFor(f.id)}" aria-label="Open ${esc(f.name)}">
         <div class="cover ${cv.cls}" style="${cv.style}" data-initial="${f.id==="books"?"📚":headEmoji(f.id)}"></div>
         <label class="pic-btn" title="Change picture" aria-label="Change picture for ${esc(f.name)}" data-stop="1">📷<input type="file" accept="image/*" hidden data-cover="${f.id}"></label>
         <div class="folder-body"><div class="folder-title">${esc(f.name)}</div>
-          <div class="folder-meta">${st.done} done${st.open?` · ${st.open} to go`:""}</div>
+          <div class="folder-meta">${st.done} ${f.id==="books"?"finished":"done"}${st.open?` · ${st.open} ${st.openLabel||"to go"}`:""}</div>
           ${st.latest ? `<div class="folder-latest">${esc(st.latest)}</div>` : ""}</div></div>`;
     }
-    h += `</div>`;
+    h += `<button class="folder folder-new" data-act="headnew"><span class="fn-plus" aria-hidden="true">+</span><span class="folder-title">New folder</span><span class="folder-meta">A new category for your week</span></button></div>`;
   }
+  h += `<h2>Reminders</h2><div class="card" style="padding:14px;display:flex;gap:12px;align-items:center;flex-wrap:wrap"><span style="flex:1;min-width:180px">${settings.reminder ? `Daily check-in at <b>${settings.reminder.time}</b>${settings.reminder.weekly?" and a Sunday planning nudge":""}.` : "No reminders yet."}</span><button class="btn ghost" data-act="remyes">${settings.reminder?"Change":"Set up reminders"}</button></div>`;
   h += syncCard();
   h += `<h2>Back up</h2><p class="sub">Keep a copy as a file, or move your data into the offline app.</p>
     <div class="toolbar">${canSaveFiles()?`<button class="btn ghost" data-act="backup">Download backup</button>`:""}
@@ -1003,49 +1730,40 @@ function showPhoto(src){
 }
 
 function renderFolder(id){
-  const name = id==="books" ? "Books" : headName(id), cv = coverStyle(id);
+  const name = id==="books" ? "Reading" : headName(id), cv = coverStyle(id);
   let h = `<section><button class="back" data-act="closefolder">‹ All folders</button>
     <div class="banner"><div class="cover ${cv.cls}" style="${cv.style}" data-initial="${id==="books"?"📚":headEmoji(id)}"></div><h2>${esc(name)}</h2></div>
     <div class="folder-tools"><label class="btn ghost" style="cursor:pointer">${covers[id]?"Change picture":"Add a picture"}<input type="file" accept="image/*" hidden data-cover="${id}"></label>
     ${covers[id]?`<button class="btn ghost" data-act="rmcover" data-f="${id}">Remove picture</button>`:""}
     <button class="switch" role="switch" aria-checked="${ratingOn(id)}" data-act="ratingtoggle" data-f="${id}"><span class="knob"></span>Ratings ${ratingOn(id)?"on":"off"}</button></div>`;
-  if(id==="books"){
-    h += `<p class="sub" style="margin-top:12px">Tap a book to write about it. Update pages in “This week”.</p><div class="rec-list">`;
+  if(id==="books"){ return h + renderBooksFolder() + `</section>`; }
+  if(false){
+    h += `<div class="rec-list">`;
     for(const b of settings.books){
       const pct = b.goal>b.start ? Math.min(100,(b.current-b.start)/(b.goal-b.start)*100) : 0;
       h += `<details class="rec-d" data-oid="book-${b.id}" ${expanded.has("book-"+b.id)?"open":""}>
         <summary class="rec"><span class="t">${esc(b.name)}${b.note?`<small class="note-prev">${esc(b.note.slice(0,90))}</small>`:""}
           <span class="bar" style="display:block;max-width:180px;margin-top:6px"><i style="width:${Math.max(0,pct)}%"></i></span></span>
-          ${ratingOn("books") ? stars(b.rating, `data-bookid="${b.id}"`) : ""}<span class="d">p. ${b.current}/${b.goal}</span>${attCount(b)}<span class="pen" aria-hidden="true">✎</span></summary>
-        <textarea class="note" data-nbook="${b.id}" placeholder="Your thoughts, favorite parts, what you took away…" aria-label="Notes on ${esc(b.name)}">${esc(b.note||"")}</textarea>${attBlock(b, `b|${b.id}`)}</details>`;
+          ${ratingOn("books") ? stars(b.rating, `data-bookid="${b.id}"`) : ""}<span class="d">${b.hidden?"finished / off this week · ":""}p. ${b.current}/${b.goal}</span>${attCount(b)}<span class="pen" aria-hidden="true">✎</span></summary>
+        <textarea class="note" data-nbook="${b.id}" placeholder="Your thoughts, favorite parts, what you took away…" aria-label="Notes on ${esc(b.name)}">${esc(b.note||"")}</textarea>${attBlock(b, `b|${b.id}`)}<div class="item-tools">${b.hidden ? `<button class="chipbtn" data-act="bookshow" data-b="${b.id}">↩ Show in This week</button>` : ""}<button class="chipbtn danger" data-act="bookforever" data-b="${b.id}">🗑 Delete forever</button></div></details>`;
     }
     return h + `</div></section>`;
   }
   const mine = records().filter(r=>r.h===id);
   const done = mine.filter(r=>r.done).sort((a,b)=>(b.doneAt||b.wk).localeCompare(a.doneAt||a.wk)), open = mine.filter(r=>!r.done);
   h += `<p class="sub" style="margin-top:12px">${done.length} done${open.length?`, ${open.length} still on the list`:""}</p>
-    <div class="add-inline" style="margin:4px 0"><input data-addnow="${id}" id="addnow-${id}" placeholder="Add to this week’s ${esc(name)}" aria-label="Add to this week"></div>`;
+    <form class="add-inline add-row" data-addnowform="${id}" style="margin:4px 0"><input id="addnow-${id}" placeholder="Add to this week’s ${esc(name)}" aria-label="Add to this week’s ${esc(name)}" autocomplete="off"><button class="btn" type="submit">Add</button></form>`;
   const entry = r => { const oid = r.oid||r.id;
     return `<details class="rec-d" data-oid="${oid}" ${expanded.has(oid)?"open":""}>
       <summary class="rec ${r.done?"":"open"}"><span class="t ${r.done?"ok":""}">${esc(r.text)}${r.note?`<small class="note-prev">${esc(r.note.slice(0,90))}</small>`:""}</span>
-        ${r.done && ratingOn(r.h) ? stars(r.rating,`data-wk="${r.wk}" data-iid="${r.id}"`) : ""}<span class="d">${r.done ? shortDate(r.doneAt||r.wk) : `week of ${shortDate(r.wk)}`}</span>${attCount(r)}<span class="pen" aria-hidden="true">✎</span></summary>
-      <textarea class="note" data-nwk="${r.wk}" data-niid="${r.id}" placeholder="Write about it: what you did, learned or thought…" aria-label="Notes on ${esc(r.text)}">${esc(r.note||"")}</textarea>${attBlock(r, `i|${r.wk}|${r.id}`)}</details>`; };
+        ${r.done && ratingOn(r.h) ? stars(r.rating,`data-wk="${r.wk}" data-iid="${r.id}"`) : ""}<span class="d">${r.done ? shortDate(r.doneAt||r.wk) : r.removed ? "not on a week" : `week of ${shortDate(r.wk)}`}</span>${attCount(r)}<span class="pen" aria-hidden="true">✎</span></summary>
+      <textarea class="note" data-nwk="${r.wk}" data-niid="${r.id}" placeholder="Write about it: what you did, learned or thought…" aria-label="Notes on ${esc(r.text)}">${esc(r.note||"")}</textarea>${attBlock(r, `i|${r.wk}|${r.id}`)}<div class="item-tools">${(!r.done && (r.removed || r.wk < key(mondayOf(new Date())))) ? `<button class="chipbtn" data-act="itemback" data-oid="${oid}">↩ Add to this week</button>` : ""}<button class="chipbtn danger" data-act="itemforever" data-oid="${oid}">🗑 Delete forever</button></div></details>`; };
   if(done.length) h += `<h2>Done</h2><p class="sub">Tap anything to write about it.</p><div class="rec-list">${done.map(entry).join("")}</div>`;
   if(open.length) h += `<h2>On the list</h2><div class="rec-list">${open.map(entry).join("")}</div>`;
   if(!mine.length) h += `<p class="empty">Nothing here yet. Add something above or in “This week”.</p>`;
   return h + `</section>`;
 }
 
-function renderHeadingEdit(){
-  let h = `<section><h2>Edit headings</h2><p class="sub">These stay the same every week. Deleting one hides its items.</p><ul class="lines">`;
-  settings.headings.forEach((hd,i)=>{
-    h += `<li class="edit" data-hid="${hd.id}" style="list-style:none">
-      <span class="hrow"><input type="text" class="emo-in" data-hf="emoji" value="${esc(headEmoji(hd.id))}" aria-label="Icon"><input type="text" value="${esc(hd.name)}" data-hf="name" aria-label="Heading name"></span>
-      <label class="opts" style="grid-column:1/-1"><input type="checkbox" data-hf="rating" ${hd.noRating?"":"checked"}> Star ratings</label>
-      <span><button class="del" data-act="hup" aria-label="Move up" ${i?"":"disabled"}>↑</button><button class="del" data-act="hdel" aria-label="Delete ${esc(hd.name)}">×</button></span></li>`;
-  });
-  return h + `</ul><div class="toolbar"><button class="btn ghost" data-act="headadd">Add a heading</button><button class="btn" data-act="headsdone">Done</button></div></section>`;
-}
 
 function reportData(){
   const wkDays = weekDays(), wk = key(wkDays[0]);
@@ -1059,7 +1777,7 @@ function reportData(){
     const sum = wkDays.reduce((a,d)=>a+val(key(d),x),0);
     return {x, done:sum, goal, text: x.unit==="min" ? `${fmtMin(sum)} / ${fmtMin(goal)}` : `${sum} / ${goal} ${UNIT[x.unit]}`};
   });
-  const items = weekOf(wk).items;
+  const items = weekOf(wk).items.filter(i=>!i.removed || i.done);
   const focus = wkDays.reduce((a,d)=>a+settings.habits.filter(x=>x.unit==="min").reduce((b,x)=>b+val(key(d),x),0),0);
   const met = habits.filter(r=>r.goal && r.done>=r.goal).length;
   const tracked = wkDays.filter(d=>d<=new Date());
@@ -1239,6 +1957,8 @@ function renderMonth(){
       return `<td class="c" title="${k}: ${val(k,x)}/${tg}" style="${shade(r)}"></td>`;
     }).join("")}<td class="streak">${last}</td></tr>`;
   }
+  const tr = trackerHistRows(ds, t);
+  if(tr) h += `<tr class="hist-sep"><th colspan="${ds.length+2}">Trackers</th></tr>` + tr;
   return h + `</tbody></table></div></section>`;
 }
 
@@ -1250,7 +1970,8 @@ function render(){
   const focusId = document.activeElement?.id;
   v.innerHTML = view==="today" ? renderToday() : view==="plan" ? renderPlan() : view==="dash" ? (dashMode==="all" ? renderDash() : renderReport()) : renderHistory();
   document.querySelector(".page").classList.toggle("wide", view==="dash" && dashMode==="all");
-  if(focusId && document.getElementById(focusId)) document.getElementById(focusId).focus();
+  if(focusAfter){ const f = document.getElementById(focusAfter); focusAfter = null; if(f){ f.focus(); if(f.select && f.value && /^(gname|hname)-/.test(f.id)) f.select(); } }
+  else if(focusId && document.getElementById(focusId)) document.getElementById(focusId).focus();
 }
 
 /* ---------- events ---------- */
@@ -1272,7 +1993,7 @@ document.getElementById("view").addEventListener("click", e=>{
   else if(a==="timer"){ toggleTimer(k,h); }
   else if(a==="edit"){ editing = true; render(); }
   else if(a==="doneedit"){ editing = false; saveSettings(); render(); }
-  else if(a==="addhabit"){ settings.habits.push({id:"h"+Date.now(), name:"New habit", unit:"min", step:5, targets:{wd:15}}); saveSettings(); render(); }
+  else if(a==="addhabit"){ const hid = "h"+Date.now(); settings.habits.unshift({id:hid, name:"New habit", unit:"check", targets:{wd:1, we:1}}); saveSettings(); focusAfter = "hname-"+hid; render(); }
   else if(a==="delhabit"){ const id = el.closest(".edit").dataset.id; settings.habits = settings.habits.filter(x=>x.id!==id); saveSettings(); render(); }
   else if(a==="wprev"){ weekOffset--; render(); }
   else if(a==="mprev"){ monthOffset--; render(); }
@@ -1283,7 +2004,17 @@ document.getElementById("view").addEventListener("click", e=>{
   else if(a==="mnext"){ if(monthOffset<0){ monthOffset++; render(); } }
   else if(a==="wnext"){ weekOffset++; render(); }
   else if(a==="bookadd"){ const b = settings.books.find(b=>b.id===el.closest("[data-book]").dataset.book); b.current += 10; saveSettings(); render(); }
-  else if(a==="delbook"){ const id = el.closest("[data-book]").dataset.book; settings.books = settings.books.filter(b=>b.id!==id); saveSettings(); render(); }
+  else if(a==="delbook"){ const b = settings.books.find(b=>b.id===el.closest("[data-book]").dataset.book); if(b){ b.hidden = true; saveSettings(); render(); } }
+  else if(a==="bookshow"){ const b = settings.books.find(b=>b.id===el.dataset.b); if(b){ delete b.hidden; saveSettings(); render(); } }
+  else if(a==="bookforever"){ const b = settings.books.find(b=>b.id===el.dataset.b); if(b && confirm(`Delete “${b.name}” forever? Its notes and rating will be gone.`)){ settings.books = settings.books.filter(x=>x!==b); saveSettings(); render(); } }
+  else if(a==="itemback"){ const wk = key(mondayOf(new Date())), w = weeks[wk] = weekOf(wk), oid = el.dataset.oid;
+    const src = records().find(r=>(r.oid||r.id)===oid); const here = w.items.find(x=>(x.oid||x.id)===oid);
+    if(here){ delete here.removed; } else if(src){ w.items.push({id:newId(), oid, h:src.h, text:src.text, done:false, rating:src.rating||0, note:src.note||"", atts:[...(src.atts||[])], links:[...(src.links||[])]}); }
+    saveWeek(wk); render(); }
+  else if(a==="itemforever"){ const oid = el.dataset.oid, r = records().find(r=>(r.oid||r.id)===oid);
+    if(r && confirm(`Delete “${r.text}” forever? Its notes, rating and history will be gone.`)){
+      for(const [k2,w2] of Object.entries(weeks)){ const n = w2.items.length; w2.items = w2.items.filter(x=>(x.oid||x.id)!==oid); if(w2.items.length!==n) saveWeek(k2); }
+      render(); } }
   else if(a==="addbook"){ const i = document.getElementById("newBook"); if(i.value.trim()){ settings.books.push({id:"b"+Date.now(), name:i.value.trim(), start:0, goal:50, current:0}); saveSettings(); render(); } }
   else if(a==="itemcheck"||a==="itemdel"){
     const wk = curWeekKey(), w = weeks[wk] = weekOf(wk), id = el.closest("[data-iid]").dataset.iid;
@@ -1302,7 +2033,7 @@ document.getElementById("view").addEventListener("click", e=>{
         }
       }
     }
-    else w.items = w.items.filter(t=>t.id!==id);
+    else{ const t = w.items.find(t=>t.id===id); if(t) t.removed = true; }   // hidden from this week, kept in the dashboard
     saveWeek(wk); render();
   }
   else if(a==="movenext"){
@@ -1318,11 +2049,32 @@ document.getElementById("view").addEventListener("click", e=>{
   else if(a==="dashmode"){ dashMode = el.dataset.m; openFolder = null; render(); }
   else if(a==="openfolder"){ if(e.target.closest("[data-stop]")) return; openFolder = el.dataset.f; render(); window.scrollTo(0,0); }
   else if(a==="closefolder"){ openFolder = null; render(); }
+  else if(a==="bkstep"){ const b = settings.books.find(x=>x.id===el.dataset.b); if(b) setBookPage(b, (b.current||0) + Number(el.dataset.n)); }
+  else if(a==="booksheet"){ bookSheet(el.dataset.b); }
+  else if(a==="bookaddsheet"){ bookSheet(null); }
+  else if(a==="bookshare"){ finishSheet(el.dataset.b); }
+  else if(a==="bookstart"){ const b = settings.books.find(x=>x.id===el.dataset.b); if(b){ b.status = "reading"; b.startedAt = b.startedAt || todayKey(); saveSettings(); render(); } }
+  else if(a==="gotoreading"){ view = "today"; cur = new Date(); cur.setHours(0,0,0,0); render(); window.scrollTo(0,0); }
+  else if(a==="tileadd"){ addingTo = el.dataset.h; focusAfter = "add-"+el.dataset.h; render(); }
+  else if(a==="headnew"){ categorySheet(); }
+  else if(a==="hdown"){ const hs = settings.headings, i2 = hs.findIndex(x=>x.id===el.closest("[data-hid]").dataset.hid); if(i2>=0 && i2<hs.length-1){ [hs[i2],hs[i2+1]] = [hs[i2+1],hs[i2]]; saveSettings(); render(); } }
+  else if(a==="catstar"){ const id = el.closest("[data-hid]").dataset.hid; setRating(id, !ratingOn(id)); render(); }
+  else if(a==="emopick"){ const kind = el.dataset.kind, id = el.dataset.id;
+    const obj = kind==="head" ? settings.headings.find(x=>x.id===id) : (settings.groups||[]).find(x=>x.id===id);
+    if(obj) emojiSheet(kind==="head" ? headEmoji(id) : obj.emoji, e=>{ obj.emoji = e; saveSettings(); render(); }); }
+  else if(a==="addhabitto"){ const hid = "h"+Date.now(); settings.habits.push({id:hid, name:"New habit", unit:"check", targets:{wd:1, we:1}, group:el.dataset.g}); saveSettings(); editing = true; focusAfter = "hname-"+hid; render(); }
+  else if(a==="remyes"){ reminderSheet(); }
+  else if(a==="wplus"){ const k = key(cur); setDayField(k, "water", water(k)+1); }
+  else if(a==="wminus"){ const k = key(cur); setDayField(k, "water", Math.max(0, water(k)-1)); }
+  else if(a==="mood"){ const k = key(cur), m = Number(el.dataset.m); setDayField(k, "mood", mood(k)===m ? 0 : m); }
+  else if(a==="flow"){ setDayField(key(cur), "period", Number(el.dataset.f)); }
+  else if(a==="remno"){ settings.reminderAsked = true; saveSettings(); render(); }
   else if(a==="viewatt"){ showPhoto(atts[el.dataset.a]); }
   else if(a==="rmatt"){ const T = attTarget(el.dataset.t); if(T && confirm("Remove this photo?")){ T.obj.atts = (T.obj.atts||[]).filter(x=>x!==el.dataset.a); T.save(); if(!attInUse(el.dataset.a)){ delete atts[el.dataset.a]; persistAtts(); markDirty("a-"+el.dataset.a); } render(); } }
   else if(a==="rmlink"){ const T = attTarget(el.dataset.t); if(T){ T.obj.links.splice(Number(el.dataset.i),1); T.save(); render(); } }
   else if(a==="togglegroup"){ const g = (settings.groups||[]).find(g=>g.id===el.dataset.g); if(g){ g.collapsed = !g.collapsed; saveSettings(); render(); } }
-  else if(a==="addgroup"){ (settings.groups = settings.groups||[]).push({id:"g"+Date.now(), name:"New group", emoji:"📁"}); saveSettings(); render(); }
+  else if(a==="addgroup"){ const gid = "g"+Date.now(); (settings.groups = settings.groups||[]).push({id:gid, name:"New group", emoji:"📁"}); saveSettings(); focusAfter = "gname-"+gid; render(); }
+  else if(a==="delgroup" && !confirm("Delete this group? Its habits stay, just without a group.")){ }
   else if(a==="delgroup"){ const id = el.closest("[data-gid]").dataset.gid; settings.groups = settings.groups.filter(g=>g.id!==id); settings.habits.forEach(x=>{ if(x.group===id) delete x.group; }); saveSettings(); render(); }
   else if(a==="gup"){ const gs = settings.groups, i = gs.findIndex(g=>g.id===el.closest("[data-gid]").dataset.gid); if(i>0){ [gs[i-1],gs[i]] = [gs[i],gs[i-1]]; saveSettings(); render(); } }
   else if(a==="fbsignin"){ fbAuth("in"); }
@@ -1338,7 +2090,8 @@ document.getElementById("view").addEventListener("click", e=>{
   else if(a==="editheads"){ editing = true; render(); }
   else if(a==="headsdone"){ editing = false; saveSettings(); render(); }
   else if(a==="headadd"){ settings.headings.push({id:"hd"+Date.now(), name:"New heading"}); saveSettings(); render(); }
-  else if(a==="hdel"){ const id = el.closest("[data-hid]").dataset.hid; settings.headings = settings.headings.filter(h=>h.id!==id); saveSettings(); render(); }
+  else if(a==="hdel"){ const id = el.closest("[data-hid]").dataset.hid, hd = settings.headings.find(h=>h.id===id);
+    if(hd && confirm(`Delete the “${hd.name}” category? Things you already added stay in your history.`)){ settings.headings = settings.headings.filter(h=>h.id!==id); saveSettings(); render(); } }
   else if(a==="hup"){ const i = settings.headings.findIndex(h=>h.id===el.closest("[data-hid]").dataset.hid); if(i>0){ const hs = settings.headings; [hs[i-1],hs[i]] = [hs[i],hs[i-1]]; saveSettings(); render(); } }
   else if(a==="download"){
     const wk = weekDays()[0];
@@ -1354,19 +2107,30 @@ document.getElementById("view").addEventListener("keydown", e=>{
     (T.obj.links = T.obj.links||[]).push({u}); T.save(); render(); return;
   }
   if(t.dataset.act==="openfolder"){ openFolder = t.dataset.f; render(); return; }
-  if(t.dataset.addnow && t.value.trim()){
-    const wk = key(mondayOf(new Date())), w = weeks[wk] = weekOf(wk), hid = t.dataset.addnow;
-    const id = newId(); w.items.push({id, oid:id, h:hid, text:t.value.trim(), done:false});
-    saveWeek(wk); render(); document.getElementById("addnow-"+hid)?.focus(); return;
-  }
+
   if(t.id==="newBook" && t.value.trim()){
     settings.books.push({id:"b"+Date.now(), name:t.value.trim(), start:0, goal:50, current:0}); saveSettings(); render();
     document.getElementById("newBook")?.focus();
   }
-  if(t.dataset.addh && t.value.trim()){
-    const wk = curWeekKey(), w = weeks[wk] = weekOf(wk), hid = t.dataset.addh;
-    const nid = newId(); w.items.push({id:nid, oid:nid, h:hid, text:t.value.trim(), done:false});
-    saveWeek(wk); render(); document.getElementById("add-"+hid)?.focus();
+
+});
+document.getElementById("view").addEventListener("submit", e=>{
+  e.preventDefault();
+  const f = e.target;
+  if(f.id==="qaForm"){
+    const t = f.querySelector("#qaText"), hid = f.querySelector("#qaCat").value;
+    if(!t.value.trim()){ t.focus(); return; }
+    qaCat = hid; addWeekItem(curWeekKey(), hid, t.value.trim()); focusAfter = "qaText"; render(); return;
+  }
+  if(f.dataset.addform){
+    const hid = f.dataset.addform, t = f.querySelector("input");
+    if(!t.value.trim()){ t.focus(); return; }
+    addWeekItem(curWeekKey(), hid, t.value.trim()); focusAfter = "add-"+hid; render(); return;
+  }
+  if(f.dataset.addnowform){
+    const hid = f.dataset.addnowform, t = f.querySelector("input");
+    if(!t.value.trim()){ t.focus(); return; }
+    addWeekItem(key(mondayOf(new Date())), hid, t.value.trim()); focusAfter = "addnow-"+hid; render(); return;
   }
 });
 document.getElementById("view").addEventListener("toggle", e=>{
@@ -1415,10 +2179,12 @@ document.getElementById("view").addEventListener("change", e=>{
     return;
   }
   if(t.dataset.act==="set"){ setVal(k, H(t.dataset.id), Number(t.value)||0); return; }
+  if(t.dataset.bkpage){ const b = settings.books.find(x=>x.id===t.dataset.bkpage); if(b) setBookPage(b, Number(t.value)||0); return; }
   if(t.dataset.bf){ const b = settings.books.find(b=>b.id===t.closest("[data-book]").dataset.book); b[t.dataset.bf] = Number(t.value)||0; saveSettings(); render(); return; }
   if(t.dataset.hf==="emoji"){ const hd = settings.headings.find(h=>h.id===t.closest("[data-hid]").dataset.hid); hd.emoji = t.value.trim(); saveSettings(); return; }
   if(t.dataset.hf==="rating"){ setRating(t.closest("[data-hid]").dataset.hid, t.checked); return; }
   if(t.dataset.hf==="name"){ const hd = settings.headings.find(h=>h.id===t.closest("[data-hid]").dataset.hid); hd.name = t.value.trim() || hd.name; saveSettings(); return; }
+  if(t.dataset.tk){ const tk = TK(), f = t.dataset.tk; tk[f] = t.type==="checkbox" ? t.checked : Math.max(1, Number(t.value)||tk[f]); saveSettings(); render(); return; }
   if(t.dataset.gf){ const g = (settings.groups||[]).find(g=>g.id===t.closest("[data-gid]").dataset.gid); if(g){ g[t.dataset.gf] = t.value.trim() || (t.dataset.gf==="name" ? g.name : ""); saveSettings(); render(); } return; }
   const row = t.closest(".edit"); if(!row || !row.dataset.id) return;
   const x = H(row.dataset.id), f = t.dataset.f;
@@ -1563,7 +2329,19 @@ else{
 }
 </script>
 <script>
-if("serviceWorker" in navigator && location.protocol.startsWith("http")) navigator.serviceWorker.register("sw.js").catch(()=>{});
+if("serviceWorker" in navigator && location.protocol.startsWith("http")){
+  navigator.serviceWorker.register("sw.js", {updateViaCache:"none"}).then(reg=>{
+    const check = ()=>reg.update().catch(()=>{});
+    document.addEventListener("visibilitychange", ()=>{ if(document.visibilityState==="visible") check(); });
+    setInterval(check, 30*60*1000);
+  }).catch(()=>{});
+  let reloaded = false;
+  navigator.serviceWorker.addEventListener("controllerchange", ()=>{
+    if(reloaded) return; reloaded = true;
+    const typing = document.activeElement && /^(INPUT|TEXTAREA)$/.test(document.activeElement.tagName);
+    if(!typing) location.reload();
+  });
+}
 </script>
 </body>
 </html>
